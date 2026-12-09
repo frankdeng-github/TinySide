@@ -1,0 +1,60 @@
+import {
+  Activity,
+  ArrowLeftRight,
+  BarChart3,
+  Braces,
+  CalendarClock,
+  Camera,
+  Clock,
+  Code2,
+  Database,
+  FileImage,
+  FileText,
+  GitCompare,
+  Image,
+  KeyRound,
+  Palette,
+  Pipette,
+  QrCode,
+  Regex,
+  Ruler,
+  Send,
+  SlidersHorizontal,
+  Sparkles,
+  Table,
+  Terminal,
+  type LucideProps,
+} from 'lucide-react';
+import type { ComponentType } from 'react';
+
+const ICON_MAP: Record<string, ComponentType<LucideProps>> = {
+  Braces,
+  GitCompare,
+  ArrowLeftRight,
+  Clock,
+  Regex,
+  Send,
+  Code2,
+  Palette,
+  Camera,
+  Pipette,
+  Ruler,
+  QrCode,
+  Image,
+  FileImage,
+  Activity,
+  Terminal,
+  Table,
+  Database,
+  KeyRound,
+  CalendarClock,
+  FileText,
+  BarChart3,
+  Sparkles,
+  SlidersHorizontal,
+};
+
+export function ToolIcon({ name, className }: { name: string; className?: string }) {
+  const Icon = ICON_MAP[name] ?? Braces;
+  return <Icon className={className} size={16} strokeWidth={1.5} aria-hidden="true" />;
+}

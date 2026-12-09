@@ -1,0 +1,24 @@
+{
+  "extName": {
+    "message": "TinySide - All-in-One Side Panel Toolbox",
+    "description": "40 chars, compatible with Edge 45-char limit"
+  },
+  "extNameChrome": {
+    "message": "TinySide - Side Panel Toolbox (Screenshot, Color, QR, JSON & AI)",
+    "description": "64 chars, SEO-expanded title for Chrome Web Store"
+  },
+  "extShortName": {
+    "message": "TinySide",
+    "description": "Short name (8 chars)"
+  },
+  "extDescription": {
+    "message": "30+ everyday & dev tools in your browser side panel: screenshot, color picker, QR, JSON & AI. Built-in Cmd/Ctrl+K palette. Local.",
+    "description": "Store short description (129 chars)"
+  },
+  "cmdOpenSidePanel": {
+    "message": "Open TinySide Side Panel"
+  },
+  "ctxFormatJson": {
+    "message": "Format JSON in TinySide"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "extName": {
+    "message": "小锦囊 TinySide - 浏览器侧边栏全能工具箱（截屏/取色/二维码/JSON/AI）",
+    "description": "45 chars, compatible with Chrome and Edge"
+  },
+  "extNameChrome": {
+    "message": "小锦囊 TinySide - 浏览器侧边栏全能工具箱（截屏/取色/二维码/JSON/AI）",
+    "description": "Chrome Web Store title (45 chars)"
+  },
+  "extShortName": {
+    "message": "小锦囊",
+    "description": "Short name for compact browser UI (3 chars)"
+  },
+  "extDescription": {
+    "message": "浏览器侧边栏里的30+效率神器：长截屏、页面取色、二维码、图片转换、JSON格式化与AI助手。快捷键一键呼出，内置Cmd/Ctrl+K命令面板，本地离线处理更安全。",
+    "description": "Store short description (82 chars)"
+  },
+  "cmdOpenSidePanel": {
+    "message": "打开小锦囊侧边栏"
+  },
+  "ctxFormatJson": {
+    "message": "在 TinySide 中格式化 JSON"
+  }
+}

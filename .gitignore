@@ -1,0 +1,9 @@
+node_modules/
+.wxt/
+.output/
+outputs/
+playwright-report/
+test-results/
+.env*
+*.zip
+.DS_Store

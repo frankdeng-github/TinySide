@@ -1,0 +1,24 @@
+{
+  "extName": {
+    "message": "小錦囊 TinySide - 瀏覽器側邊欄全能工具箱（截圖/取色/QR/JSON/AI）",
+    "description": "44 chars"
+  },
+  "extNameChrome": {
+    "message": "小錦囊 TinySide - 瀏覽器側邊欄全能工具箱（截圖/取色/QR/JSON/AI）",
+    "description": "44 chars"
+  },
+  "extShortName": {
+    "message": "小錦囊",
+    "description": "3 chars"
+  },
+  "extDescription": {
+    "message": "瀏覽器側邊欄裡的 30+ 效率神器：長截圖、頁面取色、QR Code、圖片轉換、JSON 格式化與 AI 助手。快捷鍵一鍵呼出，內建 Cmd/Ctrl+K 命令面板，本地離線處理更安全。",
+    "description": "93 chars"
+  },
+  "cmdOpenSidePanel": {
+    "message": "開啟小錦囊側邊欄"
+  },
+  "ctxFormatJson": {
+    "message": "在 TinySide 中格式化 JSON"
+  }
+}

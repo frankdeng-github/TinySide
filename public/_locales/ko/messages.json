@@ -1,0 +1,24 @@
+{
+  "extName": {
+    "message": "TinySide - 사이드패널 올인원 도구 (캡처/색상/QR/JSON/AI)",
+    "description": "42 chars"
+  },
+  "extNameChrome": {
+    "message": "TinySide - 사이드패널 올인원 도구 (캡처/색상/QR/JSON/AI)",
+    "description": "42 chars"
+  },
+  "extShortName": {
+    "message": "TinySide",
+    "description": "8 chars"
+  },
+  "extDescription": {
+    "message": "브라우저 사이드 패널 속 30+ 올인원 도구: 화면 캡처, 색상 추출, QR 코드, JSON 포맷터, AI 어시스턴트. 단축키 즉시 호출 및 내장 Cmd/Ctrl+K 지원.",
+    "description": "96 chars"
+  },
+  "cmdOpenSidePanel": {
+    "message": "TinySide 사이드 패널 열기"
+  },
+  "ctxFormatJson": {
+    "message": "TinySide에서 JSON 포맷"
+  }
+}

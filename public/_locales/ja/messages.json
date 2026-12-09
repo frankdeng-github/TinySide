@@ -1,0 +1,24 @@
+{
+  "extName": {
+    "message": "TinySide - サイドパネル万能ツール（スクショ/色抽出/QR/JSON/AI）",
+    "description": "43 chars"
+  },
+  "extNameChrome": {
+    "message": "TinySide - サイドパネル万能ツール（スクショ/色抽出/QR/JSON/AI）",
+    "description": "43 chars"
+  },
+  "extShortName": {
+    "message": "TinySide",
+    "description": "8 chars"
+  },
+  "extDescription": {
+    "message": "ブラウザのサイドパネルに30以上の便利ツールを集約。スクショ、色抽出、QRコード、JSON整形、AI支援をショートカットで即起動。内蔵Cmd/Ctrl+K対応、ローカル処理で安心。",
+    "description": "90 chars"
+  },
+  "cmdOpenSidePanel": {
+    "message": "TinySide サイドパネルを開く"
+  },
+  "ctxFormatJson": {
+    "message": "TinySide で JSON を整形"
+  }
+}

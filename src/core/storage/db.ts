@@ -1,0 +1,88 @@
+import Dexie, { type Table } from 'dexie';
+
+export interface DraftRecord {
+  toolId: string;
+  content: string;
+  meta?: Record<string, unknown>;
+  updatedAt: number;
+}
+
+export interface HandoffRecord {
+  token: string;
+  toolId: string;
+  payload: string;
+  createdAt: number;
+}
+
+export const MAX_DRAFT_BYTES = 2 * 1024 * 1024; // 2 MB
+export const DEFAULT_HANDOFF_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
+
+class TinySideDB extends Dexie {
+  drafts!: Table<DraftRecord, string>;
+  handoffs!: Table<HandoffRecord, string>;
+
+  constructor() {
+    super('tinyside');
+    this.version(1).stores({
+      drafts: '&toolId, updatedAt',
+      handoffs: '&token, createdAt',
+    });
+  }
+}
+
+export const db = new TinySideDB();
+
+export async function createHandoff(toolId: string, payload: string): Promise<string> {
+  const token = crypto.randomUUID();
+  await db.handoffs.put({
+    token,
+    toolId,
+    payload,
+    createdAt: Date.now(),
+  });
+  return token;
+}
+
+export async function consumeHandoff(token: string): Promise<HandoffRecord | null> {
+  return db.transaction('rw', db.handoffs, async () => {
+    const record = await db.handoffs.get(token);
+    if (!record) return null;
+    await db.handoffs.delete(token);
+    return record;
+  });
+}
+
+export async function gcHandoffs(maxAgeMs = DEFAULT_HANDOFF_TTL_MS): Promise<number> {
+  const cutoff = Date.now() - maxAgeMs;
+  return db.handoffs.where('createdAt').below(cutoff).delete();
+}
+
+export async function saveDraft(
+  toolId: string,
+  content: string,
+  meta?: Record<string, unknown>,
+): Promise<{ persisted: true } | { persisted: false; reason: 'too-large' }> {
+  const byteLength = new TextEncoder().encode(content).byteLength;
+  if (byteLength > MAX_DRAFT_BYTES) {
+    return { persisted: false, reason: 'too-large' };
+  }
+  await db.drafts.put({
+    toolId,
+    content,
+    meta,
+    updatedAt: Date.now(),
+  });
+  return { persisted: true };
+}
+
+export async function loadDraft(toolId: string): Promise<DraftRecord | null> {
+  return (await db.drafts.get(toolId)) ?? null;
+}
+
+export async function clearDraft(toolId: string): Promise<void> {
+  await db.drafts.delete(toolId);
+}
+
+export async function clearAllDrafts(): Promise<void> {
+  await db.drafts.clear();
+}

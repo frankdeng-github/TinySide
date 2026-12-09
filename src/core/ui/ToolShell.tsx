@@ -1,0 +1,290 @@
+import {
+  ExternalLink,
+  Moon,
+  PanelRight,
+  Search,
+  Settings as SettingsIcon,
+  Sun,
+} from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Toaster } from 'sonner';
+import { useT } from '../i18n';
+import { CATEGORIES, CATEGORY_DOT_MAP } from '../plugin/catalog';
+import { getCatalog } from '../plugin/registry';
+import type { ToolId, ToolMode, ToolStatus } from '../plugin/types';
+import type { Settings } from '../storage/settings';
+import { cn } from './cn';
+import { CommandPalette } from './CommandPalette';
+import { Badge, Button, Kbd } from './primitives';
+import { SettingsSheet } from './SettingsSheet';
+import { resolveTheme } from './ThemeProvider';
+import { ToolIcon } from './ToolIcon';
+
+export interface ToolShellProps {
+  mode: ToolMode;
+  activeToolId: ToolId;
+  status: ToolStatus;
+  settings: Settings;
+  onUpdateSettings: (patch: Partial<Settings>) => Promise<void>;
+  onSelectTool: (toolId: ToolId, initialInput?: string) => void;
+  onSwitchMode: () => void;
+  children: React.ReactNode;
+}
+
+export function ToolShell({
+  mode,
+  activeToolId,
+  status,
+  settings,
+  onUpdateSettings,
+  onSelectTool,
+  onSwitchMode,
+  children,
+}: ToolShellProps) {
+  const { t } = useT();
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+
+  const catalog = useMemo(() => getCatalog(), []);
+  const activeItem = catalog.find((c) => c.id === activeToolId);
+  const resolvedTheme = resolveTheme(settings.theme);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const toggleTheme = () => {
+    const next = resolvedTheme === 'dark' ? 'light' : 'dark';
+    void onUpdateSettings({ theme: next });
+  };
+
+  const statusBar = (
+    <footer className="flex h-6 shrink-0 items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 text-[11px] text-[var(--text-secondary)] tabular-nums">
+      <div className="flex min-w-0 items-center gap-2">
+        <span
+          className={cn(
+            'h-1.5 w-1.5 shrink-0 rounded-full',
+            status.kind === 'valid' && 'bg-[var(--success)]',
+            status.kind === 'error' && 'bg-[var(--danger)]',
+            (status.kind === 'idle' || status.kind === 'info') && 'bg-[var(--text-tertiary)]',
+          )}
+        />
+        <span className="truncate font-medium text-[var(--text-primary)]">{status.label}</span>
+        {status.meta?.map((m, idx) => (
+          <React.Fragment key={idx}>
+            <span className="text-[var(--text-tertiary)]">·</span>
+            <span className="truncate font-mono-tabular">{m}</span>
+          </React.Fragment>
+        ))}
+      </div>
+      {status.badge && (
+        <span className="shrink-0 font-mono text-[10px] text-[var(--text-tertiary)]">
+          {status.badge}
+        </span>
+      )}
+    </footer>
+  );
+
+  return (
+    <div className="flex h-[100dvh] w-full overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      {mode === 'workspace' && (
+        <aside className="hidden w-[220px] shrink-0 flex-col border-r border-[var(--border-subtle)] bg-[var(--bg-canvas)] md:flex">
+          <div className="flex h-11 items-center gap-2 border-b border-[var(--border-subtle)] px-3">
+            <img src="/icon/32.png" alt="" className="h-5 w-5 rounded-[4px]" />
+            <span className="text-[13px] font-semibold tracking-[-0.01em]">
+              {t('appNameFull')}
+            </span>
+          </div>
+
+          <div className="p-2">
+            <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              className="flex h-8 w-full cursor-pointer items-center justify-between rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-[12px] text-[var(--text-tertiary)] hover:bg-[var(--bg-muted)]"
+            >
+              <span className="flex items-center gap-1.5">
+                <Search size={13} />
+                {t('searchChip')}
+              </span>
+              <Kbd>⌘K</Kbd>
+            </button>
+          </div>
+
+          <nav className="flex-1 space-y-3 overflow-y-auto px-2 pb-2">
+            {CATEGORIES.map((cat) => {
+              const items = catalog.filter((item) => item.category === cat.id);
+              if (items.length === 0) return null;
+              return (
+                <div key={cat.id} className="space-y-0.5">
+                  <div className="flex items-center gap-1.5 px-2 py-1 text-[11px] font-medium text-[var(--text-tertiary)]">
+                    <span
+                      className="h-1.5 w-1.5 rounded-full"
+                      style={{ backgroundColor: cat.dotColor }}
+                    />
+                    {t(`cat.${cat.id}` as Parameters<typeof t>[0])}
+                  </div>
+                  {items.map((item) => {
+                    const active = item.id === activeToolId;
+                    const disabled = item.status === 'soon';
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        aria-disabled={disabled}
+                        disabled={disabled}
+                        onClick={() => !disabled && onSelectTool(item.id)}
+                        className={cn(
+                          'ts-hover-row relative flex h-8 w-full items-center justify-between rounded-[6px] px-2 text-[12px]',
+                          disabled
+                            ? 'cursor-not-allowed text-[var(--text-tertiary)] opacity-60'
+                            : 'cursor-pointer text-[var(--text-primary)]',
+                          active && 'bg-[var(--accent-soft)] font-medium text-[var(--accent)]',
+                        )}
+                      >
+                        {active && (
+                          <span className="absolute left-0 top-1.5 bottom-1.5 w-[2px] rounded-full bg-[var(--accent)]" />
+                        )}
+                        <span className="flex min-w-0 items-center gap-2">
+                          <ToolIcon
+                            name={item.icon}
+                            className={cn(
+                              'shrink-0',
+                              active ? 'text-[var(--accent)]' : 'text-[var(--text-secondary)]',
+                            )}
+                          />
+                          <span className="truncate">
+                            {t(`tool.${item.id}.name` as Parameters<typeof t>[0])}
+                          </span>
+                        </span>
+                        {disabled && <Badge>{t('soon')}</Badge>}
+                      </button>
+                    );
+                  })}
+                </div>
+              );
+            })}
+          </nav>
+
+          <div className="flex h-10 shrink-0 items-center justify-between border-t border-[var(--border-subtle)] px-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setSettingsOpen(true)}
+              title={t('settings')}
+              aria-label={t('settings')}
+            >
+              <SettingsIcon size={15} />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleTheme}
+              title={t('themeToggle')}
+              aria-label={t('themeToggle')}
+            >
+              {resolvedTheme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+            </Button>
+          </div>
+        </aside>
+      )}
+
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        <header className="flex h-10 shrink-0 items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5">
+          <div className="flex min-w-0 items-center gap-2">
+            {mode === 'sidepanel' && (
+              <img src="/icon/32.png" alt="" className="h-5 w-5 shrink-0 rounded-[4px]" />
+            )}
+            {activeItem && (
+              <span
+                className="h-1.5 w-1.5 shrink-0 rounded-full"
+                style={{ backgroundColor: CATEGORY_DOT_MAP[activeItem.category] }}
+              />
+            )}
+            <h1 className="truncate text-[14px] font-semibold tracking-[-0.01em]">
+              {t(`tool.${activeToolId}.name` as Parameters<typeof t>[0])}
+            </h1>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-1">
+            {mode === 'sidepanel' && (
+              <button
+                type="button"
+                onClick={() => setPaletteOpen(true)}
+                className="flex h-7 cursor-pointer items-center gap-1.5 rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-2 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              >
+                <Search size={12} />
+                <span>{t('searchChip')}</span>
+                <Kbd>⌘K</Kbd>
+              </button>
+            )}
+
+            <Button
+              variant="ghost"
+              size={mode === 'workspace' ? 'sm' : 'icon'}
+              onClick={onSwitchMode}
+              title={mode === 'sidepanel' ? t('openInWorkspace') : t('backToSidePanel')}
+              aria-label={mode === 'sidepanel' ? t('openInWorkspace') : t('backToSidePanel')}
+            >
+              {mode === 'sidepanel' ? (
+                <ExternalLink size={14} />
+              ) : (
+                <>
+                  <PanelRight size={14} />
+                  <span>{t('backToSidePanel')}</span>
+                </>
+              )}
+            </Button>
+
+            {mode === 'sidepanel' && (
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setSettingsOpen(true)}
+                title={t('settings')}
+                aria-label={t('settings')}
+              >
+                <SettingsIcon size={14} />
+              </Button>
+            )}
+          </div>
+        </header>
+
+        <main className="flex min-h-0 flex-1 flex-col overflow-hidden p-2">{children}</main>
+
+        {statusBar}
+      </div>
+
+      <CommandPalette
+        open={paletteOpen}
+        onOpenChange={setPaletteOpen}
+        onSelectTool={onSelectTool}
+      />
+
+      <SettingsSheet
+        open={settingsOpen}
+        onOpenChange={setSettingsOpen}
+        settings={settings}
+        onUpdate={onUpdateSettings}
+      />
+
+      <Toaster
+        position="bottom-right"
+        theme={resolvedTheme}
+        toastOptions={{
+          duration: 1800,
+          style: {
+            fontSize: '12px',
+            padding: '8px 12px',
+          },
+        }}
+      />
+    </div>
+  );
+}
