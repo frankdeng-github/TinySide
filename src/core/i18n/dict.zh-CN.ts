@@ -289,4 +289,62 @@ export const zhCNDict: Dict = {
   'perf.demo': '加载示例',
   'perf.waterfall': '加载瀑布图',
   'perf.resources': '最慢资源',
+
+  // page-monkey
+  'monkey.new': '新建脚本',
+  'monkey.import': '导入 .user.js',
+  'monkey.export': '导出',
+  'monkey.sync': '授权并同步 (userScripts)',
+  'monkey.matches': '匹配规则（逗号分隔）',
+
+  // sheet-converter
+  'sheet.upload': '上传 .xlsx / .csv',
+  'sheet.table': '表名 / 接口名',
+
+  // data-mock
+  'mock.generate': '生成数据',
+  'mock.rows': '行数',
+  'mock.addField': '添加字段',
+
+  // id-password
+  'idpw.tab.ids': 'ID 生成',
+  'idpw.tab.snowflake': '雪花 ID',
+  'idpw.tab.password': '随机密码',
+  'idpw.generate': '生成',
+  'idpw.length': '长度',
+  'idpw.entropy': '熵值',
+
+  // crontab
+  'cron.expr': 'Cron 表达式',
+  'cron.nextRuns': '未来 10 次执行时间',
+
+  // markdown-notes
+  'notes.tab.notes': '本地笔记',
+  'notes.tab.html2md': 'HTML → MD',
+  'notes.new': '新建笔记',
+  'notes.exportMd': '导出 .md',
+  'notes.exportAll': '导出全库 JSON',
+
+  // visual-studio
+  'vis.tab.chart': '图表',
+  'vis.tab.mindmap': '思维导图',
+  'vis.tab.poster': '海报',
+  'vis.exportSvg': '导出 SVG',
+  'vis.exportPng': '导出 PNG',
+
+  // ai-assistant
+  'ai.config': '接口配置 (BYOK)',
+  'ai.localOnly': '仅存本地',
+  'ai.grabSelection': '获取网页划词',
+  'ai.send': '发送',
+  'ai.stop': '停止',
+  'ai.clear': '清空',
+  'ai.placeholder': '输入问题或粘贴代码/报错...',
+
+  // tool-manager
+  'mgr.tools': '工具开关与收藏',
+  'mgr.export': '导出配置',
+  'mgr.import': '导入配置',
+  'mgr.permissions': '已授权可选权限',
+  'mgr.shortcuts': '快捷键设置：chrome://extensions/shortcuts',
 } as const;

@@ -45,7 +45,10 @@ function PopupInner({
     });
   }, []);
 
-  const catalog = useMemo(() => getCatalog(), []);
+  const catalog = useMemo(() => {
+    const disabledSet = new Set(settings.disabledTools);
+    return getCatalog().filter((c) => c.id === 'tool-manager' || !disabledSet.has(c.id));
+  }, [settings.disabledTools]);
   const readyTools = useMemo(() => catalog.filter((c) => c.status === 'ready'), [catalog]);
   const soonTools = useMemo(() => catalog.filter((c) => c.status === 'soon'), [catalog]);
   const favoriteTools = useMemo(

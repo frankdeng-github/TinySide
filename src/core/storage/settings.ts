@@ -6,6 +6,7 @@ export const settingsSchema = z.object({
   locale: z.enum(['auto', 'zh-CN', 'en']).default('auto'),
   iconAction: z.enum(['popup', 'sidepanel']).default('popup'),
   favorites: z.array(z.string()).default(['json-format', 'datetime-calc']),
+  disabledTools: z.array(z.string()).default([]),
   lastToolId: z.string().default('json-format'),
   jsonAutoView: z
     .object({
@@ -60,3 +61,17 @@ export const pendingToolStorage = storage.defineItem<PendingToolPayload | null>(
     fallback: null,
   },
 );
+
+export const aiConfigSchema = z.object({
+  baseUrl: z.string().default('https://api.openai.com/v1'),
+  apiKey: z.string().default(''),
+  model: z.string().default('gpt-4o-mini'),
+  systemPrompt: z.string().default('You are a concise, accurate developer assistant.'),
+});
+
+export type AiConfig = z.infer<typeof aiConfigSchema>;
+export const DEFAULT_AI_CONFIG: AiConfig = aiConfigSchema.parse({});
+
+export const aiConfigStorage = storage.defineItem<AiConfig>('local:aiConfig', {
+  fallback: DEFAULT_AI_CONFIG,
+});

@@ -53,14 +53,18 @@ test('1. Popup opens cleanly, detects timestamp, and disables soon tools', async
   const searchInput = page.locator('input[cmdk-input]');
   await expect(searchInput).toBeVisible();
 
-  // Soon tools must be aria-disabled (24 total - 15 Wave 1+2 ready = 9 soon)
+  // All 24/24 tools are ready — zero soon items!
   const soonItems = page.locator('[aria-disabled="true"]');
-  expect(await soonItems.count()).toBe(9);
+  expect(await soonItems.count()).toBe(0);
 
   // Paste/type 13-digit timestamp
   await searchInput.fill('1786543219876');
   const firstDetected = page.locator('[cmdk-item]').first();
   await expect(firstDetected).toContainText(/Timestamp|时间戳/);
+
+  // Paste/type cron expression -> crontab ranks first
+  await searchInput.fill('*/5 * * * *');
+  await expect(page.locator('[cmdk-item]').first()).toContainText(/Crontab/);
 
   // Paste/type JWT -> en-decode ranks first
   await searchInput.fill('eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjMifQ.sig');
@@ -350,4 +354,31 @@ test('8. Wave 2 smoke & Shadow DOM page-ruler', async () => {
   expect(errors).toEqual([]);
   await page.close();
   server.close();
+});
+
+test('9. Wave 3 & 4 smoke: all 9 remaining tools render with zero errors', async () => {
+  const page = await context.newPage();
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.setViewportSize({ width: 1280, height: 800 });
+
+  const checks: Array<{ id: string; text: RegExp }> = [
+    { id: 'page-monkey', text: /TinySide Sample|New Script/ },
+    { id: 'sheet-converter', text: /TinySide/ },
+    { id: 'data-mock', text: /uuid/ },
+    { id: 'id-password', text: /UUID v4/ },
+    { id: 'crontab', text: /Every 5 minutes|每 5 分钟/ },
+    { id: 'markdown-notes', text: /TinySide Notes/ },
+    { id: 'visual-studio', text: /Bar/ },
+    { id: 'ai-assistant', text: /BYOK/ },
+    { id: 'tool-manager', text: /24\/24 enabled/ },
+  ];
+
+  for (const c of checks) {
+    await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=${c.id}`);
+    await expect(page.locator('body')).toContainText(c.text);
+  }
+
+  expect(errors).toEqual([]);
+  await page.close();
 });

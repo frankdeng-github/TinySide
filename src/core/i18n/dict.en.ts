@@ -287,6 +287,64 @@ export const enDict = {
   'perf.demo': 'Load Demo',
   'perf.waterfall': 'Navigation Waterfall',
   'perf.resources': 'Slowest Resources',
+
+  // page-monkey
+  'monkey.new': 'New Script',
+  'monkey.import': 'Import .user.js',
+  'monkey.export': 'Export',
+  'monkey.sync': 'Grant & Sync (userScripts)',
+  'monkey.matches': 'Match Patterns (comma-separated)',
+
+  // sheet-converter
+  'sheet.upload': 'Upload .xlsx / .csv',
+  'sheet.table': 'Table / Interface',
+
+  // data-mock
+  'mock.generate': 'Generate',
+  'mock.rows': 'Rows',
+  'mock.addField': 'Add Field',
+
+  // id-password
+  'idpw.tab.ids': 'IDs',
+  'idpw.tab.snowflake': 'Snowflake',
+  'idpw.tab.password': 'Password',
+  'idpw.generate': 'Generate',
+  'idpw.length': 'Length',
+  'idpw.entropy': 'Entropy',
+
+  // crontab
+  'cron.expr': 'Cron Expression',
+  'cron.nextRuns': 'Next 10 Runs',
+
+  // markdown-notes
+  'notes.tab.notes': 'Notes',
+  'notes.tab.html2md': 'HTML → MD',
+  'notes.new': 'New Note',
+  'notes.exportMd': 'Export .md',
+  'notes.exportAll': 'Export JSON',
+
+  // visual-studio
+  'vis.tab.chart': 'Chart',
+  'vis.tab.mindmap': 'Mindmap',
+  'vis.tab.poster': 'Poster',
+  'vis.exportSvg': 'Export SVG',
+  'vis.exportPng': 'Export PNG',
+
+  // ai-assistant
+  'ai.config': 'API Config (BYOK)',
+  'ai.localOnly': 'Stored locally only',
+  'ai.grabSelection': 'Grab Selection',
+  'ai.send': 'Send',
+  'ai.stop': 'Stop',
+  'ai.clear': 'Clear',
+  'ai.placeholder': 'Ask anything or paste code/error...',
+
+  // tool-manager
+  'mgr.tools': 'Tools & Favorites',
+  'mgr.export': 'Export Config',
+  'mgr.import': 'Import Config',
+  'mgr.permissions': 'Optional Permissions',
+  'mgr.shortcuts': 'Shortcuts: chrome://extensions/shortcuts',
 } as const;
 
 export type DictKey = keyof typeof enDict;

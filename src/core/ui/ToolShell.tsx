@@ -45,7 +45,10 @@ export function ToolShell({
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
-  const catalog = useMemo(() => getCatalog(), []);
+  const catalog = useMemo(() => {
+    const disabledSet = new Set(settings.disabledTools);
+    return getCatalog().filter((c) => c.id === 'tool-manager' || !disabledSet.has(c.id));
+  }, [settings.disabledTools]);
   const activeItem = catalog.find((c) => c.id === activeToolId);
   const resolvedTheme = resolveTheme(settings.theme);
 

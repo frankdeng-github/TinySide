@@ -56,6 +56,22 @@ export interface ProtocolMap {
   }): { ok: true; dataUrl: string } | { ok: false; error: string };
   togglePageRuler(): { ok: boolean; error?: string };
   collectPagePerf(): { ok: true; data: PagePerfSnapshot } | { ok: false; error: string };
+  syncUserscripts(data: {
+    scripts: Array<{
+      id: string;
+      matches: string[];
+      enabled: boolean;
+      code: string;
+      runAt: 'document_start' | 'document_end' | 'document_idle';
+    }>;
+  }): { ok: boolean; registered: number; needsUserScriptsToggle?: boolean; error?: string };
+  getActiveTabSelection(): {
+    ok: boolean;
+    text?: string;
+    url?: string;
+    title?: string;
+    error?: string;
+  };
 }
 
 export const { sendMessage, onMessage } = defineExtensionMessaging<ProtocolMap>();

@@ -327,4 +327,60 @@ export default defineBackground(() => {
       return { ok: false, error: err instanceof Error ? err.message : String(err) };
     }
   });
+
+  onMessage('syncUserscripts', async ({ data }) => {
+    try {
+      await chrome.userScripts.getScripts();
+    } catch {
+      return {
+        ok: false,
+        registered: 0,
+        needsUserScriptsToggle: true,
+        error: 'Enable "Allow User Scripts" / Developer Mode in chrome://extensions',
+      };
+    }
+
+    try {
+      const existing = await chrome.userScripts.getScripts();
+      const tsIds = existing.map((s) => s.id).filter((id) => id.startsWith('tinyside-'));
+      if (tsIds.length > 0) {
+        await chrome.userScripts.unregister({ ids: tsIds });
+      }
+
+      const toRegister = data.scripts
+        .filter((s) => s.enabled && s.matches.length > 0 && s.code.trim())
+        .map((s) => ({
+          id: `tinyside-${s.id}`,
+          matches: s.matches,
+          runAt: s.runAt,
+          js: [{ code: s.code }],
+        }));
+
+      if (toRegister.length > 0) {
+        await chrome.userScripts.register(toRegister);
+      }
+      return { ok: true, registered: toRegister.length };
+    } catch (err) {
+      return { ok: false, registered: 0, error: err instanceof Error ? err.message : String(err) };
+    }
+  });
+
+  onMessage('getActiveTabSelection', async () => {
+    try {
+      const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+      if (!tab?.id) return { ok: false, error: 'No active tab' };
+      const res = await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        func: () => ({
+          text: window.getSelection()?.toString() ?? '',
+          url: location.href,
+          title: document.title,
+        }),
+      });
+      const val = res[0]?.result;
+      return { ok: true, text: val?.text ?? '', url: val?.url ?? '', title: val?.title ?? '' };
+    } catch (err) {
+      return { ok: false, error: err instanceof Error ? err.message : String(err) };
+    }
+  });
 });

@@ -17,11 +17,13 @@ describe('built manifest security & i18n', () => {
 
     expect(chromeManifest.host_permissions).toBeUndefined();
     expect(chromeManifest.content_scripts).toBeUndefined();
+    expect(chromeManifest.optional_permissions).toContain('userScripts');
     expect(chromeManifest.default_locale).toBe('en');
     expect(chromeManifest.name).toBe('__MSG_extNameChrome__');
 
     expect(edgeManifest.host_permissions).toBeUndefined();
     expect(edgeManifest.content_scripts).toBeUndefined();
+    expect(edgeManifest.optional_permissions).toContain('userScripts');
     expect(edgeManifest.name).toBe('__MSG_extName__');
   });
 });

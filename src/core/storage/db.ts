@@ -26,6 +26,24 @@ export interface ApiHistoryRecord {
   createdAt: number;
 }
 
+export interface NoteRecord {
+  id: string;
+  title: string;
+  folder: string;
+  content: string;
+  updatedAt: number;
+}
+
+export interface UserscriptRecord {
+  id: string;
+  name: string;
+  matches: string[];
+  enabled: boolean;
+  code: string;
+  runAt: 'document_start' | 'document_end' | 'document_idle';
+  updatedAt: number;
+}
+
 export const MAX_DRAFT_BYTES = 2 * 1024 * 1024; // 2 MB
 export const DEFAULT_HANDOFF_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 
@@ -33,6 +51,8 @@ class TinySideDB extends Dexie {
   drafts!: Table<DraftRecord, string>;
   handoffs!: Table<HandoffRecord, string>;
   apiHistory!: Table<ApiHistoryRecord, number>;
+  notes!: Table<NoteRecord, string>;
+  userscripts!: Table<UserscriptRecord, string>;
 
   constructor() {
     super('tinyside');
@@ -44,6 +64,13 @@ class TinySideDB extends Dexie {
       drafts: '&toolId, updatedAt',
       handoffs: '&token, createdAt',
       apiHistory: '++id, createdAt, protocol',
+    });
+    this.version(3).stores({
+      drafts: '&toolId, updatedAt',
+      handoffs: '&token, createdAt',
+      apiHistory: '++id, createdAt, protocol',
+      notes: '&id, folder, updatedAt',
+      userscripts: '&id, updatedAt',
     });
   }
 }
@@ -126,4 +153,28 @@ export async function listApiHistory(limit = 50): Promise<ApiHistoryRecord[]> {
 
 export async function clearApiHistory(): Promise<void> {
   await db.apiHistory.clear();
+}
+
+export async function listNotes(): Promise<NoteRecord[]> {
+  return db.notes.orderBy('updatedAt').reverse().toArray();
+}
+
+export async function saveNote(note: Omit<NoteRecord, 'updatedAt'>): Promise<void> {
+  await db.notes.put({ ...note, updatedAt: Date.now() });
+}
+
+export async function deleteNote(id: string): Promise<void> {
+  await db.notes.delete(id);
+}
+
+export async function listUserscripts(): Promise<UserscriptRecord[]> {
+  return db.userscripts.orderBy('updatedAt').reverse().toArray();
+}
+
+export async function saveUserscript(script: Omit<UserscriptRecord, 'updatedAt'>): Promise<void> {
+  await db.userscripts.put({ ...script, updatedAt: Date.now() });
+}
+
+export async function deleteUserscript(id: string): Promise<void> {
+  await db.userscripts.delete(id);
 }
