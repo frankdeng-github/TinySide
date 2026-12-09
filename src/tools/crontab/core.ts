@@ -31,7 +31,7 @@ export function parseCron(
     }
     const description =
       locale === 'zh-en'
-        ? `${cronstrue.toString(trimmed, { locale: 'zh_CN', use24HourTimeFormat: true })} / ${cronstrue.toString(trimmed, { locale: 'en', use24HourTimeFormat: true })}`
+        ? `${cronstrue.toString(trimmed, { locale: 'en', use24HourTimeFormat: true })} / ${cronstrue.toString(trimmed, { locale: 'zh_CN', use24HourTimeFormat: true })}`
         : cronstrue.toString(trimmed, {
             locale: locale === 'zh-CN' ? 'zh_CN' : 'en',
             use24HourTimeFormat: true,

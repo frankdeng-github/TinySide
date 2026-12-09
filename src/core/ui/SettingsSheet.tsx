@@ -126,7 +126,7 @@ export function SettingsSheet({ open, onOpenChange, settings, onUpdate }: Settin
                 options={[
                   { value: 'zh-CN', label: '中文' },
                   { value: 'en', label: 'English' },
-                  { value: 'zh-en', label: '中英双语' },
+                  { value: 'zh-en', label: 'English / 中文' },
                 ]}
               />
             </section>

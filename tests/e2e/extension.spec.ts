@@ -409,10 +409,10 @@ test('10. 3-mode language switching (zh-CN / en / zh-en) with zero overflow', as
   await expect(cycleBtn).toHaveText('EN');
   await expect(page.getByRole('button', { name: /^Format$/ })).toBeVisible();
 
-  // Switch to zh-en ('中英')
+  // Switch to zh-en ('EN/中')
   await cycleBtn.click();
-  await expect(cycleBtn).toHaveText('中英');
-  await expect(page.getByRole('button', { name: '格式化 / Format' })).toBeVisible();
+  await expect(cycleBtn).toHaveText('EN/中');
+  await expect(page.getByRole('button', { name: 'Format / 格式化' })).toBeVisible();
 
   const spOverflow = await page.evaluate(
     () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
@@ -423,7 +423,7 @@ test('10. 3-mode language switching (zh-CN / en / zh-en) with zero overflow', as
   // Verify Popup in zh-en mode at 380x560
   await page.setViewportSize({ width: 380, height: 560 });
   await page.goto(`chrome-extension://${extensionId}/popup.html`);
-  await expect(page.getByRole('button', { name: /打开侧边栏 \/ Open Side Panel/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Open Side Panel \/ 打开侧边栏/ })).toBeVisible();
   const popupOverflow = await page.evaluate(
     () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
   );
@@ -433,12 +433,79 @@ test('10. 3-mode language switching (zh-CN / en / zh-en) with zero overflow', as
   // Verify Workspace in zh-en mode at 1280x800
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=page-capture`);
-  await expect(page.getByRole('button', { name: '可视区域截图 / Capture Visible' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Capture Visible / 可视区域截图' })).toBeVisible();
   await page.screenshot({ path: path.join(i18nEvidenceDir, '03-workspace-bilingual.png') });
 
   // Reset back to 'en' so any subsequent inspection starts clean
   const sidebarSwitch = page.getByTestId('sidebar-lang-switch');
   await sidebarSwitch.getByRole('tab', { name: 'EN' }).click();
+
+  expect(errors).toEqual([]);
+  await page.close();
+});
+
+test('11. SidePanel Back-to-Menu returns to categorized menu and switches tools cleanly', async () => {
+  const menuEvidenceDir = path.join(ROOT, 'outputs/sidepanel-menu-2026-12-09');
+  mkdirSync(menuEvidenceDir, { recursive: true });
+
+  const page = await context.newPage();
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.setViewportSize({ width: 380, height: 760 });
+  await page.goto(`chrome-extension://${extensionId}/sidepanel.html`);
+
+  // Switch to zh-CN for Chinese UI verification
+  const cycleBtn = page.getByTestId('lang-cycle-btn');
+  for (let i = 0; i < 3; i++) {
+    if ((await cycleBtn.textContent())?.trim() === '中') break;
+    await cycleBtn.click();
+  }
+  await expect(cycleBtn).toHaveText('中');
+
+  // Verify Back-to-Menu button is visible in tool view and has no overflow
+  const backBtn = page.getByTestId('back-to-menu-btn');
+  await expect(backBtn).toBeVisible();
+  const toolOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+  );
+  expect(toolOverflow).toBe(false);
+  await page.screenshot({ path: path.join(menuEvidenceDir, '01-sidepanel-tool-with-back.png') });
+
+  // Click Back-to-Menu -> shows categorized tool menu
+  await backBtn.click();
+  const menu = page.getByTestId('sidepanel-tool-menu');
+  await expect(menu).toBeVisible();
+  await expect(backBtn).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('工具菜单');
+  const menuOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+  );
+  expect(menuOverflow).toBe(false);
+  await page.screenshot({ path: path.join(menuEvidenceDir, '02-sidepanel-menu.png') });
+
+  // Filter and select Timestamp Converter from menu
+  await page.getByTestId('menu-search-input').fill('时间戳');
+  await page.getByTestId('menu-tool-datetime-calc').click();
+  await expect(menu).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('时间戳转换');
+  await expect(page.getByTestId('dt-input')).toBeVisible();
+  await expect(page.getByTestId('back-to-menu-btn')).toBeVisible();
+
+  // Verify bilingual mode (zh-en) back button and menu have zero overflow
+  await cycleBtn.click(); // EN
+  await cycleBtn.click(); // zh-en
+  await expect(cycleBtn).toHaveText('EN/中');
+  const bilingualToolOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+  );
+  expect(bilingualToolOverflow).toBe(false);
+  await page.getByTestId('back-to-menu-btn').click();
+  await expect(page.getByTestId('sidepanel-tool-menu')).toBeVisible();
+  const bilingualMenuOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+  );
+  expect(bilingualMenuOverflow).toBe(false);
+  await page.screenshot({ path: path.join(menuEvidenceDir, '03-sidepanel-menu-bilingual.png') });
 
   expect(errors).toEqual([]);
   await page.close();

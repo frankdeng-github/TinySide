@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { useT } from '@/src/core/i18n';
 import { sendMessage } from '@/src/core/messaging/protocol';
 import type { ToolViewProps } from '@/src/core/plugin/types';
+import { showPageActionError } from '@/src/core/ui/pageActionToast';
 import { Button } from '@/src/core/ui/primitives';
 import { pxToRem } from './core';
 
@@ -20,7 +21,7 @@ export default function PageRulerView({ onStatus }: ToolViewProps) {
   const toggleRuler = async () => {
     try {
       const res = await sendMessage('togglePageRuler', undefined);
-      if (!res.ok) toast.error(res.error ?? t('settings.permissionDenied'));
+      if (!res.ok) showPageActionError(res, t, toggleRuler);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : String(err));
     }

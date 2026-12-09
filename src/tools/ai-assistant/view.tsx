@@ -6,6 +6,7 @@ import { sendMessage } from '@/src/core/messaging/protocol';
 import type { ToolViewProps } from '@/src/core/plugin/types';
 import { aiConfigStorage, DEFAULT_AI_CONFIG, type AiConfig } from '@/src/core/storage/settings';
 import { cn } from '@/src/core/ui/cn';
+import { showPageActionError } from '@/src/core/ui/pageActionToast';
 import { Badge, Button } from '@/src/core/ui/primitives';
 import {
   buildPresetMessages,
@@ -49,6 +50,8 @@ export default function AiAssistantView({ initialInput, onStatus }: ToolViewProp
       const res = await sendMessage('getActiveTabSelection', undefined);
       if (res.ok && res.text) {
         setInput(res.text);
+      } else if (!res.ok) {
+        showPageActionError(res, t, grabSelection);
       } else {
         toast.info(t('ai.noSelection'));
       }

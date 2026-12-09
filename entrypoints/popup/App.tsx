@@ -66,7 +66,7 @@ function PopupInner({
   const openInSidePanel = (toolId?: ToolId, initialInput?: string) => {
     // Call sidePanel.open synchronously BEFORE any await to preserve user gesture
     if (windowId !== undefined && chrome.sidePanel?.open) {
-      void chrome.sidePanel.open({ windowId });
+      void chrome.sidePanel.open({ windowId }).catch(() => {});
     }
 
     void (async () => {
@@ -205,10 +205,10 @@ function PopupInner({
                       {locale === 'zh-en' ? (
                         <div className="flex min-w-0 flex-col leading-tight">
                           <span className="truncate text-[11px] font-medium text-[var(--text-primary)]">
-                            {zh}
+                            {en}
                           </span>
                           <span className="truncate text-[10px] text-[var(--text-tertiary)]">
-                            {en}
+                            {zh}
                           </span>
                         </div>
                       ) : (
@@ -246,8 +246,8 @@ function PopupInner({
                       <ToolIcon name={item.icon} className="shrink-0 text-[var(--text-secondary)]" />
                       {locale === 'zh-en' ? (
                         <div className="flex min-w-0 flex-col leading-tight">
-                          <span className="truncate text-[12px] font-medium">{zh}</span>
-                          <span className="truncate text-[10px] text-[var(--text-tertiary)]">{en}</span>
+                          <span className="truncate text-[12px] font-medium">{en}</span>
+                          <span className="truncate text-[10px] text-[var(--text-tertiary)]">{zh}</span>
                         </div>
                       ) : (
                         <span className="truncate">{t(nameKey)}</span>

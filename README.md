@@ -88,9 +88,9 @@ pnpm zip:edge     # Edge zip   -> .output/tinyside-*-edge.zip
 ```bash
 pnpm typecheck    # WXT prepare + TypeScript strict check
 pnpm lint         # ESLint 9 + eslint-plugin-boundaries
-pnpm test         # Vitest unit tests (42 test files)
+pnpm test         # Vitest unit tests (44 test files)
 pnpm bench        # 10MB JSON Worker benchmark (<= 1500 ms budget)
-pnpm test:e2e     # Playwright real extension E2E suite (9 tests)
+pnpm test:e2e     # Playwright real extension E2E suite (11 tests)
 ```
 
 ---

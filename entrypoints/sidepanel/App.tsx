@@ -1,7 +1,7 @@
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { I18nProvider, resolveLocale, useT } from '@/src/core/i18n';
 import { sendMessage } from '@/src/core/messaging/protocol';
-import { getPlugin, isToolReady } from '@/src/core/plugin/registry';
+import { getCatalog, getPlugin, isToolReady } from '@/src/core/plugin/registry';
 import type { ToolId, ToolStatus, ToolViewProps } from '@/src/core/plugin/types';
 import { consumeHandoff, createHandoff } from '@/src/core/storage/db';
 import {
@@ -11,6 +11,7 @@ import {
   type Settings,
 } from '@/src/core/storage/settings';
 import { ThemeProvider } from '@/src/core/ui/ThemeProvider';
+import { ToolMenu } from '@/src/core/ui/ToolMenu';
 import { ToolShell } from '@/src/core/ui/ToolShell';
 
 function SidePanelInner({
@@ -23,9 +24,17 @@ function SidePanelInner({
   const { t } = useT();
   const initialTool: ToolId = isToolReady(settings.lastToolId) ? settings.lastToolId : 'json-format';
   const [activeToolId, setActiveToolId] = useState<ToolId>(initialTool);
+  const [view, setView] = useState<'tool' | 'menu'>('tool');
   const [initialInput, setInitialInput] = useState<string | undefined>(undefined);
   const [status, setStatus] = useState<ToolStatus | null>(null);
   const latestInputRef = useRef<string>('');
+
+  const readyToolCount = useMemo(() => {
+    const disabledSet = new Set(settings.disabledTools);
+    return getCatalog().filter(
+      (c) => c.status === 'ready' && (c.id === 'tool-manager' || !disabledSet.has(c.id)),
+    ).length;
+  }, [settings.disabledTools]);
 
   useEffect(() => {
     const applyPending = async (pending: { toolId: string; handoffToken?: string } | null) => {
@@ -38,6 +47,7 @@ function SidePanelInner({
         }
       }
       setActiveToolId(pending.toolId);
+      setView('tool');
       await pendingToolStorage.setValue(null);
     };
 
@@ -59,6 +69,7 @@ function SidePanelInner({
     setInitialInput(nextInput);
     latestInputRef.current = nextInput ?? '';
     setActiveToolId(toolId);
+    setView('tool');
     void onUpdateSettings({ lastToolId: toolId });
   };
 
@@ -76,39 +87,55 @@ function SidePanelInner({
     }
   };
 
+  const isMenuOpen = view === 'menu';
+
   return (
     <ToolShell
       mode="sidepanel"
       activeToolId={activeToolId}
-      status={status ?? { kind: 'idle', label: t('json.status.idle') }}
+      isMenuOpen={isMenuOpen}
+      onBackToMenu={() => setView('menu')}
+      status={
+        isMenuOpen
+          ? { kind: 'idle', label: `${readyToolCount} ${t('menuStatusReady')}` }
+          : (status ?? { kind: 'idle', label: t('json.status.idle') })
+      }
       settings={settings}
       onUpdateSettings={onUpdateSettings}
       onSelectTool={handleSelectTool}
       onSwitchMode={() => void handleSwitchMode()}
     >
-      <Suspense
-        fallback={
-          <div className="flex flex-1 items-center justify-center text-[12px] text-[var(--text-tertiary)]">
-            {t('loadingTool')}
-          </div>
-        }
-      >
-        {LazyTool ? (
-          <LazyTool
-            key={`${activeToolId}-${initialInput !== undefined ? 'with-input' : 'default'}`}
-            mode="sidepanel"
-            initialInput={initialInput}
-            onStatus={setStatus}
-            onInputChange={(val) => {
-              latestInputRef.current = val;
-            }}
-          />
-        ) : (
-          <div className="flex flex-1 items-center justify-center text-[12px] text-[var(--text-tertiary)]">
-            {t('noToolsFound')}
-          </div>
-        )}
-      </Suspense>
+      {isMenuOpen ? (
+        <ToolMenu
+          activeToolId={activeToolId}
+          settings={settings}
+          onSelectTool={handleSelectTool}
+        />
+      ) : (
+        <Suspense
+          fallback={
+            <div className="flex flex-1 items-center justify-center text-[12px] text-[var(--text-tertiary)]">
+              {t('loadingTool')}
+            </div>
+          }
+        >
+          {LazyTool ? (
+            <LazyTool
+              key={`${activeToolId}-${initialInput !== undefined ? 'with-input' : 'default'}`}
+              mode="sidepanel"
+              initialInput={initialInput}
+              onStatus={setStatus}
+              onInputChange={(val) => {
+                latestInputRef.current = val;
+              }}
+            />
+          ) : (
+            <div className="flex flex-1 items-center justify-center text-[12px] text-[var(--text-tertiary)]">
+              {t('noToolsFound')}
+            </div>
+          )}
+        </Suspense>
+      )}
     </ToolShell>
   );
 }

@@ -20,6 +20,9 @@ describe('crontab core', () => {
     expect(bi.ok).toBe(true);
     if (bi.ok) {
       expect(bi.description).toContain(' / ');
+      const [primary, secondary] = bi.description.split(' / ');
+      expect(primary?.toLowerCase()).toContain('5 minutes');
+      expect(secondary).toContain('5 分钟');
     }
   });
 });

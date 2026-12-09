@@ -168,8 +168,8 @@ export function CommandPalette({ open, onOpenChange, onSelectTool }: CommandPale
                       <ToolIcon name={item.icon} className="shrink-0 text-[var(--text-secondary)]" />
                       {locale === 'zh-en' ? (
                         <div className="flex min-w-0 flex-col leading-tight">
-                          <span className="truncate text-[12px] font-medium">{zh}</span>
-                          <span className="truncate text-[10px] text-[var(--text-tertiary)]">{en}</span>
+                          <span className="truncate text-[12px] font-medium">{en}</span>
+                          <span className="truncate text-[10px] text-[var(--text-tertiary)]">{zh}</span>
                         </div>
                       ) : (
                         <span className="truncate">{t(nameKey)}</span>

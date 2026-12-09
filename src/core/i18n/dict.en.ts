@@ -6,6 +6,10 @@ export const enDict = {
   searchChip: 'Search tools',
   openInWorkspace: 'Open in new tab',
   backToSidePanel: 'Back to side panel',
+  backToMenu: 'Back to menu',
+  menuLabel: 'Menu',
+  toolMenu: 'Tools Menu',
+  menuStatusReady: 'tools ready',
   openSidePanel: 'Open Side Panel',
   settings: 'Settings',
   themeToggle: 'Toggle theme',
@@ -39,6 +43,9 @@ export const enDict = {
   'common.expand': 'Expand',
   'common.collapse': 'Collapse',
   'ctx.formatJson': 'Format JSON in TinySide',
+  'err.restrictedPage': 'Browser system pages (chrome://, extensions, Web Store) block extension access. Switch to a regular webpage and try again.',
+  'err.needPagePermission': 'Page access not granted for this tab. Click "Authorize & Retry" or click the toolbar icon.',
+  'err.noActiveTab': 'No active tab found',
 
   // Settings
   'settings.title': 'Settings',

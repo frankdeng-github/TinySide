@@ -8,6 +8,10 @@ export const zhCNDict: Dict = {
   searchChip: '搜索工具',
   openInWorkspace: '在新标签页展开',
   backToSidePanel: '返回侧边栏',
+  backToMenu: '返回菜单',
+  menuLabel: '菜单',
+  toolMenu: '工具菜单',
+  menuStatusReady: '个工具可用',
   openSidePanel: '打开侧边栏',
   settings: '设置',
   themeToggle: '切换主题',
@@ -41,6 +45,9 @@ export const zhCNDict: Dict = {
   'common.expand': '展开',
   'common.collapse': '折叠',
   'ctx.formatJson': '用小锦囊格式化 JSON',
+  'err.restrictedPage': '浏览器系统页（chrome://、扩展页、商店页）禁止扩展访问，请切换到普通网页后再试',
+  'err.needPagePermission': '当前网页尚未授权访问，请点击「授权并重试」或重新点击扩展图标',
+  'err.noActiveTab': '未找到当前活动标签页',
 
   // Settings
   'settings.title': '设置',

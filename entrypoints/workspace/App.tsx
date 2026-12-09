@@ -80,7 +80,7 @@ function WorkspaceInner({
   const handleSwitchMode = () => {
     // Call sidePanel.open synchronously BEFORE any await to preserve user gesture
     if (windowId !== undefined && chrome.sidePanel?.open) {
-      void chrome.sidePanel.open({ windowId });
+      void chrome.sidePanel.open({ windowId }).catch(() => {});
     }
     void (async () => {
       let handoffToken: string | undefined;

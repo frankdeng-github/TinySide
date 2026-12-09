@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { useT } from '@/src/core/i18n';
 import { sendMessage, type PagePerfSnapshot } from '@/src/core/messaging/protocol';
 import type { ToolViewProps } from '@/src/core/plugin/types';
+import { showPageActionError } from '@/src/core/ui/pageActionToast';
 import { Badge, Button } from '@/src/core/ui/primitives';
 import {
   computeWaterfallSegments,
@@ -36,7 +37,7 @@ export default function PerfMonitorView({ onStatus }: ToolViewProps) {
       if (res.ok) {
         setSnap(res.data);
       } else {
-        toast.error(res.error);
+        showPageActionError(res, t, analyze);
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : String(err));

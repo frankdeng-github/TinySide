@@ -71,10 +71,10 @@ export default defineContentScript({
         ? { formatted: '已美化', raw: '原文', copy: '复制', copied: '已复制' }
         : locale === 'zh-en'
           ? {
-              formatted: '已美化 / Formatted',
-              raw: '原文 / Raw',
-              copy: '复制 / Copy',
-              copied: '已复制 / Copied',
+              formatted: 'Formatted / 已美化',
+              raw: 'Raw / 原文',
+              copy: 'Copy / 复制',
+              copied: 'Copied / 已复制',
             }
           : { formatted: 'Formatted', raw: 'Raw', copy: 'Copy', copied: 'Copied' };
 

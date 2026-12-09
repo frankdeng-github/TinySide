@@ -1,4 +1,5 @@
 import {
+  ArrowLeft,
   ExternalLink,
   Moon,
   PanelRight,
@@ -28,6 +29,8 @@ export interface ToolShellProps {
   onUpdateSettings: (patch: Partial<Settings>) => Promise<void>;
   onSelectTool: (toolId: ToolId, initialInput?: string) => void;
   onSwitchMode: () => void;
+  isMenuOpen?: boolean;
+  onBackToMenu?: () => void;
   children: React.ReactNode;
 }
 
@@ -39,13 +42,15 @@ export function ToolShell({
   onUpdateSettings,
   onSelectTool,
   onSwitchMode,
+  isMenuOpen = false,
+  onBackToMenu,
   children,
 }: ToolShellProps) {
   const { t, locale, pair } = useT();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
-  const langBadgeLabel = locale === 'zh-CN' ? '中' : locale === 'en' ? 'EN' : '中英';
+  const langBadgeLabel = locale === 'zh-CN' ? '中' : locale === 'en' ? 'EN' : 'EN/中';
 
   const catalog = useMemo(() => {
     const disabledSet = new Set(settings.disabledTools);
@@ -173,10 +178,10 @@ export function ToolShell({
                           {locale === 'zh-en' ? (
                             <span className="flex min-w-0 flex-col text-left leading-tight">
                               <span className="truncate text-[12px]">
-                                {pair(`tool.${item.id}.name` as Parameters<typeof t>[0]).zh}
+                                {pair(`tool.${item.id}.name` as Parameters<typeof t>[0]).en}
                               </span>
                               <span className="truncate text-[10px] font-normal text-[var(--text-tertiary)]">
-                                {pair(`tool.${item.id}.name` as Parameters<typeof t>[0]).en}
+                                {pair(`tool.${item.id}.name` as Parameters<typeof t>[0]).zh}
                               </span>
                             </span>
                           ) : (
@@ -232,19 +237,54 @@ export function ToolShell({
 
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         <header className="flex h-10 shrink-0 items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5">
-          <div className="flex min-w-0 items-center gap-2">
-            {mode === 'sidepanel' && (
-              <img src="/icon/32.png" alt="" className="h-5 w-5 shrink-0 rounded-[4px]" />
+          <div className="flex min-w-0 items-center gap-1.5">
+            {mode === 'sidepanel' && isMenuOpen ? (
+              <>
+                <img src="/icon/32.png" alt="" className="h-5 w-5 shrink-0 rounded-[4px]" />
+                <h1 className="truncate text-[14px] font-semibold tracking-[-0.01em]">
+                  {t('toolMenu')}
+                </h1>
+              </>
+            ) : (
+              <>
+                {mode === 'sidepanel' && onBackToMenu ? (
+                  <>
+                    <Button
+                      variant="ghost"
+                      size={locale === 'zh-en' ? 'icon' : 'xs'}
+                      data-testid="back-to-menu-btn"
+                      onClick={onBackToMenu}
+                      title={t('backToMenu')}
+                      aria-label={t('backToMenu')}
+                      className={cn(
+                        'shrink-0',
+                        locale !== 'zh-en' && 'h-7 gap-1 px-1.5 text-[12px]',
+                      )}
+                    >
+                      <ArrowLeft size={14} className="shrink-0" />
+                      {locale !== 'zh-en' && <span>{t('menuLabel')}</span>}
+                    </Button>
+                    <span
+                      className="h-3.5 w-px shrink-0 bg-[var(--border-subtle)]"
+                      aria-hidden="true"
+                    />
+                  </>
+                ) : (
+                  mode === 'sidepanel' && (
+                    <img src="/icon/32.png" alt="" className="h-5 w-5 shrink-0 rounded-[4px]" />
+                  )
+                )}
+                {activeItem && (
+                  <span
+                    className="h-1.5 w-1.5 shrink-0 rounded-full"
+                    style={{ backgroundColor: CATEGORY_DOT_MAP[activeItem.category] }}
+                  />
+                )}
+                <h1 className="truncate text-[14px] font-semibold tracking-[-0.01em]">
+                  {t(`tool.${activeToolId}.name` as Parameters<typeof t>[0])}
+                </h1>
+              </>
             )}
-            {activeItem && (
-              <span
-                className="h-1.5 w-1.5 shrink-0 rounded-full"
-                style={{ backgroundColor: CATEGORY_DOT_MAP[activeItem.category] }}
-              />
-            )}
-            <h1 className="truncate text-[14px] font-semibold tracking-[-0.01em]">
-              {t(`tool.${activeToolId}.name` as Parameters<typeof t>[0])}
-            </h1>
           </div>
 
           <div className="flex shrink-0 items-center gap-1">

@@ -1,6 +1,4 @@
 import React, { createContext, useContext } from 'react';
-import { enDict, type Dict, type DictKey } from './dict.en';
-import { zhCNDict } from './dict.zh-CN';
 import {
   cycleLocale,
   primaryLang,
@@ -8,41 +6,19 @@ import {
   type LocaleMode,
   type LocaleSetting,
 } from './locale';
+import {
+  enDict,
+  getDict,
+  getPair,
+  translate,
+  zhCNDict,
+  type Dict,
+  type DictKey,
+} from './translate';
 
 export type ResolvedLocale = LocaleMode;
-export type { LocaleMode, LocaleSetting };
-export { cycleLocale, enDict, primaryLang, resolveLocale, zhCNDict };
-
-const BILINGUAL_OVERRIDES: Partial<Record<DictKey, string>> = {
-  appName: '小锦囊 TinySide',
-  appNameFull: '小锦囊 TinySide',
-  'settings.language.zh-CN': '中文',
-  'settings.language.en': 'English',
-  'settings.language.zh-en': '中英双语',
-};
-
-export function getDict(locale: 'zh-CN' | 'en'): Dict {
-  return locale === 'zh-CN' ? zhCNDict : enDict;
-}
-
-export function translate(locale: LocaleMode, key: DictKey): string {
-  if (locale === 'zh-CN') return zhCNDict[key];
-  if (locale === 'en') return enDict[key];
-
-  const override = BILINGUAL_OVERRIDES[key];
-  if (override) return override;
-
-  const zh = zhCNDict[key];
-  const en = enDict[key];
-  if (zh.trim().toLowerCase() === en.trim().toLowerCase()) {
-    return zh;
-  }
-  return `${zh} / ${en}`;
-}
-
-export function getPair(key: DictKey): { zh: string; en: string } {
-  return { zh: zhCNDict[key], en: enDict[key] };
-}
+export type { LocaleMode, LocaleSetting, DictKey, Dict };
+export { cycleLocale, enDict, getDict, getPair, primaryLang, resolveLocale, translate, zhCNDict };
 
 interface I18nContextValue {
   locale: LocaleMode;
@@ -74,5 +50,3 @@ export function I18nProvider({
 export function useT() {
   return useContext(I18nContext);
 }
-
-export type { DictKey, Dict };

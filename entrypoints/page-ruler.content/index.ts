@@ -16,9 +16,9 @@ export default defineContentScript({
       locale === 'zh-CN'
         ? 'TinySide 标尺 · 点击固定锚点 · Esc 退出'
         : locale === 'zh-en'
-          ? 'TinySide 标尺 / Ruler · 点击固定 / Click pin · Esc 退出 / close'
+          ? 'TinySide Ruler / 标尺 · Click pin / 点击固定 · Esc close / 退出'
           : 'TinySide Ruler · Click pin · Esc close';
-    const gapWord = locale === 'zh-CN' ? '间距' : locale === 'zh-en' ? '间距/gap' : 'gap';
+    const gapWord = locale === 'zh-CN' ? '间距' : locale === 'zh-en' ? 'gap/间距' : 'gap';
 
     const ui = await createShadowRootUi(ctx, {
       name: 'tinyside-page-ruler',

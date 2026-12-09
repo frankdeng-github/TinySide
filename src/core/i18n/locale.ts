@@ -12,7 +12,7 @@ export function resolveLocale(setting: LocaleSetting, navLang?: string): LocaleM
 }
 
 export function primaryLang(locale: LocaleMode): 'zh-CN' | 'en' {
-  return locale === 'en' ? 'en' : 'zh-CN';
+  return locale === 'zh-CN' ? 'zh-CN' : 'en';
 }
 
 export function cycleLocale(locale: LocaleMode): LocaleMode {

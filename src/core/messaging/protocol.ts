@@ -1,4 +1,5 @@
 import { defineExtensionMessaging } from '@webext-core/messaging';
+import type { TabErrorCode } from '../i18n/tabError';
 import type { ToolId } from '../plugin/types';
 
 export interface PagePerfResource {
@@ -42,20 +43,20 @@ export interface ProtocolMap {
     enabled: boolean;
     origins: string[];
   }): { registered: boolean; count: number };
-  formatActiveTabJson(): { ok: boolean; error?: string };
+  formatActiveTabJson(): { ok: boolean; error?: string; errorCode?: TabErrorCode };
   pingOffscreen(): { ok: boolean; ts: number };
-  captureVisibleTab(): { ok: true; dataUrl: string } | { ok: false; error: string };
+  captureVisibleTab(): { ok: true; dataUrl: string } | { ok: false; error: string; errorCode?: TabErrorCode };
   captureFullPage():
     | { ok: true; dataUrl: string; width: number; height: number; slices: number }
-    | { ok: false; error: string };
+    | { ok: false; error: string; errorCode?: TabErrorCode };
   stitchCaptureOffscreen(data: {
     width: number;
     height: number;
     dpr: number;
     slices: CaptureSlice[];
   }): { ok: true; dataUrl: string } | { ok: false; error: string };
-  togglePageRuler(): { ok: boolean; error?: string };
-  collectPagePerf(): { ok: true; data: PagePerfSnapshot } | { ok: false; error: string };
+  togglePageRuler(): { ok: boolean; error?: string; errorCode?: TabErrorCode };
+  collectPagePerf(): { ok: true; data: PagePerfSnapshot } | { ok: false; error: string; errorCode?: TabErrorCode };
   syncUserscripts(data: {
     scripts: Array<{
       id: string;
@@ -71,6 +72,7 @@ export interface ProtocolMap {
     url?: string;
     title?: string;
     error?: string;
+    errorCode?: TabErrorCode;
   };
 }
 

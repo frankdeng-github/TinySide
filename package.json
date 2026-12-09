@@ -14,7 +14,9 @@
     "test": "vitest run",
     "bench": "VITEST_BENCH=1 vitest run",
     "test:e2e": "pnpm build && playwright test",
-    "icons": "node scripts/gen-icons.mjs"
+    "icons": "node scripts/gen-icons.mjs",
+    "store:assets": "node scripts/gen-store-assets.mjs",
+    "store:release": "pnpm build && pnpm build:edge && pnpm zip && pnpm zip:edge && node scripts/gen-store-assets.mjs"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.2",

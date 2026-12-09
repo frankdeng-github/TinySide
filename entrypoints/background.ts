@@ -1,4 +1,6 @@
-import { resolveLocale, translate } from '@/src/core/i18n';
+import { resolveLocale, type LocaleSetting } from '@/src/core/i18n/locale';
+import { translate } from '@/src/core/i18n/translate';
+import { classifyTabError, isRestrictedUrl, type TabErrorCode } from '@/src/core/i18n/tabError';
 import {
   onMessage,
   sendMessage,
@@ -65,6 +67,49 @@ async function ensureOffscreenDocument() {
     reasons: [chrome.offscreen.Reason.BLOBS],
     justification: 'Stitch scrolling screenshot slices onto a Canvas.',
   });
+  for (let i = 0; i < 10; i++) {
+    try {
+      const pong = await sendMessage('pingOffscreen', undefined);
+      if (pong?.ok) return;
+    } catch {
+      // Wait for offscreen document script initialization
+    }
+    await new Promise((r) => setTimeout(r, 50));
+  }
+}
+
+async function getActiveLocale() {
+  const settings = await settingsStorage.getValue();
+  return resolveLocale(settings.locale);
+}
+
+async function formatTabError(err: unknown): Promise<{ ok: false; error: string; errorCode: TabErrorCode }> {
+  const locale = await getActiveLocale();
+  const code = classifyTabError(err);
+  if (code === 'restricted') {
+    return { ok: false, error: translate(locale, 'err.restrictedPage'), errorCode: code };
+  }
+  if (code === 'permission') {
+    return { ok: false, error: translate(locale, 'err.needPagePermission'), errorCode: code };
+  }
+  return {
+    ok: false,
+    error: err instanceof Error ? err.message : String(err),
+    errorCode: 'unknown',
+  };
+}
+
+async function checkTabAccessible(
+  tab?: chrome.tabs.Tab,
+): Promise<{ ok: false; error: string; errorCode: TabErrorCode } | null> {
+  const locale = await getActiveLocale();
+  if (!tab?.id) {
+    return { ok: false, error: translate(locale, 'err.noActiveTab'), errorCode: 'noTab' };
+  }
+  if (isRestrictedUrl(tab.url)) {
+    return { ok: false, error: translate(locale, 'err.restrictedPage'), errorCode: 'restricted' };
+  }
+  return null;
 }
 
 export default defineBackground(() => {
@@ -72,7 +117,7 @@ export default defineBackground(() => {
   chrome.commands.onCommand.addListener((command, tab) => {
     if (command === 'open-side-panel' && tab?.windowId !== undefined) {
       // Call synchronously without preceding await to preserve user gesture
-      void chrome.sidePanel.open({ windowId: tab.windowId });
+      void chrome.sidePanel.open({ windowId: tab.windowId }).catch(() => {});
     }
   });
 
@@ -80,7 +125,7 @@ export default defineBackground(() => {
     if (info.menuItemId === 'tinyside-format-json') {
       const windowId = tab?.windowId;
       if (windowId !== undefined) {
-        void chrome.sidePanel.open({ windowId });
+        void chrome.sidePanel.open({ windowId }).catch(() => {});
       }
       const selection = info.selectionText?.trim();
       if (selection) {
@@ -96,13 +141,22 @@ export default defineBackground(() => {
     }
   });
 
-  const syncContextMenu = async (localeSetting: Parameters<typeof resolveLocale>[0]) => {
+  const syncContextMenu = (localeSetting: LocaleSetting) => {
     try {
-      await chrome.contextMenus.removeAll();
-      chrome.contextMenus.create({
-        id: 'tinyside-format-json',
-        title: translate(resolveLocale(localeSetting), 'ctx.formatJson'),
-        contexts: ['selection'],
+      const title = translate(resolveLocale(localeSetting), 'ctx.formatJson');
+      chrome.contextMenus.update('tinyside-format-json', { title }, () => {
+        if (chrome.runtime.lastError) {
+          chrome.contextMenus.create(
+            {
+              id: 'tinyside-format-json',
+              title,
+              contexts: ['selection'],
+            },
+            () => {
+              void chrome.runtime.lastError;
+            },
+          );
+        }
       });
     } catch {
       // Ignore context menu errors
@@ -110,16 +164,20 @@ export default defineBackground(() => {
   };
 
   const init = async () => {
-    const settings = await settingsStorage.getValue();
-    await syncContextMenu(settings.locale);
-    await applyIconAction(settings.iconAction);
-    await applyJsonAutoView(settings.jsonAutoView.enabled, settings.jsonAutoView.origins);
-    await gcHandoffs();
+    try {
+      const settings = await settingsStorage.getValue();
+      syncContextMenu(settings.locale);
+      await applyIconAction(settings.iconAction);
+      await applyJsonAutoView(settings.jsonAutoView.enabled, settings.jsonAutoView.origins);
+      await gcHandoffs();
+    } catch {
+      // Ignore startup initialization errors
+    }
   };
 
   settingsStorage.watch((next) => {
     if (next) {
-      void syncContextMenu(next.locale);
+      syncContextMenu(next.locale);
     }
   });
 
@@ -152,32 +210,38 @@ export default defineBackground(() => {
   onMessage('formatActiveTabJson', async () => {
     try {
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-      if (!tab?.id) return { ok: false, error: 'No active tab' };
+      const blocked = await checkTabAccessible(tab);
+      if (blocked) return blocked;
       await chrome.scripting.executeScript({
-        target: { tabId: tab.id },
+        target: { tabId: tab!.id! },
         files: ['content-scripts/json-viewer.js'],
       });
       return { ok: true };
     } catch (err) {
-      return { ok: false, error: err instanceof Error ? err.message : String(err) };
+      return formatTabError(err);
     }
   });
 
   onMessage('captureVisibleTab', async () => {
     try {
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-      if (!tab?.windowId) return { ok: false, error: 'No active tab' };
+      if (tab?.windowId === undefined) {
+        const locale = await getActiveLocale();
+        return { ok: false, error: translate(locale, 'err.noActiveTab'), errorCode: 'noTab' as const };
+      }
       const dataUrl = await chrome.tabs.captureVisibleTab(tab.windowId, { format: 'png' });
       return { ok: true, dataUrl };
     } catch (err) {
-      return { ok: false, error: err instanceof Error ? err.message : String(err) };
+      return formatTabError(err);
     }
   });
 
   onMessage('captureFullPage', async () => {
     try {
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-      if (!tab?.id || tab.windowId === undefined) return { ok: false, error: 'No active tab' };
+      const blocked = await checkTabAccessible(tab);
+      if (blocked) return blocked;
+      if (!tab?.id || tab.windowId === undefined) return { ok: false, error: 'No active tab', errorCode: 'noTab' as const };
 
       const metricsRes = await chrome.scripting.executeScript({
         target: { tabId: tab.id },
@@ -243,30 +307,32 @@ export default defineBackground(() => {
         slices: slices.length,
       };
     } catch (err) {
-      return { ok: false, error: err instanceof Error ? err.message : String(err) };
+      return formatTabError(err);
     }
   });
 
   onMessage('togglePageRuler', async () => {
     try {
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-      if (!tab?.id) return { ok: false, error: 'No active tab' };
+      const blocked = await checkTabAccessible(tab);
+      if (blocked) return blocked;
       await chrome.scripting.executeScript({
-        target: { tabId: tab.id },
+        target: { tabId: tab!.id! },
         files: ['content-scripts/page-ruler.js'],
       });
       return { ok: true };
     } catch (err) {
-      return { ok: false, error: err instanceof Error ? err.message : String(err) };
+      return formatTabError(err);
     }
   });
 
   onMessage('collectPagePerf', async () => {
     try {
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-      if (!tab?.id) return { ok: false, error: 'No active tab' };
+      const blocked = await checkTabAccessible(tab);
+      if (blocked) return blocked;
       const perfRes = await chrome.scripting.executeScript({
-        target: { tabId: tab.id },
+        target: { tabId: tab!.id! },
         func: (): PagePerfSnapshot => {
           const nav = performance.getEntriesByType('navigation')[0] as
             | PerformanceNavigationTiming
@@ -334,7 +400,7 @@ export default defineBackground(() => {
       if (!result) return { ok: false, error: 'Failed to collect performance metrics' };
       return { ok: true, data: result };
     } catch (err) {
-      return { ok: false, error: err instanceof Error ? err.message : String(err) };
+      return formatTabError(err);
     }
   });
 
@@ -378,9 +444,10 @@ export default defineBackground(() => {
   onMessage('getActiveTabSelection', async () => {
     try {
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-      if (!tab?.id) return { ok: false, error: 'No active tab' };
+      const blocked = await checkTabAccessible(tab);
+      if (blocked) return blocked;
       const res = await chrome.scripting.executeScript({
-        target: { tabId: tab.id },
+        target: { tabId: tab!.id! },
         func: () => ({
           text: window.getSelection()?.toString() ?? '',
           url: location.href,
@@ -390,7 +457,7 @@ export default defineBackground(() => {
       const val = res[0]?.result;
       return { ok: true, text: val?.text ?? '', url: val?.url ?? '', title: val?.title ?? '' };
     } catch (err) {
-      return { ok: false, error: err instanceof Error ? err.message : String(err) };
+      return formatTabError(err);
     }
   });
 });

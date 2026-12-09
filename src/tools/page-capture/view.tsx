@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { useT } from '@/src/core/i18n';
 import { sendMessage } from '@/src/core/messaging/protocol';
 import type { ToolViewProps } from '@/src/core/plugin/types';
+import { showPageActionError } from '@/src/core/ui/pageActionToast';
 import { Button } from '@/src/core/ui/primitives';
 import type { AnnotationKind, AnnotationShape } from './core';
 
@@ -127,7 +128,7 @@ export default function PageCaptureView({ onStatus }: ToolViewProps) {
         setShapes([]);
         setImageUrl(res.dataUrl);
       } else {
-        toast.error(res.error);
+        showPageActionError(res, t, captureVisible);
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : String(err));
@@ -144,7 +145,7 @@ export default function PageCaptureView({ onStatus }: ToolViewProps) {
         setShapes([]);
         setImageUrl(res.dataUrl);
       } else {
-        toast.error(res.error);
+        showPageActionError(res, t, captureFull);
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : String(err));

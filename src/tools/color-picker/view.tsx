@@ -5,6 +5,7 @@ import { useT } from '@/src/core/i18n';
 import { sendMessage } from '@/src/core/messaging/protocol';
 import type { ToolViewProps } from '@/src/core/plugin/types';
 import { loadDraft, saveDraft } from '@/src/core/storage/db';
+import { showPageActionError } from '@/src/core/ui/pageActionToast';
 import { Button } from '@/src/core/ui/primitives';
 import { hexToRgb, pushColorHistory, rgbToFormats } from './core';
 
@@ -70,7 +71,7 @@ export default function ColorPickerView({ onStatus }: ToolViewProps) {
       if (res.ok) {
         setTabImage(res.dataUrl);
       } else {
-        toast.error(res.error);
+        showPageActionError(res, t, captureForMagnifier);
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : String(err));

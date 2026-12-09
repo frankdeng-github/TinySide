@@ -19,15 +19,15 @@ describe('i18n dictionaries & 3-mode locale', () => {
   it('formats zh-en bilingual strings with deduplication and overrides', () => {
     expect(translate('zh-CN', 'json.action.format')).toBe('格式化');
     expect(translate('en', 'json.action.format')).toBe('Format');
-    expect(translate('zh-en', 'json.action.format')).toBe('格式化 / Format');
+    expect(translate('zh-en', 'json.action.format')).toBe('Format / 格式化');
 
     // Identical strings should not double-concatenate
     expect(translate('zh-en', 'cat.ai')).toBe('AI');
     expect(translate('zh-en', 'api.tab.http')).toBe('HTTP');
 
     // Special overrides
-    expect(translate('zh-en', 'appNameFull')).toBe('小锦囊 TinySide');
-    expect(translate('zh-en', 'settings.language.zh-en')).toBe('中英双语');
+    expect(translate('zh-en', 'appNameFull')).toBe('TinySide 小锦囊');
+    expect(translate('zh-en', 'settings.language.zh-en')).toBe('English / 中文');
   });
 
   it('cycles through zh-CN -> en -> zh-en and resolves primaryLang', () => {
@@ -36,7 +36,7 @@ describe('i18n dictionaries & 3-mode locale', () => {
     expect(cycleLocale('zh-en')).toBe('zh-CN');
 
     expect(primaryLang('zh-CN')).toBe('zh-CN');
-    expect(primaryLang('zh-en')).toBe('zh-CN');
+    expect(primaryLang('zh-en')).toBe('en');
     expect(primaryLang('en')).toBe('en');
   });
 });

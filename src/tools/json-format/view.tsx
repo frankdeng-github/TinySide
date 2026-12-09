@@ -6,6 +6,7 @@ import { sendMessage } from '@/src/core/messaging/protocol';
 import type { ToolViewProps } from '@/src/core/plugin/types';
 import { loadDraft, saveDraft } from '@/src/core/storage/db';
 import { CodeEditor } from '@/src/core/ui/CodeEditor';
+import { showPageActionError } from '@/src/core/ui/pageActionToast';
 import { Badge, Button, SegmentedControl } from '@/src/core/ui/primitives';
 import { SplitPane } from '@/src/core/ui/SplitPane';
 import { createWorkerClient } from '@/src/core/workers/rpc';
@@ -189,7 +190,7 @@ export default function JsonFormatView({
     try {
       const res = await sendMessage('formatActiveTabJson', undefined);
       if (!res.ok) {
-        toast.error(res.error ?? t('settings.permissionDenied'));
+        showPageActionError(res, t, handleFormatActivePage);
       }
     } catch {
       toast.error(t('settings.permissionDenied'));

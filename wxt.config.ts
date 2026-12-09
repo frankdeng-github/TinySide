@@ -12,6 +12,7 @@ export default defineConfig({
     name: browser === 'chrome' ? '__MSG_extNameChrome__' : '__MSG_extName__',
     short_name: '__MSG_extShortName__',
     description: '__MSG_extDescription__',
+    homepage_url: 'https://github.com/frankdeng-github/TinySide',
     default_locale: 'en',
     minimum_chrome_version: '116',
     permissions: [
