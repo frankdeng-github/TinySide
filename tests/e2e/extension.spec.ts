@@ -53,9 +53,9 @@ test('1. Popup opens cleanly, detects timestamp, and disables soon tools', async
   const searchInput = page.locator('input[cmdk-input]');
   await expect(searchInput).toBeVisible();
 
-  // Soon tools must be aria-disabled (24 total - 8 Wave 1 ready = 16 soon)
+  // Soon tools must be aria-disabled (24 total - 15 Wave 1+2 ready = 9 soon)
   const soonItems = page.locator('[aria-disabled="true"]');
-  expect(await soonItems.count()).toBe(16);
+  expect(await soonItems.count()).toBe(9);
 
   // Paste/type 13-digit timestamp
   await searchInput.fill('1786543219876');
@@ -65,6 +65,12 @@ test('1. Popup opens cleanly, detects timestamp, and disables soon tools', async
   // Paste/type JWT -> en-decode ranks first
   await searchInput.fill('eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjMifQ.sig');
   await expect(page.locator('[cmdk-item]').first()).toContainText(/Encode \/ Decode|编解码/);
+
+  // Paste/type PNG data URI -> image-base64 ranks first
+  await searchInput.fill(
+    'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk',
+  );
+  await expect(page.locator('[cmdk-item]').first()).toContainText(/Image Base64|图片 Base64/);
 
   await page.evaluate(
     () => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))),
@@ -273,6 +279,73 @@ test('7. Wave 1 smoke: en-decode, radix-color, regexp-tester, json-diff, code-fo
   await page.getByTestId('api-url-input').fill(`http://127.0.0.1:${port}/ping`);
   await page.getByTestId('api-send-btn').click();
   await expect(page.getByTestId('api-response-editor')).toContainText('1786543219876543210');
+
+  expect(errors).toEqual([]);
+  await page.close();
+  server.close();
+});
+
+test('8. Wave 2 smoke & Shadow DOM page-ruler', async () => {
+  const page = await context.newPage();
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.setViewportSize({ width: 1280, height: 800 });
+
+  // 1. qrcode-barcode
+  await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=qrcode-barcode`);
+  await expect(page.getByTestId('qr-canvas')).toBeVisible();
+  await page.getByRole('tab', { name: /Barcode|条形码/ }).click();
+  await expect(page.getByTestId('barcode-canvas')).toBeVisible();
+
+  // 2. image-base64
+  await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=image-base64`);
+  await expect(page.getByTestId('img64-preview')).toBeVisible();
+
+  // 3. svg-converter (XSS sanitization)
+  await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=svg-converter`);
+  await page
+    .getByTestId('svg-input')
+    .fill('<svg width="64" height="64"><script>window.__xss=1</script><rect width="64" height="64" fill="#0F766E"/></svg>');
+  await expect(page.getByTestId('svg-preview')).toBeVisible();
+  expect(await page.evaluate(() => (window as unknown as { __xss?: number }).__xss)).toBeUndefined();
+
+  // 4. color-picker, page-capture, page-ruler, perf-monitor
+  await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=color-picker`);
+  await expect(page.locator('body')).toContainText('#0F766E');
+
+  await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=page-capture`);
+  await expect(page.locator('body')).toContainText(/Capture Visible|可视区域截图/);
+
+  await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=page-ruler`);
+  await expect(page.locator('body')).toContainText('16px = 1rem');
+
+  await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=perf-monitor`);
+  await page.getByTestId('perf-demo-btn').click();
+  await expect(page.locator('body')).toContainText('1180 ms');
+
+  // 5. Shadow DOM page-ruler content script
+  const server = http.createServer((_req, res) => {
+    res.writeHead(200, { 'Content-Type': 'text/html' });
+    res.end('<html><body><div id="box" style="width:120px;height:60px;">Hello</div></body></html>');
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address();
+  const port = typeof addr === 'object' && addr ? addr.port : 0;
+
+  await page.goto(`http://127.0.0.1:${port}/`);
+  await page.evaluate(() => {
+    (window as unknown as { chrome: unknown }).chrome = {
+      runtime: { id: 'test-ext', getURL: (p: string) => p },
+    };
+  });
+  const rulerScript = readFileSync(
+    path.join(EXT_DIR, 'content-scripts/page-ruler.js'),
+    'utf-8',
+  );
+  await page.addScriptTag({ content: rulerScript });
+  await expect(page.locator('tinyside-page-ruler')).toBeAttached();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('tinyside-page-ruler')).not.toBeAttached();
 
   expect(errors).toEqual([]);
   await page.close();

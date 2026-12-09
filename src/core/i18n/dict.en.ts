@@ -242,6 +242,51 @@ export const enDict = {
   'api.ws.clear': 'Clear',
   'api.history.clear': 'Clear History',
   'api.history.empty': 'No request history yet',
+
+  // page-capture
+  'cap.visible': 'Capture Visible',
+  'cap.fullPage': 'Capture Full Page',
+  'cap.openImage': 'Open Image',
+  'cap.undo': 'Undo',
+  'cap.clear': 'Clear',
+  'cap.empty': 'Capture the current tab, open an image, or paste a screenshot (Ctrl+V)',
+
+  // color-picker
+  'pick.screen': 'Pick from Screen',
+  'pick.tabMagnifier': 'Capture Tab & Pick',
+  'pick.history': 'History',
+  'pick.clearHistory': 'Clear',
+
+  // page-ruler
+  'ruler.toggle': 'Toggle Page Ruler',
+  'ruler.hint': 'Hover to inspect box model · Click to pin anchor · Esc to close',
+  'ruler.unitConv': 'CSS Unit Converter',
+
+  // qrcode-barcode
+  'qr.tab.generate': 'QR Generate',
+  'qr.tab.decode': 'QR Decode',
+  'qr.tab.barcode': 'Barcode',
+  'qr.ecc': 'ECC',
+  'qr.logo': 'Logo',
+  'qr.dropImage': 'Drop, select, or paste (Ctrl+V) a QR image',
+  'qr.decoded': 'Decoded Result',
+
+  // image-base64
+  'img64.dropImage': 'Drop, select, or paste an image',
+  'img64.copyCss': 'Copy CSS',
+  'img64.copyHtml': 'Copy <img>',
+
+  // svg-converter
+  'svg.upload': 'Upload .svg',
+  'svg.scale': 'Scale',
+  'svg.bg': 'Background',
+  'svg.export': 'Export',
+
+  // perf-monitor
+  'perf.analyze': 'Analyze Current Page',
+  'perf.demo': 'Load Demo',
+  'perf.waterfall': 'Navigation Waterfall',
+  'perf.resources': 'Slowest Resources',
 } as const;
 
 export type DictKey = keyof typeof enDict;

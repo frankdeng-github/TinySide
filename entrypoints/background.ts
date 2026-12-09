@@ -1,4 +1,9 @@
-import { onMessage } from '@/src/core/messaging/protocol';
+import {
+  onMessage,
+  sendMessage,
+  type CaptureSlice,
+  type PagePerfSnapshot,
+} from '@/src/core/messaging/protocol';
 import { createHandoff, gcHandoffs } from '@/src/core/storage/db';
 import { pendingToolStorage, settingsStorage } from '@/src/core/storage/settings';
 
@@ -45,6 +50,20 @@ async function applyJsonAutoView(enabled: boolean, origins: string[]) {
   ]);
 
   return { registered: true, count: validOrigins.length };
+}
+
+async function ensureOffscreenDocument() {
+  try {
+    const hasDoc = await chrome.offscreen.hasDocument();
+    if (hasDoc) return;
+  } catch {
+    // Fallback to createDocument
+  }
+  await chrome.offscreen.createDocument({
+    url: 'offscreen.html',
+    reasons: [chrome.offscreen.Reason.BLOBS],
+    justification: 'Stitch scrolling screenshot slices onto a Canvas.',
+  });
 }
 
 export default defineBackground(() => {
@@ -129,6 +148,181 @@ export default defineBackground(() => {
         files: ['content-scripts/json-viewer.js'],
       });
       return { ok: true };
+    } catch (err) {
+      return { ok: false, error: err instanceof Error ? err.message : String(err) };
+    }
+  });
+
+  onMessage('captureVisibleTab', async () => {
+    try {
+      const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+      if (!tab?.windowId) return { ok: false, error: 'No active tab' };
+      const dataUrl = await chrome.tabs.captureVisibleTab(tab.windowId, { format: 'png' });
+      return { ok: true, dataUrl };
+    } catch (err) {
+      return { ok: false, error: err instanceof Error ? err.message : String(err) };
+    }
+  });
+
+  onMessage('captureFullPage', async () => {
+    try {
+      const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+      if (!tab?.id || tab.windowId === undefined) return { ok: false, error: 'No active tab' };
+
+      const metricsRes = await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        func: () => ({
+          scrollWidth: document.documentElement.scrollWidth,
+          scrollHeight: document.documentElement.scrollHeight,
+          clientWidth: document.documentElement.clientWidth,
+          clientHeight: document.documentElement.clientHeight,
+          dpr: window.devicePixelRatio || 1,
+          origY: window.scrollY,
+        }),
+      });
+      const metrics = metricsRes[0]?.result;
+      if (!metrics) return { ok: false, error: 'Failed to read page metrics' };
+
+      const maxHeight = Math.min(metrics.scrollHeight, metrics.clientHeight * 15);
+      const offsets: number[] = [];
+      for (let y = 0; y < maxHeight; y += metrics.clientHeight) {
+        offsets.push(Math.min(y, Math.max(0, maxHeight - metrics.clientHeight)));
+      }
+      const uniqueOffsets = Array.from(new Set(offsets));
+      const slices: CaptureSlice[] = [];
+
+      for (const targetY of uniqueOffsets) {
+        const scrollRes = await chrome.scripting.executeScript({
+          target: { tabId: tab.id },
+          func: (yPos: number) => {
+            window.scrollTo(0, yPos);
+            return window.scrollY;
+          },
+          args: [targetY],
+        });
+        const actualY = scrollRes[0]?.result;
+        await new Promise((r) => setTimeout(r, 550));
+        const dataUrl = await chrome.tabs.captureVisibleTab(tab.windowId, { format: 'png' });
+        slices.push({
+          dataUrl,
+          y: actualY ?? targetY,
+          viewportHeight: metrics.clientHeight,
+        });
+      }
+
+      await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        func: (origY: number) => window.scrollTo(0, origY),
+        args: [metrics.origY],
+      });
+
+      await ensureOffscreenDocument();
+      const stitched = await sendMessage('stitchCaptureOffscreen', {
+        width: metrics.clientWidth,
+        height: maxHeight,
+        dpr: metrics.dpr,
+        slices,
+      });
+      if (!stitched.ok) return stitched;
+
+      return {
+        ok: true,
+        dataUrl: stitched.dataUrl,
+        width: metrics.clientWidth,
+        height: maxHeight,
+        slices: slices.length,
+      };
+    } catch (err) {
+      return { ok: false, error: err instanceof Error ? err.message : String(err) };
+    }
+  });
+
+  onMessage('togglePageRuler', async () => {
+    try {
+      const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+      if (!tab?.id) return { ok: false, error: 'No active tab' };
+      await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        files: ['content-scripts/page-ruler.js'],
+      });
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: err instanceof Error ? err.message : String(err) };
+    }
+  });
+
+  onMessage('collectPagePerf', async () => {
+    try {
+      const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+      if (!tab?.id) return { ok: false, error: 'No active tab' };
+      const perfRes = await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        func: (): PagePerfSnapshot => {
+          const nav = performance.getEntriesByType('navigation')[0] as
+            | PerformanceNavigationTiming
+            | undefined;
+          const paints = performance.getEntriesByType('paint');
+          const fcpEntry = paints.find((p) => p.name === 'first-contentful-paint');
+          const lcpEntries = performance.getEntriesByType('largest-contentful-paint');
+          const lcpEntry = lcpEntries[lcpEntries.length - 1];
+          const clsEntries = performance.getEntriesByType('layout-shift') as Array<
+            PerformanceEntry & { value?: number; hadRecentInput?: boolean }
+          >;
+          const cls = clsEntries.reduce(
+            (sum, e) => (!e.hadRecentInput && e.value ? sum + e.value : sum),
+            0,
+          );
+          const longTasks = performance.getEntriesByType('longtask');
+          const resources = (
+            performance.getEntriesByType('resource') as PerformanceResourceTiming[]
+          )
+            .map((r) => ({
+              name: r.name,
+              initiatorType: r.initiatorType || 'other',
+              duration: Math.round(r.duration),
+              transferSize: r.transferSize || 0,
+            }))
+            .sort((a, b) => b.duration - a.duration)
+            .slice(0, 50);
+
+          const dns = nav ? Math.max(0, nav.domainLookupEnd - nav.domainLookupStart) : 0;
+          const tcp = nav ? Math.max(0, nav.connectEnd - nav.connectStart) : 0;
+          const tls =
+            nav && nav.secureConnectionStart > 0
+              ? Math.max(0, nav.connectEnd - nav.secureConnectionStart)
+              : 0;
+          const ttfb = nav ? Math.max(0, nav.responseStart - nav.requestStart) : 0;
+          const download = nav ? Math.max(0, nav.responseEnd - nav.responseStart) : 0;
+          const domParse = nav ? Math.max(0, nav.domInteractive - nav.responseEnd) : 0;
+          const load = nav ? Math.max(0, nav.loadEventEnd - nav.domContentLoadedEventEnd) : 0;
+          const total = nav ? Math.max(0, nav.loadEventEnd || nav.domComplete) : 0;
+
+          const mem = (performance as unknown as { memory?: { usedJSHeapSize: number } }).memory;
+          return {
+            url: location.href,
+            ttfb: Math.round(ttfb),
+            fcp: fcpEntry ? Math.round(fcpEntry.startTime) : null,
+            lcp: lcpEntry ? Math.round(lcpEntry.startTime) : null,
+            cls: Number(cls.toFixed(4)),
+            longTaskCount: longTasks.length,
+            navigation: {
+              dns: Math.round(dns),
+              tcp: Math.round(tcp),
+              tls: Math.round(tls),
+              ttfb: Math.round(ttfb),
+              download: Math.round(download),
+              domParse: Math.round(domParse),
+              load: Math.round(load),
+              total: Math.round(total),
+            },
+            resources,
+            memoryUsedMB: mem ? Number((mem.usedJSHeapSize / (1024 * 1024)).toFixed(1)) : undefined,
+          };
+        },
+      });
+      const result = perfRes[0]?.result;
+      if (!result) return { ok: false, error: 'Failed to collect performance metrics' };
+      return { ok: true, data: result };
     } catch (err) {
       return { ok: false, error: err instanceof Error ? err.message : String(err) };
     }

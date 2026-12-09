@@ -244,4 +244,49 @@ export const zhCNDict: Dict = {
   'api.ws.clear': '清空',
   'api.history.clear': '清空历史',
   'api.history.empty': '暂无请求历史',
-};
+
+  // page-capture
+  'cap.visible': '可视区域截图',
+  'cap.fullPage': '整页滚动截屏',
+  'cap.openImage': '打开图片',
+  'cap.undo': '撤销',
+  'cap.clear': '清空标注',
+  'cap.empty': '点击上方按钮截屏、打开图片，或直接粘贴截图（Ctrl+V）',
+
+  // color-picker
+  'pick.screen': '屏幕取色',
+  'pick.tabMagnifier': '截取当前页取色',
+  'pick.history': '历史色板',
+  'pick.clearHistory': '清空',
+
+  // page-ruler
+  'ruler.toggle': '开启 / 关闭页面标尺',
+  'ruler.hint': '悬停查看盒模型 · 点击固定锚点测距 · Esc 退出',
+  'ruler.unitConv': 'CSS 单位换算',
+
+  // qrcode-barcode
+  'qr.tab.generate': '生成二维码',
+  'qr.tab.decode': '识别二维码',
+  'qr.tab.barcode': '条形码',
+  'qr.ecc': '容错',
+  'qr.logo': 'Logo',
+  'qr.dropImage': '拖拽、选择或粘贴（Ctrl+V）二维码图片',
+  'qr.decoded': '识别结果',
+
+  // image-base64
+  'img64.dropImage': '拖拽、选择或粘贴图片',
+  'img64.copyCss': '复制 CSS',
+  'img64.copyHtml': '复制 <img>',
+
+  // svg-converter
+  'svg.upload': '上传 .svg',
+  'svg.scale': '倍率',
+  'svg.bg': '背景',
+  'svg.export': '导出',
+
+  // perf-monitor
+  'perf.analyze': '分析当前页面',
+  'perf.demo': '加载示例',
+  'perf.waterfall': '加载瀑布图',
+  'perf.resources': '最慢资源',
+} as const;
