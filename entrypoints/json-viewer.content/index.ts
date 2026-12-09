@@ -44,7 +44,6 @@ function formatLossless(raw: string): { ok: true; text: string } | { ok: false }
 }
 
 export default defineContentScript({
-  matches: ['https://*/*', 'http://*/*'],
   registration: 'runtime',
   cssInjectionMode: 'ui',
   async main(ctx) {

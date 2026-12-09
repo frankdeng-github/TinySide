@@ -78,7 +78,7 @@ export function CommandPalette({ open, onOpenChange, onSelectTool }: CommandPale
           aria-label={t('searchChip')}
           className="fixed left-1/2 top-[12%] z-50 w-[min(560px,calc(100vw-16px))] -translate-x-1/2 overflow-hidden rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[0_8px_24px_rgba(0,0,0,0.12)] focus:outline-none"
         >
-          <Command shouldFilter={!pastedPayload} className="flex flex-col">
+          <Command shouldFilter={!pastedPayload && detections.length === 0} className="flex flex-col">
             <div className="flex h-10 items-center gap-2 border-b border-[var(--border-subtle)] px-3">
               <Search size={15} className="shrink-0 text-[var(--text-tertiary)]" />
               <Command.Input

@@ -35,14 +35,14 @@ export function SettingsSheet({ open, onOpenChange, settings, onUpdate }: Settin
     }
   };
 
-  const requestOriginPermission = async (originPattern: string) => {
+  const requestOriginPermission = async (originPatterns: string[]) => {
     try {
-      const granted = await chrome.permissions.request({ origins: [originPattern] });
+      const granted = await chrome.permissions.request({ origins: originPatterns });
       if (!granted) {
         toast.error(t('settings.permissionDenied'));
         return;
       }
-      const nextOrigins = Array.from(new Set([...settings.jsonAutoView.origins, originPattern]));
+      const nextOrigins = Array.from(new Set([...settings.jsonAutoView.origins, ...originPatterns]));
       await syncJsonAutoView(true, nextOrigins);
       toast.success(t('settings.permissionGranted'));
     } catch {
@@ -58,7 +58,7 @@ export function SettingsSheet({ open, onOpenChange, settings, onUpdate }: Settin
         return;
       }
       const url = new URL(tab.url);
-      await requestOriginPermission(`${url.origin}/*`);
+      await requestOriginPermission([`${url.origin}/*`]);
     } catch {
       toast.error(t('settings.permissionDenied'));
     }
@@ -173,7 +173,7 @@ export function SettingsSheet({ open, onOpenChange, settings, onUpdate }: Settin
                 <Button
                   variant="secondary"
                   size="xs"
-                  onClick={() => requestOriginPermission('https://*/*')}
+                  onClick={() => requestOriginPermission(['https://*/*', 'http://*/*'])}
                 >
                   {t('settings.authorizeAllSites')}
                 </Button>

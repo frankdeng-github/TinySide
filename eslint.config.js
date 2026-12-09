@@ -45,13 +45,15 @@ export default tseslint.config(
         'error',
         {
           default: 'allow',
-          rules: [
+          policies: [
             {
-              from: { type: 'tool' },
+              from: { element: { type: 'tool' } },
               disallow: {
                 to: {
-                  type: 'tool',
-                  captured: { toolId: '!{{from.toolId}}' },
+                  element: {
+                    type: 'tool',
+                    captured: { toolId: '!{{from.toolId}}' },
+                  },
                 },
               },
               message: 'Cross-tool imports are forbidden. Move shared code to src/core/.',

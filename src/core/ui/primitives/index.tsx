@@ -140,13 +140,13 @@ export function Switch({
       onCheckedChange={onCheckedChange}
       aria-label={ariaLabel}
       className={cn(
-        'relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border border-[var(--border-subtle)] transition-colors duration-150',
+        'relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border border-[var(--border-subtle)] transition-colors duration-150 motion-reduce:transition-none',
         checked ? 'bg-[var(--accent)]' : 'bg-[var(--bg-muted)]',
       )}
     >
       <RadixSwitch.Thumb
         className={cn(
-          'pointer-events-none block h-3.5 w-3.5 rounded-full bg-white transition-transform duration-150',
+          'pointer-events-none block h-3.5 w-3.5 rounded-full bg-white transition-transform duration-150 motion-reduce:transition-none',
           checked ? 'translate-x-[18px]' : 'translate-x-[2px]',
         )}
       />

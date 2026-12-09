@@ -176,6 +176,7 @@ export function CodeEditor({
       parent: host,
     });
     viewRef.current = view;
+    (host as unknown as { __cmView?: EditorView }).__cmView = view;
 
     return () => {
       view.destroy();

@@ -107,7 +107,7 @@ function PopupInner({
 
   return (
     <div className="flex h-[560px] w-[380px] flex-col overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-      <Command shouldFilter={!pastedPayload} className="flex min-h-0 flex-1 flex-col">
+      <Command shouldFilter={!pastedPayload && detections.length === 0} className="flex min-h-0 flex-1 flex-col">
         <div className="flex h-10 shrink-0 items-center gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3">
           <Search size={15} className="shrink-0 text-[var(--text-tertiary)]" />
           <Command.Input

@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm build
+      - run: pnpm build:edge
+      - run: pnpm test
+      - run: pnpm bench
+      - run: pnpm zip
+      - run: pnpm zip:edge
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install chromium --with-deps
+
+      - name: Run Playwright E2E
+        run: xvfb-run -a pnpm test:e2e
+
+      - name: Upload Extension Zips
+        uses: actions/upload-artifact@v4
+        with:
+          name: tinyside-mv3-zips
+          path: .output/*.zip
