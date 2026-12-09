@@ -66,14 +66,14 @@ export default function RadixColorView({
       if (colorFormats) {
         onStatus({ kind: 'valid', label: colorFormats.hex, meta: [colorFormats.oklch] });
       } else {
-        onStatus({ kind: 'error', label: 'Invalid color' });
+        onStatus({ kind: 'error', label: t('radix.invalidColor') });
       }
     } else {
       onInputChange?.(radixInput);
       if (radixResult.ok) {
         onStatus({
           kind: 'valid',
-          label: `Base ${fromBase}`,
+          label: `${t('radix.basePrefix')} ${fromBase}`,
           meta: [`${radixResult.data.bits} ${t('radix.bits')}`],
         });
       } else {
@@ -123,7 +123,7 @@ export default function RadixColorView({
           <div className="flex items-center gap-2">
             <input
               type="color"
-              aria-label="Color picker"
+              aria-label={t('radix.mode.color')}
               value={colorFormats?.hex ?? '#0F766E'}
               onChange={(e) => setColorInput(e.target.value)}
               className="h-9 w-11 shrink-0 cursor-pointer rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5"
@@ -184,9 +184,9 @@ export default function RadixColorView({
 
                 <div className="grid grid-cols-3 gap-2 text-[11px]">
                   {[
-                    { name: 'Light #FFF', c: lightContrast, bg: '#FFFFFF' },
-                    { name: 'Dark #161615', c: darkContrast, bg: '#161615' },
-                    { name: 'Custom', c: customContrast, bg: customBg },
+                    { name: t('radix.bgLight'), c: lightContrast, bg: '#FFFFFF' },
+                    { name: t('radix.bgDark'), c: darkContrast, bg: '#161615' },
+                    { name: t('radix.bgCustomShort'), c: customContrast, bg: customBg },
                   ].map((item) => (
                     <div
                       key={item.name}
@@ -234,7 +234,7 @@ export default function RadixColorView({
             >
               {[2, 8, 10, 16, 32, 36].map((b) => (
                 <option key={b} value={b}>
-                  Base {b}
+                  {t('radix.basePrefix')} {b}
                 </option>
               ))}
             </select>

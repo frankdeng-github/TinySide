@@ -187,20 +187,20 @@ export default function ApiClientView({
       const nowStr = () => new Date().toLocaleTimeString();
       ws.onopen = () => {
         setWsConnected(true);
-        setWsLogs((prev) => [...prev, { dir: 'sys', text: `Connected to ${wsUrl}`, ts: nowStr() }]);
-        onStatus({ kind: 'valid', label: 'WS Connected' });
+        setWsLogs((prev) => [...prev, { dir: 'sys', text: `${t('api.ws.connected')}: ${wsUrl}`, ts: nowStr() }]);
+        onStatus({ kind: 'valid', label: t('api.ws.connected') });
       };
       ws.onmessage = (ev) => {
         setWsLogs((prev) => [...prev, { dir: 'recv', text: String(ev.data), ts: nowStr() }]);
       };
       ws.onerror = () => {
-        setWsLogs((prev) => [...prev, { dir: 'sys', text: 'WebSocket error', ts: nowStr() }]);
-        onStatus({ kind: 'error', label: 'WS Error' });
+        setWsLogs((prev) => [...prev, { dir: 'sys', text: t('api.ws.error'), ts: nowStr() }]);
+        onStatus({ kind: 'error', label: t('api.ws.error') });
       };
       ws.onclose = () => {
         setWsConnected(false);
-        setWsLogs((prev) => [...prev, { dir: 'sys', text: 'Disconnected', ts: nowStr() }]);
-        onStatus({ kind: 'idle', label: 'WS Disconnected' });
+        setWsLogs((prev) => [...prev, { dir: 'sys', text: t('api.ws.disconnected'), ts: nowStr() }]);
+        onStatus({ kind: 'idle', label: t('api.ws.disconnected') });
       };
     } catch (err) {
       toast.error(err instanceof Error ? err.message : String(err));
@@ -250,7 +250,7 @@ export default function ApiClientView({
           {/* URL bar */}
           <div className="flex items-center gap-1.5">
             <select
-              aria-label="Method"
+              aria-label={t('api.method')}
               value={method}
               onChange={(e) => setMethod(e.target.value)}
               className="h-8 rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 font-mono text-[12px] font-semibold"
@@ -341,7 +341,7 @@ export default function ApiClientView({
                         <input
                           type="text"
                           value={h.key}
-                          placeholder="Header"
+                          placeholder={t('api.headerKey')}
                           onChange={(e) =>
                             setHeaders((prev) =>
                               prev.map((row, idx) =>
@@ -354,7 +354,7 @@ export default function ApiClientView({
                         <input
                           type="text"
                           value={h.value}
-                          placeholder="Value"
+                          placeholder={t('api.headerValue')}
                           onChange={(e) =>
                             setHeaders((prev) =>
                               prev.map((row, idx) =>
@@ -467,7 +467,7 @@ export default function ApiClientView({
                     log.dir === 'sent' ? 'accent' : log.dir === 'recv' ? 'success' : 'muted'
                   }
                 >
-                  {log.dir}
+                  {t(`api.ws.dir.${log.dir}` as Parameters<typeof t>[0])}
                 </Badge>
                 <span className="break-all">{log.text}</span>
               </div>

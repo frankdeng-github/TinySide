@@ -45,13 +45,13 @@ export default function IdPasswordView({ initialInput, onStatus }: ToolViewProps
 
   useEffect(() => {
     if (tab === 'ids') {
-      onStatus({ kind: 'valid', label: idKind.toUpperCase(), meta: [`${ids.length} generated`] });
+      onStatus({ kind: 'valid', label: idKind.toUpperCase(), meta: [`${ids.length} ${t('idpw.generated')}`] });
     } else if (tab === 'snowflake') {
-      onStatus({ kind: 'valid', label: 'Snowflake 64-bit' });
+      onStatus({ kind: 'valid', label: t('idpw.snowflake64') });
     } else {
-      onStatus({ kind: 'valid', label: `${pwLen} chars`, meta: [`${pwState.entropyBits} bits`] });
+      onStatus({ kind: 'valid', label: `${pwLen} ${t('common.chars')}`, meta: [`${pwState.entropyBits} bits`] });
     }
-  }, [tab, idKind, ids.length, pwLen, pwState.entropyBits, onStatus]);
+  }, [tab, idKind, ids.length, pwLen, pwState.entropyBits, onStatus, t]);
 
   const copyText = async (val: string) => {
     try {
@@ -140,10 +140,10 @@ export default function IdPasswordView({ initialInput, onStatus }: ToolViewProps
           {sfDecoded && (
             <div className="divide-y divide-[var(--border-subtle)] rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[12px]">
               {[
-                ['ISO Time', sfDecoded.iso],
-                ['Datacenter', String(sfDecoded.datacenterId)],
-                ['Worker', String(sfDecoded.workerId)],
-                ['Sequence', String(sfDecoded.sequence)],
+                [t('idpw.sf.iso'), sfDecoded.iso],
+                [t('idpw.sf.datacenter'), String(sfDecoded.datacenterId)],
+                [t('idpw.sf.worker'), String(sfDecoded.workerId)],
+                [t('idpw.sf.sequence'), String(sfDecoded.sequence)],
               ].map(([k, v]) => (
                 <div key={k} className="flex h-8 items-center justify-between px-2.5">
                   <span className="text-[var(--text-secondary)]">{k}</span>

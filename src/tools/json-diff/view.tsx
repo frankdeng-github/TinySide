@@ -240,7 +240,7 @@ export default function JsonDiffView({
                                 : 'accent'
                           }
                         >
-                          {entry.kind}
+                          {t(`diff.filter.${entry.kind}` as Parameters<typeof t>[0])}
                         </Badge>
                         <span className="truncate font-medium text-[var(--text-primary)]">
                           {entry.path}

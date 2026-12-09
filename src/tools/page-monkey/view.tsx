@@ -48,10 +48,10 @@ export default function PageMonkeyView({ onStatus }: ToolViewProps) {
     const enabledCount = scripts.filter((s) => s.enabled).length;
     onStatus({
       kind: 'idle',
-      label: `${scripts.length} scripts`,
-      meta: [`${enabledCount} enabled`],
+      label: `${scripts.length} ${t('monkey.scriptsCount')}`,
+      meta: [`${enabledCount} ${t('monkey.enabledCount')}`],
     });
-  }, [scripts, onStatus]);
+  }, [scripts, onStatus, t]);
 
   const updateActive = (patch: Partial<UserscriptRecord>) => {
     if (!active) return;
@@ -137,9 +137,9 @@ export default function PageMonkeyView({ onStatus }: ToolViewProps) {
       })),
     });
     if (res.ok) {
-      toast.success(`Synced ${res.registered} script(s)`);
+      toast.success(`${t('monkey.synced')} ${res.registered}`);
     } else {
-      toast.error(res.error ?? 'Failed to sync userScripts');
+      toast.error(res.error ?? t('monkey.syncFailed'));
     }
   };
 
@@ -225,7 +225,7 @@ export default function PageMonkeyView({ onStatus }: ToolViewProps) {
                 placeholder={t('monkey.matches')}
                 className="h-7 min-w-0 flex-1 rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 font-mono text-[11px]"
               />
-              <Button variant="ghost" size="xs" onClick={removeActive}>
+              <Button variant="ghost" size="xs" onClick={removeActive} title={t('common.delete')}>
                 <Trash2 size={12} />
               </Button>
             </div>

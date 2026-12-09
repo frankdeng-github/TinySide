@@ -3,7 +3,7 @@ import { z } from 'zod';
 
 export const settingsSchema = z.object({
   theme: z.enum(['system', 'light', 'dark']).default('system'),
-  locale: z.enum(['auto', 'zh-CN', 'en']).default('auto'),
+  locale: z.enum(['auto', 'zh-CN', 'en', 'zh-en']).default('auto'),
   iconAction: z.enum(['popup', 'sidepanel']).default('popup'),
   favorites: z.array(z.string()).default(['json-format', 'datetime-calc']),
   disabledTools: z.array(z.string()).default([]),

@@ -160,14 +160,14 @@ export default function EnDecodeView({
 
   useEffect(() => {
     if (tab === 'hash') {
-      onStatus({ kind: 'valid', label: 'Hash', meta: [`${input.length} chars`] });
+      onStatus({ kind: 'valid', label: t('codec.tab.hash'), meta: [`${input.length} ${t('common.chars')}`] });
       return;
     }
     if (tab === 'gzip') {
       onStatus(
         asyncError
           ? { kind: 'error', label: asyncError }
-          : { kind: 'valid', label: 'Gzip', meta: [`${asyncOutput.length} chars`] },
+          : { kind: 'valid', label: 'Gzip', meta: [`${asyncOutput.length} ${t('common.chars')}`] },
       );
       return;
     }
@@ -176,7 +176,7 @@ export default function EnDecodeView({
     } else if (syncResult?.ok) {
       onStatus({ kind: 'valid', label: tab.toUpperCase() });
     }
-  }, [tab, input.length, asyncError, asyncOutput.length, syncResult, onStatus]);
+  }, [tab, input.length, asyncError, asyncOutput.length, syncResult, onStatus, t]);
 
   const copyText = async (text: string) => {
     try {
@@ -321,7 +321,7 @@ export default function EnDecodeView({
               size="xs"
               onClick={() => setTab(item.id)}
             >
-              {item.label}
+              {item.id === 'hash' ? t('codec.tab.hash') : item.label}
             </Button>
           ))}
         </div>

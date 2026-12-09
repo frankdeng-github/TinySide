@@ -112,7 +112,7 @@ export default function SvgConverterView({
       <div className="flex flex-wrap items-center justify-between gap-1.5 rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-muted)] p-1 text-[11px]">
         <div className="flex items-center gap-1.5">
           <select
-            aria-label="Format"
+            aria-label={t('common.format')}
             value={format}
             onChange={(e) => setFormat(e.target.value as typeof format)}
             className="h-6 rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5"
@@ -139,8 +139,8 @@ export default function SvgConverterView({
             onChange={(e) => setBgMode(e.target.value as typeof bgMode)}
             className="h-6 rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5"
           >
-            <option value="transparent">Transparent</option>
-            <option value="white">White</option>
+            <option value="transparent">{t('svg.bgTransparent')}</option>
+            <option value="white">{t('svg.bgWhite')}</option>
           </select>
         </div>
 

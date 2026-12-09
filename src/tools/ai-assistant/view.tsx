@@ -50,7 +50,7 @@ export default function AiAssistantView({ initialInput, onStatus }: ToolViewProp
       if (res.ok && res.text) {
         setInput(res.text);
       } else {
-        toast.info('No text selected on active tab');
+        toast.info(t('ai.noSelection'));
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : String(err));
@@ -61,7 +61,7 @@ export default function AiAssistantView({ initialInput, onStatus }: ToolViewProp
     if (!input.trim()) return;
     if (!cfg.apiKey && !cfg.baseUrl.includes('localhost') && !cfg.baseUrl.includes('127.0.0.1')) {
       setCfgOpen(true);
-      toast.info('Enter your API Key (or use local Ollama)');
+      toast.info(t('ai.needKey'));
       return;
     }
 
@@ -173,7 +173,7 @@ export default function AiAssistantView({ initialInput, onStatus }: ToolViewProp
             type="text"
             value={cfg.baseUrl}
             onChange={(e) => updateCfg({ baseUrl: e.target.value })}
-            placeholder="Base URL"
+            placeholder={t('ai.baseUrl')}
             className="h-7 w-full rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 font-mono"
           />
           <div className="flex gap-1.5">
@@ -181,14 +181,14 @@ export default function AiAssistantView({ initialInput, onStatus }: ToolViewProp
               type="text"
               value={cfg.model}
               onChange={(e) => updateCfg({ model: e.target.value })}
-              placeholder="Model"
+              placeholder={t('ai.model')}
               className="h-7 w-1/2 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 font-mono"
             />
             <input
               type="password"
               value={cfg.apiKey}
               onChange={(e) => updateCfg({ apiKey: e.target.value })}
-              placeholder="API Key"
+              placeholder={t('ai.apiKey')}
               className="h-7 w-1/2 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 font-mono"
             />
           </div>
@@ -205,7 +205,7 @@ export default function AiAssistantView({ initialInput, onStatus }: ToolViewProp
             )}
           >
             <div className="mb-1 flex items-center justify-between text-[10px] font-medium uppercase text-[var(--text-tertiary)]">
-              <span>{m.role}</span>
+              <span>{m.role === 'user' ? t('ai.role.user') : t('ai.role.assistant')}</span>
               {m.role === 'assistant' && m.content && (
                 <Button variant="ghost" size="xs" onClick={() => void copyText(m.content)}>
                   <Copy size={10} />
@@ -219,16 +219,20 @@ export default function AiAssistantView({ initialInput, onStatus }: ToolViewProp
 
       <div className="space-y-1.5">
         <div className="flex flex-wrap gap-1">
-          {(['chat', 'explain', 'error', 'json-schema', 'summarize'] as AiPresetId[]).map((p) => (
-            <Button
-              key={p}
-              variant={preset === p ? 'primary' : 'ghost'}
-              size="xs"
-              onClick={() => setPreset(p)}
-            >
-              {p}
-            </Button>
-          ))}
+          {(['chat', 'explain', 'error', 'json-schema', 'summarize'] as AiPresetId[]).map((p) => {
+            const presetKey =
+              p === 'json-schema' ? 'ai.preset.jsonSchema' : (`ai.preset.${p}` as Parameters<typeof t>[0]);
+            return (
+              <Button
+                key={p}
+                variant={preset === p ? 'primary' : 'ghost'}
+                size="xs"
+                onClick={() => setPreset(p)}
+              >
+                {t(presetKey)}
+              </Button>
+            );
+          })}
         </div>
         <div className="flex gap-1.5">
           <textarea
@@ -239,11 +243,11 @@ export default function AiAssistantView({ initialInput, onStatus }: ToolViewProp
             className="min-w-0 flex-1 resize-none rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 text-[12px] focus:outline-none"
           />
           {streaming ? (
-            <Button variant="danger" size="sm" onClick={() => abortRef.current?.abort()}>
+            <Button variant="danger" size="sm" onClick={() => abortRef.current?.abort()} title={t('ai.stop')} aria-label={t('ai.stop')}>
               <Square size={12} />
             </Button>
           ) : (
-            <Button variant="primary" size="sm" onClick={() => void sendPrompt()}>
+            <Button variant="primary" size="sm" onClick={() => void sendPrompt()} title={t('ai.send')} aria-label={t('ai.send')}>
               <Send size={12} />
             </Button>
           )}

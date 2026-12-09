@@ -16,5 +16,10 @@ describe('crontab core', () => {
 
   it('rejects invalid cron expressions', () => {
     expect(parseCron('invalid cron', 'en').ok).toBe(false);
+    const bi = parseCron('*/5 * * * *', 'zh-en');
+    expect(bi.ok).toBe(true);
+    if (bi.ok) {
+      expect(bi.description).toContain(' / ');
+    }
   });
 });

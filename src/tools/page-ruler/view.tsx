@@ -54,7 +54,7 @@ export default function PageRulerView({ onStatus }: ToolViewProps) {
             />
           </label>
           <label className="space-y-1">
-            <span className="text-[var(--text-tertiary)]">root (px)</span>
+            <span className="text-[var(--text-tertiary)]">{t('ruler.rootPx')}</span>
             <input
               type="number"
               value={rootPx}
@@ -63,7 +63,7 @@ export default function PageRulerView({ onStatus }: ToolViewProps) {
             />
           </label>
           <label className="space-y-1">
-            <span className="text-[var(--text-tertiary)]">viewport (px)</span>
+            <span className="text-[var(--text-tertiary)]">{t('ruler.viewportPx')}</span>
             <input
               type="number"
               value={vwWidth}

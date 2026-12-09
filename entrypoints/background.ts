@@ -1,3 +1,4 @@
+import { resolveLocale, translate } from '@/src/core/i18n';
 import {
   onMessage,
   sendMessage,
@@ -95,23 +96,32 @@ export default defineBackground(() => {
     }
   });
 
-  const init = async () => {
+  const syncContextMenu = async (localeSetting: Parameters<typeof resolveLocale>[0]) => {
     try {
       await chrome.contextMenus.removeAll();
       chrome.contextMenus.create({
         id: 'tinyside-format-json',
-        title: chrome.i18n.getMessage('ctxFormatJson') || 'Format JSON in TinySide',
+        title: translate(resolveLocale(localeSetting), 'ctx.formatJson'),
         contexts: ['selection'],
       });
     } catch {
       // Ignore context menu errors
     }
+  };
 
+  const init = async () => {
     const settings = await settingsStorage.getValue();
+    await syncContextMenu(settings.locale);
     await applyIconAction(settings.iconAction);
     await applyJsonAutoView(settings.jsonAutoView.enabled, settings.jsonAutoView.origins);
     await gcHandoffs();
   };
+
+  settingsStorage.watch((next) => {
+    if (next) {
+      void syncContextMenu(next.locale);
+    }
+  });
 
   chrome.runtime.onInstalled.addListener(() => {
     void init();

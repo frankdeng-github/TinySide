@@ -1,4 +1,5 @@
 import { isLosslessNumber, parse as losslessParse, stringify as losslessStringify } from 'lossless-json';
+import { readStoredLocaleSafe } from '@/src/core/i18n/locale';
 
 const MAX_INLINE_BYTES = 5 * 1024 * 1024; // 5 MB
 
@@ -64,6 +65,19 @@ export default defineContentScript({
       formattedText = res.text;
     }
 
+    const locale = await readStoredLocaleSafe();
+    const labels =
+      locale === 'zh-CN'
+        ? { formatted: '已美化', raw: '原文', copy: '复制', copied: '已复制' }
+        : locale === 'zh-en'
+          ? {
+              formatted: '已美化 / Formatted',
+              raw: '原文 / Raw',
+              copy: '复制 / Copy',
+              copied: '已复制 / Copied',
+            }
+          : { formatted: 'Formatted', raw: 'Raw', copy: 'Copy', copied: 'Copied' };
+
     const ui = await createShadowRootUi(ctx, {
       name: 'tinyside-json-viewer',
       position: 'inline',
@@ -109,12 +123,12 @@ export default defineContentScript({
         let showingRaw = formattedText === null;
         const toggleBtn = document.createElement('button');
         toggleBtn.className = 'ts-btn';
-        toggleBtn.textContent = showingRaw ? 'Formatted' : 'Raw';
+        toggleBtn.textContent = showingRaw ? labels.formatted : labels.raw;
         toggleBtn.disabled = formattedText === null;
 
         const copyBtn = document.createElement('button');
         copyBtn.className = 'ts-btn ts-btn-primary';
-        copyBtn.textContent = 'Copy';
+        copyBtn.textContent = labels.copy;
 
         actions.append(toggleBtn, copyBtn);
         bar.append(brand, actions);
@@ -125,15 +139,15 @@ export default defineContentScript({
 
         toggleBtn.addEventListener('click', () => {
           showingRaw = !showingRaw;
-          toggleBtn.textContent = showingRaw ? 'Formatted' : 'Raw';
+          toggleBtn.textContent = showingRaw ? labels.formatted : labels.raw;
           code.textContent = showingRaw ? raw : (formattedText ?? raw);
         });
 
         copyBtn.addEventListener('click', () => {
           void navigator.clipboard.writeText(code.textContent ?? '').then(() => {
-            copyBtn.textContent = 'Copied';
+            copyBtn.textContent = labels.copied;
             setTimeout(() => {
-              copyBtn.textContent = 'Copy';
+              copyBtn.textContent = labels.copy;
             }, 1200);
           });
         });

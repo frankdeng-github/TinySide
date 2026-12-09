@@ -41,12 +41,12 @@ export default function SheetConverterView({ mode, onStatus }: ToolViewProps) {
       setOutput(out);
       onStatus({
         kind: 'valid',
-        label: `${rows.length} rows`,
+        label: `${rows.length} ${t('common.rows')}`,
         meta: [format.toUpperCase()],
         badge: 'Worker',
       });
     });
-  }, [rows, format, tableName, workerClient, onStatus]);
+  }, [rows, format, tableName, workerClient, onStatus, t]);
 
   const handleFile = async (file: File) => {
     if (file.name.endsWith('.csv') || file.name.endsWith('.tsv')) {
@@ -109,10 +109,10 @@ export default function SheetConverterView({ mode, onStatus }: ToolViewProps) {
       <div className="flex items-center justify-between">
         <span className="text-[11px] text-[var(--text-secondary)]">{t('json.pane.output')}</span>
         <div className="flex items-center gap-1">
-          <Button variant="ghost" size="xs" onClick={() => void copyOut()}>
+          <Button variant="ghost" size="xs" onClick={() => void copyOut()} title={t('json.action.copy')}>
             <Copy size={12} />
           </Button>
-          <Button variant="ghost" size="xs" onClick={downloadOut}>
+          <Button variant="ghost" size="xs" onClick={downloadOut} title={t('json.action.download')}>
             <Download size={12} />
           </Button>
         </div>

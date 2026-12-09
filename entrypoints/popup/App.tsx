@@ -21,7 +21,7 @@ import {
   type Settings,
 } from '@/src/core/storage/settings';
 import { cn } from '@/src/core/ui/cn';
-import { Badge, Button, Kbd } from '@/src/core/ui/primitives';
+import { Badge, Button, Kbd, SegmentedControl } from '@/src/core/ui/primitives';
 import { SettingsSheet } from '@/src/core/ui/SettingsSheet';
 import { resolveTheme, ThemeProvider } from '@/src/core/ui/ThemeProvider';
 import { ToolIcon } from '@/src/core/ui/ToolIcon';
@@ -33,7 +33,7 @@ function PopupInner({
   settings: Settings;
   onUpdateSettings: (patch: Partial<Settings>) => Promise<void>;
 }) {
-  const { t } = useT();
+  const { t, locale, pair } = useT();
   const [query, setQuery] = useState('');
   const [pastedPayload, setPastedPayload] = useState<string | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -185,20 +185,40 @@ function PopupInner({
               <div className="px-1 text-[11px] font-medium text-[var(--text-tertiary)]">
                 {t('favorites')}
               </div>
-              <div className="grid grid-cols-4 gap-1.5">
-                {favoriteTools.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => openInSidePanel(item.id)}
-                    className="ts-pressable flex h-[68px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 text-center hover:bg-[var(--bg-muted)]"
-                  >
-                    <ToolIcon name={item.icon} className="text-[var(--accent)]" />
-                    <span className="line-clamp-1 w-full text-[11px] font-medium text-[var(--text-primary)]">
-                      {t(`tool.${item.id}.name` as Parameters<typeof t>[0])}
-                    </span>
-                  </button>
-                ))}
+              <div className={cn('grid gap-1.5', locale === 'zh-en' ? 'grid-cols-2' : 'grid-cols-4')}>
+                {favoriteTools.map((item) => {
+                  const nameKey = `tool.${item.id}.name` as Parameters<typeof t>[0];
+                  const { zh, en } = pair(nameKey);
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => openInSidePanel(item.id)}
+                      className={cn(
+                        'ts-pressable flex cursor-pointer items-center rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 hover:bg-[var(--bg-muted)]',
+                        locale === 'zh-en'
+                          ? 'h-[54px] flex-row justify-start gap-2 text-left'
+                          : 'h-[68px] flex-col justify-center gap-1.5 text-center',
+                      )}
+                    >
+                      <ToolIcon name={item.icon} className="shrink-0 text-[var(--accent)]" />
+                      {locale === 'zh-en' ? (
+                        <div className="flex min-w-0 flex-col leading-tight">
+                          <span className="truncate text-[11px] font-medium text-[var(--text-primary)]">
+                            {zh}
+                          </span>
+                          <span className="truncate text-[10px] text-[var(--text-tertiary)]">
+                            {en}
+                          </span>
+                        </div>
+                      ) : (
+                        <span className="line-clamp-1 w-full text-[11px] font-medium text-[var(--text-primary)]">
+                          {t(nameKey)}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             </section>
           )}
@@ -208,28 +228,37 @@ function PopupInner({
             className="text-[11px] font-medium text-[var(--text-tertiary)] [&_[cmdk-group-heading]]:px-1 [&_[cmdk-group-heading]]:pb-1"
           >
             <div className="overflow-hidden rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1">
-              {readyTools.map((item) => (
-                <Command.Item
-                  key={item.id}
-                  value={`${item.id} ${t(`tool.${item.id}.name` as Parameters<typeof t>[0])}`}
-                  onSelect={() => openInSidePanel(item.id)}
-                  className="flex h-8 cursor-pointer items-center justify-between rounded-[6px] px-2 text-[13px] text-[var(--text-primary)] aria-selected:bg-[var(--bg-muted)]"
-                >
-                  <div className="flex min-w-0 items-center gap-2">
-                    <span
-                      className="h-1.5 w-1.5 shrink-0 rounded-full"
-                      style={{ backgroundColor: CATEGORY_DOT_MAP[item.category] }}
-                    />
-                    <ToolIcon name={item.icon} className="shrink-0 text-[var(--text-secondary)]" />
-                    <span className="truncate">
-                      {t(`tool.${item.id}.name` as Parameters<typeof t>[0])}
+              {readyTools.map((item) => {
+                const nameKey = `tool.${item.id}.name` as Parameters<typeof t>[0];
+                const { zh, en } = pair(nameKey);
+                return (
+                  <Command.Item
+                    key={item.id}
+                    value={`${item.id} ${zh} ${en}`}
+                    onSelect={() => openInSidePanel(item.id)}
+                    className="flex min-h-8 cursor-pointer items-center justify-between gap-2 rounded-[6px] px-2 py-1 text-[13px] text-[var(--text-primary)] aria-selected:bg-[var(--bg-muted)]"
+                  >
+                    <div className="flex min-w-0 items-center gap-2">
+                      <span
+                        className="h-1.5 w-1.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: CATEGORY_DOT_MAP[item.category] }}
+                      />
+                      <ToolIcon name={item.icon} className="shrink-0 text-[var(--text-secondary)]" />
+                      {locale === 'zh-en' ? (
+                        <div className="flex min-w-0 flex-col leading-tight">
+                          <span className="truncate text-[12px] font-medium">{zh}</span>
+                          <span className="truncate text-[10px] text-[var(--text-tertiary)]">{en}</span>
+                        </div>
+                      ) : (
+                        <span className="truncate">{t(nameKey)}</span>
+                      )}
+                    </div>
+                    <span className="shrink-0 text-[11px] text-[var(--text-tertiary)]">
+                      {t(`cat.${item.category}` as Parameters<typeof t>[0])}
                     </span>
-                  </div>
-                  <span className="text-[11px] text-[var(--text-tertiary)]">
-                    {t(`cat.${item.category}` as Parameters<typeof t>[0])}
-                  </span>
-                </Command.Item>
-              ))}
+                  </Command.Item>
+                );
+              })}
 
               {soonTools.map((item) => (
                 <div
@@ -260,23 +289,36 @@ function PopupInner({
         </Command.List>
       </Command>
 
-      <footer className="flex h-11 shrink-0 items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5">
-        <div className="flex items-center gap-2">
-          <Button variant="primary" size="sm" onClick={() => openInSidePanel()}>
-            <PanelRight size={14} />
-            {t('openSidePanel')}
+      <footer className="flex h-11 shrink-0 items-center justify-between gap-1.5 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5">
+        <div className="flex min-w-0 items-center gap-1.5">
+          <Button variant="primary" size="sm" onClick={() => openInSidePanel()} className="truncate">
+            <PanelRight size={14} className="shrink-0" />
+            <span className="truncate">{t('openSidePanel')}</span>
           </Button>
-          <Kbd>Alt+Shift+S</Kbd>
+          {locale !== 'zh-en' && <Kbd>Alt+Shift+S</Kbd>}
         </div>
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => setSettingsOpen(true)}
-          title={t('settings')}
-          aria-label={t('settings')}
-        >
-          <SettingsIcon size={15} />
-        </Button>
+        <div className="flex shrink-0 items-center gap-1">
+          <div data-testid="popup-lang-switch">
+            <SegmentedControl
+              value={locale}
+              onChange={(nextLocale) => void onUpdateSettings({ locale: nextLocale })}
+              options={[
+                { value: 'zh-CN', label: '中' },
+                { value: 'en', label: 'EN' },
+                { value: 'zh-en', label: '双' },
+              ]}
+            />
+          </div>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setSettingsOpen(true)}
+            title={t('settings')}
+            aria-label={t('settings')}
+          >
+            <SettingsIcon size={15} />
+          </Button>
+        </div>
       </footer>
 
       <SettingsSheet

@@ -117,7 +117,7 @@ export function JsonTree({ jsonText }: { jsonText: string }) {
                       type="button"
                       onClick={() => togglePath(row.path)}
                       className="inline-flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded text-[var(--text-secondary)] hover:bg-[var(--bg-muted)]"
-                      aria-label={row.expanded ? 'Collapse' : 'Expand'}
+                      aria-label={row.expanded ? t('common.collapse') : t('common.expand')}
                     >
                       {row.expanded ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
                     </button>

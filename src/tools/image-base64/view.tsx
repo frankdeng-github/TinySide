@@ -44,7 +44,7 @@ export default function ImageBase64View({
         ],
       });
     } else if (text.trim()) {
-      onStatus({ kind: 'error', label: 'Invalid image Base64' });
+      onStatus({ kind: 'error', label: t('img64.invalid') });
     } else {
       onStatus({ kind: 'idle', label: t('json.status.idle') });
     }
@@ -93,7 +93,7 @@ export default function ImageBase64View({
           <ImagePlus size={12} />
           {t('img64.dropImage')}
         </Button>
-        <Button variant="ghost" size="xs" onClick={() => setText('')}>
+        <Button variant="ghost" size="xs" onClick={() => setText('')} title={t('json.action.clear')}>
           <Trash2 size={12} />
         </Button>
         <input
@@ -132,7 +132,7 @@ export default function ImageBase64View({
           <div className="flex items-center gap-1">
             <Button variant="ghost" size="xs" onClick={() => void copyText(dataUri)}>
               <Copy size={11} />
-              URI
+              {t('img64.copyUri')}
             </Button>
             <Button variant="ghost" size="xs" onClick={() => void copyText(buildCssSnippet(dataUri))}>
               {t('img64.copyCss')}
@@ -140,7 +140,7 @@ export default function ImageBase64View({
             <Button variant="ghost" size="xs" onClick={() => void copyText(buildHtmlImgSnippet(dataUri))}>
               {t('img64.copyHtml')}
             </Button>
-            <Button variant="ghost" size="xs" onClick={downloadImage}>
+            <Button variant="ghost" size="xs" onClick={downloadImage} title={t('json.action.download')}>
               <Download size={11} />
             </Button>
           </div>

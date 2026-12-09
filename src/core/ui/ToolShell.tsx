@@ -8,14 +8,14 @@ import {
 } from 'lucide-react';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Toaster } from 'sonner';
-import { useT } from '../i18n';
+import { cycleLocale, useT } from '../i18n';
 import { CATEGORIES, CATEGORY_DOT_MAP } from '../plugin/catalog';
 import { getCatalog } from '../plugin/registry';
 import type { ToolId, ToolMode, ToolStatus } from '../plugin/types';
 import type { Settings } from '../storage/settings';
 import { cn } from './cn';
 import { CommandPalette } from './CommandPalette';
-import { Badge, Button, Kbd } from './primitives';
+import { Badge, Button, Kbd, SegmentedControl } from './primitives';
 import { SettingsSheet } from './SettingsSheet';
 import { resolveTheme } from './ThemeProvider';
 import { ToolIcon } from './ToolIcon';
@@ -41,9 +41,11 @@ export function ToolShell({
   onSwitchMode,
   children,
 }: ToolShellProps) {
-  const { t } = useT();
+  const { t, locale, pair } = useT();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+
+  const langBadgeLabel = locale === 'zh-CN' ? '中' : locale === 'en' ? 'EN' : '中英';
 
   const catalog = useMemo(() => {
     const disabledSet = new Set(settings.disabledTools);
@@ -98,7 +100,12 @@ export function ToolShell({
   return (
     <div className="flex h-[100dvh] w-full overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       {mode === 'workspace' && (
-        <aside className="hidden w-[220px] shrink-0 flex-col border-r border-[var(--border-subtle)] bg-[var(--bg-canvas)] md:flex">
+        <aside
+          className={cn(
+            'hidden shrink-0 flex-col border-r border-[var(--border-subtle)] bg-[var(--bg-canvas)] md:flex',
+            locale === 'zh-en' ? 'w-[256px]' : 'w-[220px]',
+          )}
+        >
           <div className="flex h-11 items-center gap-2 border-b border-[var(--border-subtle)] px-3">
             <img src="/icon/32.png" alt="" className="h-5 w-5 rounded-[4px]" />
             <span className="text-[13px] font-semibold tracking-[-0.01em]">
@@ -144,7 +151,8 @@ export function ToolShell({
                         disabled={disabled}
                         onClick={() => !disabled && onSelectTool(item.id)}
                         className={cn(
-                          'ts-hover-row relative flex h-8 w-full items-center justify-between rounded-[6px] px-2 text-[12px]',
+                          'ts-hover-row relative flex w-full items-center justify-between rounded-[6px] px-2 text-[12px]',
+                          locale === 'zh-en' ? 'min-h-8 py-1.5' : 'h-8',
                           disabled
                             ? 'cursor-not-allowed text-[var(--text-tertiary)] opacity-60'
                             : 'cursor-pointer text-[var(--text-primary)]',
@@ -162,9 +170,20 @@ export function ToolShell({
                               active ? 'text-[var(--accent)]' : 'text-[var(--text-secondary)]',
                             )}
                           />
-                          <span className="truncate">
-                            {t(`tool.${item.id}.name` as Parameters<typeof t>[0])}
-                          </span>
+                          {locale === 'zh-en' ? (
+                            <span className="flex min-w-0 flex-col text-left leading-tight">
+                              <span className="truncate text-[12px]">
+                                {pair(`tool.${item.id}.name` as Parameters<typeof t>[0]).zh}
+                              </span>
+                              <span className="truncate text-[10px] font-normal text-[var(--text-tertiary)]">
+                                {pair(`tool.${item.id}.name` as Parameters<typeof t>[0]).en}
+                              </span>
+                            </span>
+                          ) : (
+                            <span className="truncate">
+                              {t(`tool.${item.id}.name` as Parameters<typeof t>[0])}
+                            </span>
+                          )}
                         </span>
                         {disabled && <Badge>{t('soon')}</Badge>}
                       </button>
@@ -175,25 +194,38 @@ export function ToolShell({
             })}
           </nav>
 
-          <div className="flex h-10 shrink-0 items-center justify-between border-t border-[var(--border-subtle)] px-2">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setSettingsOpen(true)}
-              title={t('settings')}
-              aria-label={t('settings')}
-            >
-              <SettingsIcon size={15} />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={toggleTheme}
-              title={t('themeToggle')}
-              aria-label={t('themeToggle')}
-            >
-              {resolvedTheme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
-            </Button>
+          <div className="flex h-10 shrink-0 items-center justify-between gap-1 border-t border-[var(--border-subtle)] px-2">
+            <div className="flex items-center gap-0.5">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setSettingsOpen(true)}
+                title={t('settings')}
+                aria-label={t('settings')}
+              >
+                <SettingsIcon size={15} />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={toggleTheme}
+                title={t('themeToggle')}
+                aria-label={t('themeToggle')}
+              >
+                {resolvedTheme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+              </Button>
+            </div>
+            <div data-testid="sidebar-lang-switch">
+              <SegmentedControl
+                value={locale}
+                onChange={(nextLocale) => void onUpdateSettings({ locale: nextLocale })}
+                options={[
+                  { value: 'zh-CN', label: '中' },
+                  { value: 'en', label: 'EN' },
+                  { value: 'zh-en', label: '双' },
+                ]}
+              />
+            </div>
           </div>
         </aside>
       )}
@@ -220,12 +252,28 @@ export function ToolShell({
               <button
                 type="button"
                 onClick={() => setPaletteOpen(true)}
+                title={t('searchChip')}
+                aria-label={t('searchChip')}
                 className="flex h-7 cursor-pointer items-center gap-1.5 rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-2 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 <Search size={12} />
-                <span>{t('searchChip')}</span>
+                {locale !== 'zh-en' && <span>{t('searchChip')}</span>}
                 <Kbd>⌘K</Kbd>
               </button>
+            )}
+
+            {mode === 'sidepanel' && (
+              <Button
+                variant="ghost"
+                size="xs"
+                data-testid="lang-cycle-btn"
+                onClick={() => void onUpdateSettings({ locale: cycleLocale(locale) })}
+                title={t('settings.languageSwitch')}
+                aria-label={t('settings.languageSwitch')}
+                className="px-1.5 font-mono text-[11px]"
+              >
+                {langBadgeLabel}
+              </Button>
             )}
 
             <Button

@@ -19,7 +19,7 @@ export interface CommandPaletteProps {
 }
 
 export function CommandPalette({ open, onOpenChange, onSelectTool }: CommandPaletteProps) {
-  const { t } = useT();
+  const { t, locale, pair } = useT();
   const [query, setQuery] = useState('');
   const [pastedPayload, setPastedPayload] = useState<string | null>(null);
 
@@ -150,12 +150,15 @@ export function CommandPalette({ open, onOpenChange, onSelectTool }: CommandPale
                 heading={t('allTools')}
                 className="text-[11px] font-medium text-[var(--text-tertiary)] [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1"
               >
-                {readyTools.map((item) => (
+              {readyTools.map((item) => {
+                const nameKey = `tool.${item.id}.name` as Parameters<typeof t>[0];
+                const { zh, en } = pair(nameKey);
+                return (
                   <Command.Item
                     key={item.id}
-                    value={`${item.id} ${t(`tool.${item.id}.name` as Parameters<typeof t>[0])}`}
+                    value={`${item.id} ${zh} ${en}`}
                     onSelect={() => pickTool(item.id)}
-                    className="flex h-8 cursor-pointer items-center justify-between rounded-[6px] px-2 text-[13px] text-[var(--text-primary)] aria-selected:bg-[var(--bg-muted)]"
+                    className="flex min-h-8 cursor-pointer items-center justify-between gap-2 rounded-[6px] px-2 py-1 text-[13px] text-[var(--text-primary)] aria-selected:bg-[var(--bg-muted)]"
                   >
                     <div className="flex min-w-0 items-center gap-2">
                       <span
@@ -163,15 +166,21 @@ export function CommandPalette({ open, onOpenChange, onSelectTool }: CommandPale
                         style={{ backgroundColor: CATEGORY_DOT_MAP[item.category] }}
                       />
                       <ToolIcon name={item.icon} className="shrink-0 text-[var(--text-secondary)]" />
-                      <span className="truncate">
-                        {t(`tool.${item.id}.name` as Parameters<typeof t>[0])}
-                      </span>
+                      {locale === 'zh-en' ? (
+                        <div className="flex min-w-0 flex-col leading-tight">
+                          <span className="truncate text-[12px] font-medium">{zh}</span>
+                          <span className="truncate text-[10px] text-[var(--text-tertiary)]">{en}</span>
+                        </div>
+                      ) : (
+                        <span className="truncate">{t(nameKey)}</span>
+                      )}
                     </div>
-                    <span className="text-[11px] text-[var(--text-tertiary)]">
+                    <span className="shrink-0 text-[11px] text-[var(--text-tertiary)]">
                       {t(`cat.${item.category}` as Parameters<typeof t>[0])}
                     </span>
                   </Command.Item>
-                ))}
+                );
+              })}
 
                 {soonTools.map((item) => (
                   <div

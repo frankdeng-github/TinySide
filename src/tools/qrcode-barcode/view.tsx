@@ -47,11 +47,11 @@ export default function QrcodeBarcodeView({ onStatus }: ToolViewProps) {
         if (err) {
           onStatus({ kind: 'error', label: err.message });
         } else {
-          onStatus({ kind: 'valid', label: 'QR Ready', meta: [`ECC ${ecc}`] });
+          onStatus({ kind: 'valid', label: t('qr.ready'), meta: [`${t('qr.ecc')} ${ecc}`] });
         }
       },
     );
-  }, [tab, qrText, ecc, fgColor, bgColor, onStatus]);
+  }, [tab, qrText, ecc, fgColor, bgColor, onStatus, t]);
 
   useEffect(() => {
     if (tab !== 'barcode') return;
@@ -95,10 +95,10 @@ export default function QrcodeBarcodeView({ onStatus }: ToolViewProps) {
       const res = decodeQrFromImageData(imgData.data, canvas.width, canvas.height);
       if (res) {
         setDecodedText(res);
-        onStatus({ kind: 'valid', label: 'QR Decoded' });
+        onStatus({ kind: 'valid', label: t('qr.decodedOk') });
       } else {
-        setDecodeError('No QR code found in image');
-        onStatus({ kind: 'error', label: 'No QR found' });
+        setDecodeError(t('qr.notFoundDetail'));
+        onStatus({ kind: 'error', label: t('qr.notFound') });
       }
     } catch (err) {
       setDecodeError(err instanceof Error ? err.message : String(err));
@@ -171,14 +171,14 @@ export default function QrcodeBarcodeView({ onStatus }: ToolViewProps) {
                 type="color"
                 value={fgColor}
                 onChange={(e) => setFgColor(e.target.value)}
-                aria-label="Foreground"
+                aria-label={t('qr.fg')}
                 className="h-7 w-7 cursor-pointer rounded border border-[var(--border-subtle)]"
               />
               <input
                 type="color"
                 value={bgColor}
                 onChange={(e) => setBgColor(e.target.value)}
-                aria-label="Background"
+                aria-label={t('qr.bg')}
                 className="h-7 w-7 cursor-pointer rounded border border-[var(--border-subtle)]"
               />
             </div>

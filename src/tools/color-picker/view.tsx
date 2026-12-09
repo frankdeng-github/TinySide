@@ -50,7 +50,7 @@ export default function ColorPickerView({ onStatus }: ToolViewProps) {
       window as unknown as { EyeDropper?: new () => { open: () => Promise<EyeDropperResult> } }
     ).EyeDropper;
     if (!EyeDropperCtor) {
-      toast.info('EyeDropper API unavailable; use Capture Tab & Pick');
+      toast.info(t('pick.eyeDropperUnavailable'));
       return;
     }
     try {

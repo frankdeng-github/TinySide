@@ -41,7 +41,7 @@ export default function DatetimeCalcView({
   onStatus,
   onInputChange,
 }: ToolViewProps) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [paused, setPaused] = useState(false);
   const [input, setInput] = useState(() => initialInput ?? String(Date.now()));
@@ -98,7 +98,7 @@ export default function DatetimeCalcView({
         meta: [outputs.local.slice(0, 19)],
       });
     } else if (input.trim()) {
-      onStatus({ kind: 'error', label: 'Invalid timestamp / date' });
+      onStatus({ kind: 'error', label: t('dt.invalid') });
     } else {
       onStatus({ kind: 'idle', label: t('json.status.idle') });
     }
@@ -235,7 +235,7 @@ export default function DatetimeCalcView({
         >
           {timezones.map((tz) => (
             <option key={tz} value={tz}>
-              {tz === 'auto' ? `Auto (${Intl.DateTimeFormat().resolvedOptions().timeZone})` : tz}
+              {tz === 'auto' ? `${t('dt.tzAuto')} (${Intl.DateTimeFormat().resolvedOptions().timeZone})` : tz}
             </option>
           ))}
         </select>
@@ -251,7 +251,7 @@ export default function DatetimeCalcView({
             {resultRows.map((row) => (
               <div
                 key={row.label}
-                style={{ gridTemplateColumns: '112px 1fr auto' }}
+                style={{ gridTemplateColumns: locale === 'zh-en' ? '156px 1fr auto' : '112px 1fr auto' }}
                 className="group ts-hover-row grid h-8 items-center gap-2 px-2.5"
               >
                 <span className="truncate text-[12px] text-[var(--text-secondary)]">

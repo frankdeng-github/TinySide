@@ -15,7 +15,7 @@ export interface SettingsSheetProps {
 }
 
 export function SettingsSheet({ open, onOpenChange, settings, onUpdate }: SettingsSheetProps) {
-  const { t } = useT();
+  const { t, locale } = useT();
 
   const handleIconActionChange = async (iconAction: 'popup' | 'sidepanel') => {
     await onUpdate({ iconAction });
@@ -85,14 +85,14 @@ export function SettingsSheet({ open, onOpenChange, settings, onUpdate }: Settin
         <Dialog.Overlay className="ts-overlay-animate fixed inset-0 z-50 bg-black/30" />
         <Dialog.Content
           aria-label={t('settings.title')}
-          className="ts-overlay-animate fixed right-0 top-0 z-50 flex h-[100dvh] w-[min(360px,100vw)] flex-col border-l border-[var(--border-subtle)] bg-[var(--bg-surface)] focus:outline-none"
+          className="ts-overlay-animate fixed right-0 top-0 z-50 flex h-[100dvh] w-[min(400px,100vw)] flex-col border-l border-[var(--border-subtle)] bg-[var(--bg-surface)] focus:outline-none"
         >
           <div className="flex h-10 shrink-0 items-center justify-between border-b border-[var(--border-subtle)] px-3">
             <Dialog.Title className="text-[14px] font-semibold tracking-[-0.01em]">
               {t('settings.title')}
             </Dialog.Title>
             <Dialog.Close asChild>
-              <Button variant="ghost" size="icon" aria-label="Close">
+              <Button variant="ghost" size="icon" aria-label={t('common.close')}>
                 <X size={15} />
               </Button>
             </Dialog.Close>
@@ -121,12 +121,12 @@ export function SettingsSheet({ open, onOpenChange, settings, onUpdate }: Settin
                 {t('settings.language')}
               </div>
               <SegmentedControl
-                value={settings.locale}
-                onChange={(locale) => onUpdate({ locale })}
+                value={locale}
+                onChange={(nextLocale) => onUpdate({ locale: nextLocale })}
                 options={[
-                  { value: 'auto', label: t('settings.language.auto') },
-                  { value: 'zh-CN', label: t('settings.language.zh-CN') },
-                  { value: 'en', label: t('settings.language.en') },
+                  { value: 'zh-CN', label: '中文' },
+                  { value: 'en', label: 'English' },
+                  { value: 'zh-en', label: '中英双语' },
                 ]}
               />
             </section>

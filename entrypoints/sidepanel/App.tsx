@@ -24,7 +24,7 @@ function SidePanelInner({
   const initialTool: ToolId = isToolReady(settings.lastToolId) ? settings.lastToolId : 'json-format';
   const [activeToolId, setActiveToolId] = useState<ToolId>(initialTool);
   const [initialInput, setInitialInput] = useState<string | undefined>(undefined);
-  const [status, setStatus] = useState<ToolStatus>({ kind: 'idle', label: t('json.status.idle') });
+  const [status, setStatus] = useState<ToolStatus | null>(null);
   const latestInputRef = useRef<string>('');
 
   useEffect(() => {
@@ -80,7 +80,7 @@ function SidePanelInner({
     <ToolShell
       mode="sidepanel"
       activeToolId={activeToolId}
-      status={status}
+      status={status ?? { kind: 'idle', label: t('json.status.idle') }}
       settings={settings}
       onUpdateSettings={onUpdateSettings}
       onSelectTool={handleSelectTool}

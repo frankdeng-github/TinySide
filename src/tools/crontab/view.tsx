@@ -52,7 +52,7 @@ export default function CrontabView({ initialInput, onStatus, onInputChange }: T
         <div className="flex flex-wrap gap-1">
           {CRON_PRESETS.map((p) => (
             <Button key={p.expr} variant="secondary" size="xs" onClick={() => setExpr(p.expr)}>
-              {p.label}
+              {t(`cron.preset.${p.id}` as Parameters<typeof t>[0])}
             </Button>
           ))}
         </div>

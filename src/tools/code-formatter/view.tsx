@@ -76,7 +76,7 @@ export default function CodeFormatterView({
         onStatus({
           kind: 'valid',
           label: l.toUpperCase(),
-          meta: [`${res.text.length} chars`, `${res.elapsedMs.toFixed(1)} ms`],
+          meta: [`${res.text.length} ${t('common.chars')}`, `${res.elapsedMs.toFixed(1)} ms`],
           badge: 'Worker',
         });
       } else {
@@ -198,7 +198,7 @@ export default function CodeFormatterView({
             {t('fmt.minify')}
           </Button>
           <select
-            aria-label="Indent"
+            aria-label={t('json.indent.label')}
             value={String(indent)}
             onChange={(e) => {
               const v = e.target.value;

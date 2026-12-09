@@ -34,10 +34,10 @@ export default function ToolManagerView({ onStatus }: ToolViewProps) {
   useEffect(() => {
     onStatus({
       kind: 'valid',
-      label: `${enabledCount}/${TOOL_CATALOG_BASE.length} enabled`,
-      meta: [`${settings.favorites.length} favorites`],
+      label: `${enabledCount}/${TOOL_CATALOG_BASE.length} ${t('mgr.enabled')}`,
+      meta: [`${settings.favorites.length} ${t('favorites')}`],
     });
-  }, [enabledCount, settings.favorites.length, onStatus]);
+  }, [enabledCount, settings.favorites.length, onStatus, t]);
 
   const updateSettings = async (patch: Partial<Settings>) => {
     const next = { ...settings, ...patch };
@@ -76,7 +76,7 @@ export default function ToolManagerView({ onStatus }: ToolViewProps) {
     if (res.ok) {
       setSettings(res.settings);
       await settingsStorage.setValue(res.settings);
-      toast.success('Config imported');
+      toast.success(t('mgr.imported'));
     } else {
       toast.error(res.error);
     }
@@ -125,7 +125,7 @@ export default function ToolManagerView({ onStatus }: ToolViewProps) {
                 <button
                   type="button"
                   onClick={() => toggleFavorite(item.id)}
-                  aria-label={`Favorite ${item.id}`}
+                  aria-label={`${t('favorites')} ${t(`tool.${item.id}.name` as Parameters<typeof t>[0])}`}
                   className={cn(
                     'cursor-pointer p-1',
                     isFav ? 'text-[var(--accent)]' : 'text-[var(--text-tertiary)]',
@@ -136,7 +136,7 @@ export default function ToolManagerView({ onStatus }: ToolViewProps) {
                 <Switch
                   checked={isEnabled}
                   onCheckedChange={(v) => toggleEnabled(item.id, v)}
-                  aria-label={`Enable ${item.id}`}
+                  aria-label={`${t('mgr.enabled')} ${t(`tool.${item.id}.name` as Parameters<typeof t>[0])}`}
                 />
               </div>
             </div>

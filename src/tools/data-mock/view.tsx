@@ -1,7 +1,7 @@
 import { Copy, Plus, RefreshCw, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
-import { useT } from '@/src/core/i18n';
+import { primaryLang, useT } from '@/src/core/i18n';
 import type { ToolViewProps } from '@/src/core/plugin/types';
 import { CodeEditor } from '@/src/core/ui/CodeEditor';
 import { Button, SegmentedControl } from '@/src/core/ui/primitives';
@@ -35,7 +35,7 @@ export default function DataMockView({ onStatus }: ToolViewProps) {
     { name: 'email', type: 'email' },
   ]);
   const [count, setCount] = useState(5);
-  const [mockLocale, setMockLocale] = useState<'zh-CN' | 'en'>(locale);
+  const [mockLocale, setMockLocale] = useState<'zh-CN' | 'en'>(primaryLang(locale));
   const [format, setFormat] = useState<'json' | 'csv' | 'sql'>('json');
   const [seed, setSeed] = useState(() => Date.now());
 
@@ -45,8 +45,8 @@ export default function DataMockView({ onStatus }: ToolViewProps) {
   }, [fields, count, mockLocale, format, seed]);
 
   useEffect(() => {
-    onStatus({ kind: 'valid', label: `${count} rows`, meta: [format.toUpperCase()] });
-  }, [count, format, onStatus]);
+    onStatus({ kind: 'valid', label: `${count} ${t('common.rows')}`, meta: [format.toUpperCase()] });
+  }, [count, format, onStatus, t]);
 
   const copyOut = async () => {
     try {
@@ -126,7 +126,7 @@ export default function DataMockView({ onStatus }: ToolViewProps) {
             >
               {FIELD_TYPES.map((ft) => (
                 <option key={ft} value={ft}>
-                  {ft}
+                  {t(`mock.field.${ft}` as Parameters<typeof t>[0])}
                 </option>
               ))}
             </select>

@@ -84,7 +84,15 @@ export default function PerfMonitorView({ onStatus }: ToolViewProps) {
                   <div className="text-[11px] text-[var(--text-tertiary)]">{item.label}</div>
                   <div className="font-mono-tabular text-[15px] font-semibold">{item.val}</div>
                 </div>
-                <Badge variant={badgeFor(item.rating)}>{item.rating}</Badge>
+                <Badge variant={badgeFor(item.rating)}>
+                  {t(
+                    (item.rating === 'good'
+                      ? 'perf.rating.good'
+                      : item.rating === 'needs-improvement'
+                        ? 'perf.rating.needsImprovement'
+                        : 'perf.rating.poor') as Parameters<typeof t>[0],
+                  )}
+                </Badge>
               </div>
             ))}
           </div>
@@ -97,7 +105,15 @@ export default function PerfMonitorView({ onStatus }: ToolViewProps) {
             <div className="space-y-1.5">
               {segments.map((seg) => (
                 <div key={seg.name} className="flex items-center gap-2 text-[11px]">
-                  <span className="w-16 shrink-0 text-[var(--text-secondary)]">{seg.name}</span>
+                  <span className="w-24 shrink-0 truncate text-[var(--text-secondary)]">
+                    {seg.name === 'Download'
+                      ? t('perf.seg.download')
+                      : seg.name === 'DOM Parse'
+                        ? t('perf.seg.domParse')
+                        : seg.name === 'Load'
+                          ? t('perf.seg.load')
+                          : seg.name}
+                  </span>
                   <div className="h-2.5 flex-1 overflow-hidden rounded bg-[var(--bg-muted)]">
                     <div
                       className="h-full rounded"
@@ -119,7 +135,7 @@ export default function PerfMonitorView({ onStatus }: ToolViewProps) {
             <div className="flex items-center justify-between text-[12px] font-medium text-[var(--text-secondary)]">
               <span>{t('perf.resources')}</span>
               {snap.memoryUsedMB !== undefined && (
-                <span className="font-mono-tabular text-[11px]">Heap {snap.memoryUsedMB} MB</span>
+                <span className="font-mono-tabular text-[11px]">{t('perf.heap')} {snap.memoryUsedMB} MB</span>
               )}
             </div>
             <div className="divide-y divide-[var(--border-subtle)] text-[11px]">

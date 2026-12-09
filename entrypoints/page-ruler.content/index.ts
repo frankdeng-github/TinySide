@@ -1,3 +1,5 @@
+import { readStoredLocaleSafe } from '@/src/core/i18n/locale';
+
 export default defineContentScript({
   registration: 'runtime',
   cssInjectionMode: 'ui',
@@ -9,6 +11,14 @@ export default defineContentScript({
     }
 
     let pinnedRect: DOMRect | null = null;
+    const locale = await readStoredLocaleSafe();
+    const rulerLabel =
+      locale === 'zh-CN'
+        ? 'TinySide 标尺 · 点击固定锚点 · Esc 退出'
+        : locale === 'zh-en'
+          ? 'TinySide 标尺 / Ruler · 点击固定 / Click pin · Esc 退出 / close'
+          : 'TinySide Ruler · Click pin · Esc close';
+    const gapWord = locale === 'zh-CN' ? '间距' : locale === 'zh-en' ? '间距/gap' : 'gap';
 
     const ui = await createShadowRootUi(ctx, {
       name: 'tinyside-page-ruler',
@@ -43,7 +53,7 @@ export default defineContentScript({
         const bar = document.createElement('div');
         bar.className = 'ts-bar';
         const label = document.createElement('span');
-        label.textContent = 'TinySide Ruler · Click pin · Esc close';
+        label.textContent = rulerLabel;
         const closeBtn = document.createElement('button');
         closeBtn.className = 'ts-close';
         closeBtn.textContent = '×';
@@ -64,7 +74,7 @@ export default defineContentScript({
           if (pinnedRect) {
             const dx = Math.round(Math.max(0, r.left - pinnedRect.right, pinnedRect.left - r.right));
             const dy = Math.round(Math.max(0, r.top - pinnedRect.bottom, pinnedRect.top - r.bottom));
-            text += ` · gap ${dx}×${dy}px`;
+            text += ` · ${gapWord} ${dx}×${dy}px`;
           }
           tip.textContent = text;
           tip.style.display = 'block';

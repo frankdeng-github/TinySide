@@ -42,11 +42,11 @@ export default function MarkdownNotesView({ mode, onStatus }: ToolViewProps) {
 
   useEffect(() => {
     if (tab === 'notes') {
-      onStatus({ kind: 'valid', label: active?.title ?? 'Notes', meta: [`${notes.length} notes`] });
+      onStatus({ kind: 'valid', label: active?.title ?? t('notes.tab.notes'), meta: [`${notes.length} ${t('notes.count')}`] });
     } else {
-      onStatus({ kind: 'valid', label: 'HTML → Markdown' });
+      onStatus({ kind: 'valid', label: t('notes.tab.html2md') });
     }
-  }, [tab, active?.title, notes.length, onStatus]);
+  }, [tab, active?.title, notes.length, onStatus, t]);
 
   const updateActive = (patch: Partial<NoteRecord>) => {
     if (!active) return;
@@ -166,7 +166,7 @@ export default function MarkdownNotesView({ mode, onStatus }: ToolViewProps) {
                   onChange={(e) => updateActive({ title: e.target.value })}
                   className="h-7 min-w-0 flex-1 rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 text-[12px] font-medium"
                 />
-                <Button variant="ghost" size="xs" onClick={removeActive} title="Delete">
+                <Button variant="ghost" size="xs" onClick={removeActive} title={t('common.delete')}>
                   <Trash2 size={12} />
                 </Button>
               </div>

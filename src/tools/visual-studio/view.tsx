@@ -80,9 +80,9 @@ export default function VisualStudioView({ mode, onStatus }: ToolViewProps) {
                   value={chartType}
                   onChange={setChartType}
                   options={[
-                    { value: 'bar', label: 'Bar' },
-                    { value: 'line', label: 'Line' },
-                    { value: 'pie', label: 'Pie' },
+                    { value: 'bar', label: t('vis.chart.bar') },
+                    { value: 'line', label: t('vis.chart.line') },
+                    { value: 'pie', label: t('vis.chart.pie') },
                   ]}
                 />
                 <textarea
@@ -120,7 +120,7 @@ export default function VisualStudioView({ mode, onStatus }: ToolViewProps) {
                   className="h-8 w-full rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2"
                 />
                 <Button variant="secondary" size="xs" onClick={() => setPosterDark((d) => !d)}>
-                  {posterDark ? 'Dark' : 'Light'}
+                  {posterDark ? t('settings.theme.dark') : t('settings.theme.light')}
                 </Button>
               </div>
             )}

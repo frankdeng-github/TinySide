@@ -320,7 +320,7 @@ export default function JsonFormatView({
 
         <div className="flex items-center gap-1">
           <select
-            aria-label="Indent"
+            aria-label={t('json.indent.label')}
             value={String(indent)}
             onChange={(e) => {
               const v = e.target.value;

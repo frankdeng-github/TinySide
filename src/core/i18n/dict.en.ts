@@ -30,6 +30,16 @@ export const enDict = {
   'cat.data': 'Data',
   'cat.ai': 'AI',
 
+  // Common & Context Menu
+  'common.close': 'Close',
+  'common.delete': 'Delete',
+  'common.format': 'Format',
+  'common.chars': 'chars',
+  'common.rows': 'rows',
+  'common.expand': 'Expand',
+  'common.collapse': 'Collapse',
+  'ctx.formatJson': 'Format JSON in TinySide',
+
   // Settings
   'settings.title': 'Settings',
   'settings.theme': 'Appearance',
@@ -38,8 +48,10 @@ export const enDict = {
   'settings.theme.dark': 'Dark',
   'settings.language': 'Language',
   'settings.language.auto': 'Auto (Browser)',
-  'settings.language.zh-CN': '简体中文',
+  'settings.language.zh-CN': '中文',
   'settings.language.en': 'English',
+  'settings.language.zh-en': 'Bilingual',
+  'settings.languageSwitch': 'Switch language',
   'settings.iconAction': 'Toolbar Icon Click',
   'settings.iconAction.popup': 'Open Popup Launcher',
   'settings.iconAction.sidepanel': 'Open Side Panel Directly',
@@ -122,6 +134,7 @@ export const enDict = {
   'json.action.formatPage': 'Format Page',
   'json.action.expandAll': 'Expand all',
   'json.action.collapseAll': 'Collapse all',
+  'json.indent.label': 'Indent',
   'json.indent.2': '2 spaces',
   'json.indent.4': '4 spaces',
   'json.indent.tab': 'Tab',
@@ -145,6 +158,8 @@ export const enDict = {
   'dt.input': 'Input',
   'dt.inputPlaceholder': 'Unix timestamp, ISO 8601, or YYYY-MM-DD HH:mm:ss',
   'dt.timezone': 'Timezone',
+  'dt.tzAuto': 'Auto',
+  'dt.invalid': 'Invalid timestamp / date',
   'dt.detected.s': 'Seconds · Auto',
   'dt.detected.ms': 'Millis · Auto',
   'dt.detected.us': 'Micros · Auto',
@@ -196,6 +211,7 @@ export const enDict = {
   'codec.jwt.expiresAt': 'Expires at',
   'codec.jwt.issuedAt': 'Issued at',
   'codec.hash.compute': 'Compute all hashes',
+  'codec.tab.hash': 'Hash',
 
   // regexp-tester
   'regex.pattern': 'Pattern',
@@ -208,6 +224,14 @@ export const enDict = {
   'regex.noMatches': 'No matches',
   'regex.timeout': 'Timed out (possible ReDoS)',
   'regex.matchesCount': 'matches',
+  'regex.tpl.email': 'Email',
+  'regex.tpl.cnMobile': 'CN Mobile',
+  'regex.tpl.url': 'URL',
+  'regex.tpl.ipv4': 'IPv4',
+  'regex.tpl.isoDate': 'ISO Date',
+  'regex.tpl.semver': 'SemVer',
+  'regex.tpl.hexColor': 'Hex Color',
+  'regex.tpl.cnId': 'CN ID Card',
 
   // radix-color
   'radix.mode.color': 'Color',
@@ -218,6 +242,11 @@ export const enDict = {
   'radix.bits': 'bits',
   'radix.contrast': 'WCAG Contrast',
   'radix.bgCustom': 'Custom BG',
+  'radix.invalidColor': 'Invalid color',
+  'radix.bgLight': 'Light #FFF',
+  'radix.bgDark': 'Dark #161615',
+  'radix.bgCustomShort': 'Custom',
+  'radix.basePrefix': 'Base',
 
   // code-formatter
   'fmt.beautify': 'Beautify',
@@ -230,9 +259,12 @@ export const enDict = {
   'api.send': 'Send',
   'api.cancel': 'Cancel',
   'api.copyCurl': 'Copy cURL',
+  'api.method': 'Method',
   'api.params': 'Params',
   'api.headers': 'Headers',
   'api.body': 'Body',
+  'api.headerKey': 'Header',
+  'api.headerValue': 'Value',
   'api.response': 'Response',
   'api.corsHint': 'Request blocked (CORS or network error). Authorize this site to bypass CORS:',
   'api.authorizeRetry': 'Authorize & Retry',
@@ -240,6 +272,12 @@ export const enDict = {
   'api.ws.disconnect': 'Disconnect',
   'api.ws.send': 'Send',
   'api.ws.clear': 'Clear',
+  'api.ws.connected': 'WS Connected',
+  'api.ws.error': 'WS Error',
+  'api.ws.disconnected': 'WS Disconnected',
+  'api.ws.dir.sent': 'sent',
+  'api.ws.dir.recv': 'recv',
+  'api.ws.dir.sys': 'sys',
   'api.history.clear': 'Clear History',
   'api.history.empty': 'No request history yet',
 
@@ -250,17 +288,25 @@ export const enDict = {
   'cap.undo': 'Undo',
   'cap.clear': 'Clear',
   'cap.empty': 'Capture the current tab, open an image, or paste a screenshot (Ctrl+V)',
+  'cap.tool.none': 'Pan',
+  'cap.tool.rect': 'Rect',
+  'cap.tool.arrow': 'Arrow',
+  'cap.tool.highlight': 'Highlight',
+  'cap.annotations': 'annotations',
 
   // color-picker
   'pick.screen': 'Pick from Screen',
   'pick.tabMagnifier': 'Capture Tab & Pick',
   'pick.history': 'History',
   'pick.clearHistory': 'Clear',
+  'pick.eyeDropperUnavailable': 'EyeDropper API unavailable; use Capture Tab & Pick',
 
   // page-ruler
   'ruler.toggle': 'Toggle Page Ruler',
   'ruler.hint': 'Hover to inspect box model · Click to pin anchor · Esc to close',
   'ruler.unitConv': 'CSS Unit Converter',
+  'ruler.rootPx': 'root (px)',
+  'ruler.viewportPx': 'viewport (px)',
 
   // qrcode-barcode
   'qr.tab.generate': 'QR Generate',
@@ -270,16 +316,26 @@ export const enDict = {
   'qr.logo': 'Logo',
   'qr.dropImage': 'Drop, select, or paste (Ctrl+V) a QR image',
   'qr.decoded': 'Decoded Result',
+  'qr.ready': 'QR Ready',
+  'qr.decodedOk': 'QR Decoded',
+  'qr.notFound': 'No QR found',
+  'qr.notFoundDetail': 'No QR code found in image',
+  'qr.fg': 'Foreground',
+  'qr.bg': 'Background',
 
   // image-base64
   'img64.dropImage': 'Drop, select, or paste an image',
+  'img64.copyUri': 'URI',
   'img64.copyCss': 'Copy CSS',
   'img64.copyHtml': 'Copy <img>',
+  'img64.invalid': 'Invalid image Base64',
 
   // svg-converter
   'svg.upload': 'Upload .svg',
   'svg.scale': 'Scale',
   'svg.bg': 'Background',
+  'svg.bgTransparent': 'Transparent',
+  'svg.bgWhite': 'White',
   'svg.export': 'Export',
 
   // perf-monitor
@@ -287,6 +343,13 @@ export const enDict = {
   'perf.demo': 'Load Demo',
   'perf.waterfall': 'Navigation Waterfall',
   'perf.resources': 'Slowest Resources',
+  'perf.rating.good': 'Good',
+  'perf.rating.needsImprovement': 'Needs Improvement',
+  'perf.rating.poor': 'Poor',
+  'perf.heap': 'Heap',
+  'perf.seg.download': 'Download',
+  'perf.seg.domParse': 'DOM Parse',
+  'perf.seg.load': 'Load',
 
   // page-monkey
   'monkey.new': 'New Script',
@@ -294,6 +357,10 @@ export const enDict = {
   'monkey.export': 'Export',
   'monkey.sync': 'Grant & Sync (userScripts)',
   'monkey.matches': 'Match Patterns (comma-separated)',
+  'monkey.scriptsCount': 'scripts',
+  'monkey.enabledCount': 'enabled',
+  'monkey.synced': 'Synced scripts',
+  'monkey.syncFailed': 'Failed to sync userScripts',
 
   // sheet-converter
   'sheet.upload': 'Upload .xlsx / .csv',
@@ -303,6 +370,17 @@ export const enDict = {
   'mock.generate': 'Generate',
   'mock.rows': 'Rows',
   'mock.addField': 'Add Field',
+  'mock.field.name': 'Name',
+  'mock.field.phone': 'Phone',
+  'mock.field.cnIdCard': 'CN ID Card',
+  'mock.field.email': 'Email',
+  'mock.field.address': 'Address',
+  'mock.field.company': 'Company',
+  'mock.field.ipv4': 'IPv4',
+  'mock.field.uuid': 'UUID',
+  'mock.field.date': 'Date',
+  'mock.field.integer': 'Integer',
+  'mock.field.boolean': 'Boolean',
 
   // id-password
   'idpw.tab.ids': 'IDs',
@@ -311,10 +389,22 @@ export const enDict = {
   'idpw.generate': 'Generate',
   'idpw.length': 'Length',
   'idpw.entropy': 'Entropy',
+  'idpw.generated': 'generated',
+  'idpw.snowflake64': 'Snowflake 64-bit',
+  'idpw.sf.iso': 'ISO Time',
+  'idpw.sf.datacenter': 'Datacenter',
+  'idpw.sf.worker': 'Worker',
+  'idpw.sf.sequence': 'Sequence',
 
   // crontab
   'cron.expr': 'Cron Expression',
   'cron.nextRuns': 'Next 10 Runs',
+  'cron.preset.5m': 'Every 5m',
+  'cron.preset.hourly': 'Hourly',
+  'cron.preset.daily9': 'Daily 09:00',
+  'cron.preset.weekdays930': 'Weekdays 09:30',
+  'cron.preset.monthly1': 'Monthly 1st',
+  'cron.preset.10s': 'Every 10s (6-field)',
 
   // markdown-notes
   'notes.tab.notes': 'Notes',
@@ -322,6 +412,7 @@ export const enDict = {
   'notes.new': 'New Note',
   'notes.exportMd': 'Export .md',
   'notes.exportAll': 'Export JSON',
+  'notes.count': 'notes',
 
   // visual-studio
   'vis.tab.chart': 'Chart',
@@ -329,6 +420,9 @@ export const enDict = {
   'vis.tab.poster': 'Poster',
   'vis.exportSvg': 'Export SVG',
   'vis.exportPng': 'Export PNG',
+  'vis.chart.bar': 'Bar',
+  'vis.chart.line': 'Line',
+  'vis.chart.pie': 'Pie',
 
   // ai-assistant
   'ai.config': 'API Config (BYOK)',
@@ -338,6 +432,18 @@ export const enDict = {
   'ai.stop': 'Stop',
   'ai.clear': 'Clear',
   'ai.placeholder': 'Ask anything or paste code/error...',
+  'ai.preset.chat': 'Chat',
+  'ai.preset.explain': 'Explain',
+  'ai.preset.error': 'Fix Error',
+  'ai.preset.jsonSchema': 'JSON Schema',
+  'ai.preset.summarize': 'Summarize',
+  'ai.role.user': 'User',
+  'ai.role.assistant': 'Assistant',
+  'ai.baseUrl': 'Base URL',
+  'ai.model': 'Model',
+  'ai.apiKey': 'API Key',
+  'ai.noSelection': 'No text selected on active tab',
+  'ai.needKey': 'Enter your API Key (or use local Ollama)',
 
   // tool-manager
   'mgr.tools': 'Tools & Favorites',
@@ -345,6 +451,8 @@ export const enDict = {
   'mgr.import': 'Import Config',
   'mgr.permissions': 'Optional Permissions',
   'mgr.shortcuts': 'Shortcuts: chrome://extensions/shortcuts',
+  'mgr.enabled': 'enabled',
+  'mgr.imported': 'Config imported',
 } as const;
 
 export type DictKey = keyof typeof enDict;

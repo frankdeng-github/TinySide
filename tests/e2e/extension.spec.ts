@@ -365,19 +365,80 @@ test('9. Wave 3 & 4 smoke: all 9 remaining tools render with zero errors', async
   const checks: Array<{ id: string; text: RegExp }> = [
     { id: 'page-monkey', text: /TinySide Sample|New Script/ },
     { id: 'sheet-converter', text: /TinySide/ },
-    { id: 'data-mock', text: /uuid/ },
+    { id: 'data-mock', text: /UUID/i },
     { id: 'id-password', text: /UUID v4/ },
     { id: 'crontab', text: /Every 5 minutes|每 5 分钟/ },
     { id: 'markdown-notes', text: /TinySide Notes/ },
-    { id: 'visual-studio', text: /Bar/ },
+    { id: 'visual-studio', text: /Bar|柱状图/ },
     { id: 'ai-assistant', text: /BYOK/ },
-    { id: 'tool-manager', text: /24\/24 enabled/ },
+    { id: 'tool-manager', text: /24\/24/ },
   ];
 
   for (const c of checks) {
     await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=${c.id}`);
     await expect(page.locator('body')).toContainText(c.text);
   }
+
+  expect(errors).toEqual([]);
+  await page.close();
+});
+
+test('10. 3-mode language switching (zh-CN / en / zh-en) with zero overflow', async () => {
+  const i18nEvidenceDir = path.join(ROOT, 'outputs/i18n-3mode-2026-12-09');
+  mkdirSync(i18nEvidenceDir, { recursive: true });
+
+  const page = await context.newPage();
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.setViewportSize({ width: 380, height: 760 });
+  await page.goto(`chrome-extension://${extensionId}/sidepanel.html`);
+
+  const cycleBtn = page.getByTestId('lang-cycle-btn');
+  await expect(cycleBtn).toBeVisible();
+
+  // Cycle until zh-CN ('中')
+  for (let i = 0; i < 3; i++) {
+    if ((await cycleBtn.textContent())?.trim() === '中') break;
+    await cycleBtn.click();
+  }
+  await expect(cycleBtn).toHaveText('中');
+  await expect(page.getByRole('button', { name: /^格式化$/ })).toBeVisible();
+
+  // Switch to en ('EN')
+  await cycleBtn.click();
+  await expect(cycleBtn).toHaveText('EN');
+  await expect(page.getByRole('button', { name: /^Format$/ })).toBeVisible();
+
+  // Switch to zh-en ('中英')
+  await cycleBtn.click();
+  await expect(cycleBtn).toHaveText('中英');
+  await expect(page.getByRole('button', { name: '格式化 / Format' })).toBeVisible();
+
+  const spOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+  );
+  expect(spOverflow).toBe(false);
+  await page.screenshot({ path: path.join(i18nEvidenceDir, '01-sidepanel-bilingual.png') });
+
+  // Verify Popup in zh-en mode at 380x560
+  await page.setViewportSize({ width: 380, height: 560 });
+  await page.goto(`chrome-extension://${extensionId}/popup.html`);
+  await expect(page.getByRole('button', { name: /打开侧边栏 \/ Open Side Panel/ })).toBeVisible();
+  const popupOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+  );
+  expect(popupOverflow).toBe(false);
+  await page.screenshot({ path: path.join(i18nEvidenceDir, '02-popup-bilingual.png') });
+
+  // Verify Workspace in zh-en mode at 1280x800
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=page-capture`);
+  await expect(page.getByRole('button', { name: '可视区域截图 / Capture Visible' })).toBeVisible();
+  await page.screenshot({ path: path.join(i18nEvidenceDir, '03-workspace-bilingual.png') });
+
+  // Reset back to 'en' so any subsequent inspection starts clean
+  const sidebarSwitch = page.getByTestId('sidebar-lang-switch');
+  await sidebarSwitch.getByRole('tab', { name: 'EN' }).click();
 
   expect(errors).toEqual([]);
   await page.close();

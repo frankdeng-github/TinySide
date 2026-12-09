@@ -266,11 +266,24 @@ export default function RegexpTesterView({
           <option value="" disabled>
             {t('regex.templates')}
           </option>
-          {REGEX_TEMPLATES.map((tpl) => (
-            <option key={tpl.id} value={tpl.id}>
-              {tpl.label}
-            </option>
-          ))}
+          {REGEX_TEMPLATES.map((tpl) => {
+            const tplKeyMap: Record<string, Parameters<typeof t>[0]> = {
+              email: 'regex.tpl.email',
+              'cn-mobile': 'regex.tpl.cnMobile',
+              url: 'regex.tpl.url',
+              ipv4: 'regex.tpl.ipv4',
+              'iso-date': 'regex.tpl.isoDate',
+              semver: 'regex.tpl.semver',
+              'hex-color': 'regex.tpl.hexColor',
+              'cn-id': 'regex.tpl.cnId',
+            };
+            const key = tplKeyMap[tpl.id];
+            return (
+              <option key={tpl.id} value={tpl.id}>
+                {key ? t(key) : tpl.label}
+              </option>
+            );
+          })}
         </select>
       </div>
 

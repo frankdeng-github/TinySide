@@ -77,7 +77,7 @@ export default function PageCaptureView({ onStatus }: ToolViewProps) {
       onStatus({
         kind: 'valid',
         label: `${img.naturalWidth} × ${img.naturalHeight}`,
-        meta: [`${shapes.length} annotations`],
+        meta: [`${shapes.length} ${t('cap.annotations')}`],
       });
     };
     img.src = imageUrl;
@@ -210,7 +210,7 @@ export default function PageCaptureView({ onStatus }: ToolViewProps) {
               size="xs"
               onClick={() => setTool(k)}
             >
-              {k}
+              {t(`cap.tool.${k}` as Parameters<typeof t>[0])}
             </Button>
           ))}
           {COLORS.map((c) => (
@@ -246,7 +246,7 @@ export default function PageCaptureView({ onStatus }: ToolViewProps) {
             <Trash2 size={12} />
           </Button>
           <select
-            aria-label="Format"
+            aria-label={t('common.format')}
             value={format}
             onChange={(e) => setFormat(e.target.value as typeof format)}
             className="h-6 rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1 text-[11px]"
@@ -255,7 +255,7 @@ export default function PageCaptureView({ onStatus }: ToolViewProps) {
             <option value="image/jpeg">JPEG</option>
             <option value="image/webp">WebP</option>
           </select>
-          <Button variant="secondary" size="xs" disabled={!imageUrl} onClick={download}>
+          <Button variant="secondary" size="xs" disabled={!imageUrl} onClick={download} title={t('json.action.download')}>
             <Download size={12} />
           </Button>
         </div>

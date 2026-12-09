@@ -32,7 +32,7 @@ function WorkspaceInner({
   const [activeToolId, setActiveToolId] = useState<ToolId>(initialTool);
   const [initialInput, setInitialInput] = useState<string | undefined>(undefined);
   const [handoffReady, setHandoffReady] = useState(() => !params.get('h'));
-  const [status, setStatus] = useState<ToolStatus>({ kind: 'idle', label: t('json.status.idle') });
+  const [status, setStatus] = useState<ToolStatus | null>(null);
   const [windowId, setWindowId] = useState<number | undefined>(undefined);
   const latestInputRef = useRef<string>('');
 
@@ -99,7 +99,7 @@ function WorkspaceInner({
     <ToolShell
       mode="workspace"
       activeToolId={activeToolId}
-      status={status}
+      status={status ?? { kind: 'idle', label: t('json.status.idle') }}
       settings={settings}
       onUpdateSettings={onUpdateSettings}
       onSelectTool={handleSelectTool}

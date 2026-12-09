@@ -95,7 +95,7 @@ export function SegmentedControl<T extends string>({
     <div
       role="tablist"
       className={cn(
-        'inline-flex items-center rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-muted)] p-0.5',
+        'inline-flex max-w-full flex-wrap items-center rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-muted)] p-0.5',
         className,
       )}
     >
@@ -111,7 +111,7 @@ export function SegmentedControl<T extends string>({
             title={opt.title}
             onClick={() => onChange(opt.value)}
             className={cn(
-              'h-6 rounded-[4px] px-2 text-[12px] font-medium whitespace-nowrap cursor-pointer disabled:cursor-not-allowed disabled:opacity-45',
+              'min-h-6 h-auto rounded-[4px] px-2 py-0.5 text-[11.5px] font-medium whitespace-nowrap cursor-pointer disabled:cursor-not-allowed disabled:opacity-45',
               active
                 ? 'bg-[var(--bg-surface)] text-[var(--accent)] border border-[var(--border-subtle)]'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
