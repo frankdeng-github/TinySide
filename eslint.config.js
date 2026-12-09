@@ -75,4 +75,18 @@ export default tseslint.config(
       },
     },
   },
+  {
+    files: ['docs/**/*.js'],
+    languageOptions: {
+      globals: {
+        window: 'readonly',
+        document: 'readonly',
+        localStorage: 'readonly',
+        navigator: 'readonly',
+        URLSearchParams: 'readonly',
+        IntersectionObserver: 'readonly',
+        setTimeout: 'readonly',
+      },
+    },
+  },
 );

@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TinySide 小锦囊 — 浏览器侧边栏全能效率工具箱使用文档</title>
+  <meta
+    name="description"
+    content="TinySide 小锦囊使用说明文档：24 款本地离线研发与日常效率工具（JSON 大整数无损格式化、时间戳、JWT 编解码、正则、截屏取色、二维码、表格转换与 BYOK AI），Chrome & Edge Manifest V3 原生合规。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TinySide 小锦囊 — 浏览器侧边栏全能效率工具箱" />
+  <meta
+    property="og:description"
+    content="24 款本地离线开发与效率工具，Alt+Shift+S 一键呼出侧边栏，Cmd/Ctrl+K 智能粘贴识别，零遥测隐私优先。"
+  />
+  <meta property="og:image" content="https://frankdeng-github.github.io/TinySide/assets/hero-banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="#overview">
+        <img class="brand-icon" src="./assets/icon.svg" alt="TinySide icon" width="28" height="28" />
+        <span data-zh="TinySide 小锦囊" data-en="TinySide">TinySide 小锦囊</span>
+        <span class="version-badge">v0.1.0</span>
+      </a>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="lang-toggle"
+          id="lang-toggle"
+          aria-label="切换语言 / Switch language"
+          title="切换中文 / English"
+        >
+          <span id="lang-label">EN</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="切换浅色/深色主题"
+          title="切换浅色/深色主题"
+        >
+          <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" hidden>
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a
+          class="btn-secondary btn-sm"
+          href="https://github.com/frankdeng-github/TinySide"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <a
+          class="btn-primary btn-sm header-download"
+          href="https://github.com/frankdeng-github/TinySide/releases/latest"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-zh="下载扩展"
+          data-en="Download"
+        >下载扩展</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Quick TOC -->
+  <nav class="mobile-toc" aria-label="章节快捷导航">
+    <div class="mobile-toc-inner">
+      <a href="#overview" class="active" data-toc="overview" data-zh="概览" data-en="Overview">概览</a>
+      <a href="#install" data-toc="install" data-zh="安装指南" data-en="Install">安装指南</a>
+      <a href="#modes" data-toc="modes" data-zh="三种形态" data-en="3 Modes">三种形态</a>
+      <a href="#palette" data-toc="palette" data-zh="命令面板" data-en="Palette">命令面板</a>
+      <a href="#tools" data-toc="tools" data-zh="24 款工具" data-en="24 Tools">24 款工具</a>
+      <a href="#i18n-theme" data-toc="i18n-theme" data-zh="多语言与主题" data-en="i18n & Theme">多语言与主题</a>
+      <a href="#privacy" data-toc="privacy" data-zh="架构与隐私" data-en="Privacy">架构与隐私</a>
+      <a href="#faq" data-toc="faq" data-zh="常见问题" data-en="FAQ">常见问题</a>
+    </div>
+  </nav>
+
+  <div class="page-shell">
+    <!-- Sticky Desktop Outline -->
+    <aside class="sidebar-toc" aria-label="文档目录">
+      <div>
+        <p class="toc-heading" data-zh="本页目录" data-en="On this page">本页目录</p>
+        <ul class="toc-list">
+          <li><a href="#overview" class="active" data-toc="overview" data-zh="产品概览与实景" data-en="Overview & Preview">产品概览与实景</a></li>
+          <li><a href="#install" data-toc="install" data-zh="快速安装指南" data-en="Quick Installation">快速安装指南</a></li>
+          <li><a href="#modes" data-toc="modes" data-zh="三种使用形态" data-en="Three Working Modes">三种使用形态</a></li>
+          <li><a href="#palette" data-toc="palette" data-zh="智能命令面板" data-en="Smart Command Palette">智能命令面板</a></li>
+          <li><a href="#tools" data-toc="tools" data-zh="24 款工具全景" data-en="24 Built-in Tools">24 款工具全景</a></li>
+          <li><a href="#i18n-theme" data-toc="i18n-theme" data-zh="多语言与深浅主题" data-en="Languages & Themes">多语言与深浅主题</a></li>
+          <li><a href="#privacy" data-toc="privacy" data-zh="性能、架构与隐私" data-en="Performance & Privacy">性能、架构与隐私</a></li>
+          <li><a href="#faq" data-toc="faq" data-zh="快捷键与 FAQ" data-en="Shortcuts & FAQ">快捷键与 FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="toc-meta-box">
+        <div class="toc-meta-row">
+          <span data-zh="打开侧边栏" data-en="Side Panel">打开侧边栏</span>
+          <kbd>Alt+Shift+S</kbd>
+        </div>
+        <div class="toc-meta-row">
+          <span data-zh="命令面板" data-en="Palette">命令面板</span>
+          <kbd>⌘/Ctrl+K</kbd>
+        </div>
+        <div class="toc-meta-row">
+          <span data-zh="支持浏览器" data-en="Browsers">支持浏览器</span>
+          <span>Chrome / Edge</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Illustrated Documentation -->
+    <main class="main-content">
+      <!-- 1. Hero & Interactive Real UI Stage -->
+      <section id="overview" class="hero">
+        <div class="hero-top">
+          <h1
+            data-zh="浏览器侧边栏里的 24 款离线效率工具"
+            data-en="24 offline developer & everyday tools in your browser side panel"
+          >浏览器侧边栏里的 24 款离线效率工具</h1>
+          <p
+            class="hero-lead"
+            data-zh="TinySide 小锦囊把 JSON 格式化、时间戳、JWT 编解码、正则测试、长截屏、取色器、二维码、表格转换与 BYOK AI 助手收进同一套 Manifest V3 扩展。打开网页不用切标签，所有计算全部留在本地。"
+            data-en="TinySide packs JSON formatting, timestamp conversion, JWT codecs, regex testing, full-page capture, color picking, QR codes, spreadsheet conversion, and a BYOK AI assistant into one Manifest V3 extension. Stay beside any webpage with 100% local processing."
+          >TinySide 小锦囊把 JSON 格式化、时间戳、JWT 编解码、正则测试、长截屏、取色器、二维码、表格转换与 BYOK AI 助手收进同一套 Manifest V3 扩展。打开网页不用切标签，所有计算全部留在本地。</p>
+
+          <div class="hero-actions">
+            <a
+              class="btn-primary"
+              href="https://github.com/frankdeng-github/TinySide/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-zh="下载最新版本（Chrome / Edge）"
+              data-en="Download Latest Release (Chrome / Edge)"
+            >下载最新版本（Chrome / Edge）</a>
+            <a
+              class="btn-secondary"
+              href="#install"
+              data-zh="查看 30 秒安装步骤"
+              data-en="30-Second Install Guide"
+            >查看 30 秒安装步骤</a>
+            <a
+              class="btn-secondary"
+              href="#tools"
+              data-zh="浏览全部 24 款工具"
+              data-en="Browse All 24 Tools"
+            >浏览全部 24 款工具</a>
+          </div>
+
+          <div class="hero-facts">
+            <span class="hero-fact">
+              <span class="fact-dot"></span>
+              <span data-zh="24 款工具全部就绪，覆盖 30+ 能力" data-en="24 ready tools covering 30+ capabilities">24 款工具全部就绪，覆盖 30+ 能力</span>
+            </span>
+            <span class="hero-fact">
+              <span class="fact-dot"></span>
+              <span data-zh="10MB JSON Worker 耗时 < 500 ms" data-en="10MB JSON in Web Worker < 500 ms">10MB JSON Worker 耗时 &lt; 500 ms</span>
+            </span>
+            <span class="hero-fact">
+              <span class="fact-dot"></span>
+              <span data-zh="零遥测、零默认全站权限" data-en="Zero telemetry, minimal MV3 permissions">零遥测、零默认全站权限</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive Real Extension UI Stage -->
+        <div class="stage-shell" aria-label="产品实机界面预览">
+          <div class="stage-bar">
+            <div class="stage-tabs" role="tablist" aria-label="界面视图切换">
+              <button
+                type="button"
+                class="stage-tab"
+                role="tab"
+                aria-selected="true"
+                data-stage-target="sidepanel"
+                data-zh="侧边栏实景"
+                data-en="Side Panel"
+              >侧边栏实景</button>
+              <button
+                type="button"
+                class="stage-tab"
+                role="tab"
+                aria-selected="false"
+                data-stage-target="workspace"
+                data-zh="大屏工作台"
+                data-en="Workspace"
+              >大屏工作台</button>
+              <button
+                type="button"
+                class="stage-tab"
+                role="tab"
+                aria-selected="false"
+                data-stage-target="detect"
+                data-zh="智能粘贴识别"
+                data-en="Smart Paste"
+              >智能粘贴识别</button>
+              <button
+                type="button"
+                class="stage-tab"
+                role="tab"
+                aria-selected="false"
+                data-stage-target="dark"
+                data-zh="深色模式"
+                data-en="Dark Theme"
+              >深色模式</button>
+            </div>
+            <span class="stage-hint" data-zh="点击任意截图可高清放大" data-en="Click any screenshot to zoom">点击任意截图可高清放大</span>
+          </div>
+
+          <div class="stage-body">
+            <!-- Panel 1: Side Panel Dual View -->
+            <div class="stage-panel active" data-stage-panel="sidepanel">
+              <div class="stage-dual">
+                <figure class="shot-frame">
+                  <div class="shot-chrome">
+                    <div class="chrome-dots"><span></span><span></span><span></span></div>
+                    <span class="chrome-label">sidepanel.html · Menu</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="shot-trigger"
+                    data-lightbox-src="./assets/sidepanel-menu-zh.png"
+                    data-lightbox-zh="侧边栏分类工具菜单：支持顶部实时搜索、收藏卡片与 7 大分类浏览"
+                    data-lightbox-en="Side Panel Tools Menu: instant search, favorites grid, and 7 categorized groups"
+                  >
+                    <img src="./assets/sidepanel-menu-zh.png" alt="TinySide 侧边栏分类工具菜单实机截图" loading="eager" />
+                  </button>
+                </figure>
+
+                <figure class="shot-frame">
+                  <div class="shot-chrome">
+                    <div class="chrome-dots"><span></span><span></span><span></span></div>
+                    <span class="chrome-label">sidepanel.html · JSON BigInt</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="shot-trigger"
+                    data-lightbox-src="./assets/sidepanel-json-zh.png"
+                    data-lightbox-zh="侧边栏 JSON 格式化：内置 lossless-json，18 位以上大整数（如雪花 ID）自动标记并无损往返"
+                    data-lightbox-en="Side Panel JSON Formatter: lossless-json preserves 18+ digit Snowflake BigInts with inline badges"
+                  >
+                    <img src="./assets/sidepanel-json-zh.png" alt="TinySide 侧边栏 JSON 格式化与 BigInt 无损实机截图" loading="eager" />
+                  </button>
+                </figure>
+              </div>
+              <p
+                class="shot-caption"
+                data-zh="按下 Alt+Shift+S 在任意网页右侧呼出 380px 侧边栏：随时在分类工具菜单与当前工具页之间往返，不遮挡原页面。"
+                data-en="Press Alt+Shift+S beside any webpage to open the compact 380px Side Panel. Move cleanly between the categorized tools menu and active tool."
+              >按下 Alt+Shift+S 在任意网页右侧呼出 380px 侧边栏：随时在分类工具菜单与当前工具页之间往返，不遮挡原页面。</p>
+            </div>
+
+            <!-- Panel 2: Workspace -->
+            <div class="stage-panel" data-stage-panel="workspace">
+              <div class="stage-single">
+                <figure class="shot-frame">
+                  <div class="shot-chrome">
+                    <div class="chrome-dots"><span></span><span></span><span></span></div>
+                    <span class="chrome-label">workspace.html?tool=json-format</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="shot-trigger"
+                    data-lightbox-src="./assets/workspace-json-zh.png"
+                    data-lightbox-zh="大屏 Workspace 工作台：左侧 220px 分类导航栏 + 右侧可拖拽左右分栏，处理长报文与对比更从容"
+                    data-lightbox-en="Full-tab Workspace: 220px categorized rail + resizable horizontal split panes for large payloads"
+                  >
+                    <img src="./assets/workspace-json-zh.png" alt="TinySide 大屏工作台 JSON 格式化实机截图" loading="lazy" />
+                  </button>
+                </figure>
+              </div>
+              <p
+                class="shot-caption"
+                data-zh="点击侧边栏右上角「在新标签页打开」，当前输入内容会通过 IndexedDB 临时令牌自动带入大屏左右分栏工作台。"
+                data-en="Click 'Open in tab' from the Side Panel to expand into the split-pane Workspace with your active input seamlessly handed off via IndexedDB."
+              >点击侧边栏右上角「在新标签页打开」，当前输入内容会通过 IndexedDB 临时令牌自动带入大屏左右分栏工作台。</p>
+            </div>
+
+            <!-- Panel 3: Smart Paste Detection -->
+            <div class="stage-panel" data-stage-panel="detect">
+              <div class="stage-dual">
+                <figure class="shot-frame">
+                  <div class="shot-chrome">
+                    <div class="chrome-dots"><span></span><span></span><span></span></div>
+                    <span class="chrome-label">popup.html · Smart Detect</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="shot-trigger"
+                    data-lightbox-src="./assets/popup-detect-zh.png"
+                    data-lightbox-zh="快捷启动弹窗智能识别：粘贴 13 位毫秒时间戳 1786543219876，自动置顶推荐时间戳转换并实时预览结果"
+                    data-lightbox-en="Popup Launcher smart paste: pasting 1786543219876 immediately pins Timestamp Converter with live preview"
+                  >
+                    <img src="./assets/popup-detect-zh.png" alt="TinySide 快捷启动弹窗智能粘贴识别时间戳实机截图" loading="lazy" />
+                  </button>
+                </figure>
+
+                <figure class="shot-frame">
+                  <div class="shot-chrome">
+                    <div class="chrome-dots"><span></span><span></span><span></span></div>
+                    <span class="chrome-label">sidepanel.html · EN / 中文</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="shot-trigger"
+                    data-lightbox-src="./assets/sidepanel-bilingual-dark.png"
+                    data-lightbox-zh="深色主题 + 英中双语模式：所有界面文案支持纯中文、纯英文、英中双语即时切换"
+                    data-lightbox-en="Dark theme + EN/中文 bilingual mode: switch between zh-CN, English, and bilingual labels on the fly"
+                  >
+                    <img src="./assets/sidepanel-bilingual-dark.png" alt="TinySide 深色主题与英中双语侧边栏截图" loading="lazy" />
+                  </button>
+                </figure>
+              </div>
+              <p
+                class="shot-caption"
+                data-zh="无需手动找工具：往命令面板或弹窗搜索框直接粘贴时间戳、JSON、JWT、颜色值或 Crontab，即可自动识别并置顶直达。"
+                data-en="Paste timestamps, JSON, JWTs, colors, or Crontab expressions directly into the launcher or Cmd/Ctrl+K palette to jump straight to the matching tool."
+              >无需手动找工具：往命令面板或弹窗搜索框直接粘贴时间戳、JSON、JWT、颜色值或 Crontab，即可自动识别并置顶直达。</p>
+            </div>
+
+            <!-- Panel 4: Dark Mode -->
+            <div class="stage-panel" data-stage-panel="dark">
+              <div class="stage-single">
+                <figure class="shot-frame">
+                  <div class="shot-chrome">
+                    <div class="chrome-dots"><span></span><span></span><span></span></div>
+                    <span class="chrome-label">workspace.html?tool=datetime-calc · Dark</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="shot-trigger"
+                    data-lightbox-src="./assets/workspace-datetime-dark.png"
+                    data-lightbox-zh="深色模式时间戳转换工作台：实时秒/毫秒时钟、Unix/ISO/FILETIME 对照、日期加减与多语言代码片段"
+                    data-lightbox-en="Dark mode Timestamp Converter: live Unix clocks, ISO/UTC/FILETIME breakdown, date arithmetic, and code snippets"
+                  >
+                    <img src="./assets/workspace-datetime-dark.png" alt="TinySide 深色模式时间戳转换工作台实机截图" loading="lazy" />
+                  </button>
+                </figure>
+              </div>
+              <p
+                class="shot-caption"
+                data-zh="浅色暖纸（#FAFAF9）与深色炭灰（#161615）同等打磨，支持一键切换或自动跟随操作系统外观。"
+                data-en="Both Warm Paper light (#FAFAF9) and Deep Charcoal dark (#161615) themes are first-class citizens with instant toggle or system sync."
+              >浅色暖纸（#FAFAF9）与深色炭灰（#161615）同等打磨，支持一键切换或自动跟随操作系统外观。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Quick Installation -->
+      <section id="install" class="doc-section">
+        <div class="section-head">
+          <h2 data-zh="快速安装指南" data-en="Quick Installation">快速安装指南</h2>
+          <p
+            data-zh="支持 Google Chrome 与 Microsoft Edge（Chromium 116+）。推荐直接下载 Release 预编译包，30 秒即可完成安装。"
+            data-en="Works on Google Chrome and Microsoft Edge (Chromium 116+). Install from a prebuilt GitHub Release ZIP in 30 seconds, or build locally from source."
+          >支持 Google Chrome 与 Microsoft Edge（Chromium 116+）。推荐直接下载 Release 预编译包，30 秒即可完成安装。</p>
+        </div>
+
+        <div class="segmented-tabs" role="tablist" aria-label="安装方式切换">
+          <button
+            type="button"
+            class="segmented-tab"
+            role="tab"
+            aria-selected="true"
+            data-install-target="release"
+            data-zh="从 GitHub Releases 安装（推荐）"
+            data-en="Install from GitHub Releases (Recommended)"
+          >从 GitHub Releases 安装（推荐）</button>
+          <button
+            type="button"
+            class="segmented-tab"
+            role="tab"
+            aria-selected="false"
+            data-install-target="source"
+            data-zh="从源码本地构建"
+            data-en="Build from Source"
+          >从源码本地构建</button>
+        </div>
+
+        <!-- Release Install Steps (Sequential 1-4) -->
+        <div class="install-panel active" data-install-panel="release">
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-num">1</span>
+              <div class="step-body">
+                <h3 data-zh="下载对应浏览器压缩包" data-en="Download your browser ZIP">下载对应浏览器压缩包</h3>
+                <p
+                  data-zh="前往 GitHub Releases 页面下载最新版：Chrome 选 tinyside-*-chrome.zip，Edge 选 tinyside-*-edge.zip。"
+                  data-en="Open GitHub Releases and download tinyside-*-chrome.zip for Chrome/Chromium or tinyside-*-edge.zip for Microsoft Edge."
+                >前往 <a href="https://github.com/frankdeng-github/TinySide/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a> 页面下载最新版：Chrome 选 <code class="inline-code">tinyside-*-chrome.zip</code>，Edge 选 <code class="inline-code">tinyside-*-edge.zip</code>。</p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <span class="step-num">2</span>
+              <div class="step-body">
+                <h3 data-zh="解压到固定本地目录" data-en="Extract to a permanent folder">解压到固定本地目录</h3>
+                <p
+                  data-zh="将下载的 .zip 解压到不会被随手清理的文件夹（例如 ~/Apps/TinySide），确保目录下可见 manifest.json。"
+                  data-en="Unzip the archive into a folder you won't accidentally delete (e.g. ~/Apps/TinySide) so manifest.json sits at its root."
+                >将下载的 <code class="inline-code">.zip</code> 解压到不会被随手清理的文件夹，确保目录内直接包含 <code class="inline-code">manifest.json</code>。</p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <span class="step-num">3</span>
+              <div class="step-body">
+                <h3 data-zh="开启浏览器开发者模式" data-en="Enable Developer Mode">开启浏览器开发者模式</h3>
+                <p
+                  data-zh="在地址栏输入 chrome://extensions（Edge 为 edge://extensions），打开右上角的「开发者模式」开关。"
+                  data-en="Open chrome://extensions (or edge://extensions) and switch on Developer mode."
+                >在地址栏打开 <code class="inline-code">chrome://extensions</code>（Edge 为 <code class="inline-code">edge://extensions</code>），打开「开发者模式」开关。</p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <span class="step-num">4</span>
+              <div class="step-body">
+                <h3 data-zh="加载扩展并固定图标" data-en="Load unpacked & pin icon">加载扩展并固定图标</h3>
+                <p
+                  data-zh="点击「加载已解压的扩展程序」，选择刚才解压的目录。建议点击地址栏拼图图标将小锦囊固定到工具栏，随时按 Alt+Shift+S 呼出。"
+                  data-en="Click 'Load unpacked' and select the extracted folder. Pin TinySide to your toolbar and press Alt+Shift+S anytime."
+                >点击「加载已解压的扩展程序」选中解压目录。建议将图标固定到工具栏，之后随时按 <kbd>Alt+Shift+S</kbd> 一键呼出侧边栏。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout-note">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 16v-4M12 8h.01"></path>
+            </svg>
+            <span
+              data-zh="商店上架就绪：Release 中的 chrome.zip 与 edge.zip 已严格按照 Chrome Web Store 与 Edge Add-ons 规范构建并通过全部自动化门禁（TypeScript + ESLint + 44 组单元测试 + 11 项 E2E）。"
+              data-en="Store-ready builds: both chrome.zip and edge.zip in GitHub Releases are packaged to Chrome Web Store & Edge Add-ons standards and verified by CI (TypeScript, ESLint, 44 Vitest suites, 11 Playwright E2E tests)."
+            >商店上架就绪：Release 中的 <code class="inline-code">chrome.zip</code> 与 <code class="inline-code">edge.zip</code> 已严格按照 Chrome Web Store 与 Edge Add-ons 规范构建，并通过 CI 全套自动化验证。</span>
+          </div>
+        </div>
+
+        <!-- Source Build Panel -->
+        <div class="install-panel" data-install-panel="source">
+          <div class="code-block">
+            <div class="code-block-header">
+              <span>bash · Node 22 + pnpm 10</span>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy-target="build-cmd"
+                data-zh="复制命令"
+                data-en="Copy"
+              >复制命令</button>
+            </div>
+            <pre id="build-cmd"><code>git clone https://github.com/frankdeng-github/TinySide.git
+cd TinySide
+pnpm install --frozen-lockfile
+
+# 构建 Chrome / Edge MV3 目录
+pnpm build        # 输出至 .output/chrome-mv3
+pnpm build:edge   # 输出至 .output/edge-mv3
+
+# 打包发布用 ZIP
+pnpm zip          # .output/tinyside-*-chrome.zip
+pnpm zip:edge     # .output/tinyside-*-edge.zip</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Three Working Modes -->
+      <section id="modes" class="doc-section">
+        <div class="section-head">
+          <h2 data-zh="三种使用形态，按任务轻重自由切换" data-en="Three Working Modes for Every Task">三种使用形态，按任务轻重自由切换</h2>
+          <p
+            data-zh="同一个工具箱同时适配紧凑侧边栏、380px 快捷弹窗和全宽工作台，所有工具视图均原生响应布局变化。"
+            data-en="Every tool adapts cleanly across the compact Side Panel, the 380px Launcher Popup, and the split-pane Workspace tab."
+          >同一个工具箱同时适配紧凑侧边栏、380px 快捷弹窗和全宽工作台，所有工具视图均原生响应布局变化。</p>
+        </div>
+
+        <div class="modes-grid">
+          <article class="mode-card">
+            <button
+              type="button"
+              class="shot-trigger mode-media"
+              data-lightbox-src="./assets/sidepanel-menu-zh.png"
+              data-lightbox-zh="侧边栏模式（~380px）：紧贴网页右侧，看文档、查接口、转时间戳无需来回切换标签页"
+              data-lightbox-en="Side Panel (~380px): stays docked beside your active webpage with zero tab switching"
+            >
+              <img src="./assets/sidepanel-menu-zh.png" alt="侧边栏模式预览" loading="lazy" />
+            </button>
+            <div class="mode-info">
+              <div class="mode-title-row">
+                <h3 data-zh="侧边栏（Side Panel）" data-en="Side Panel">侧边栏（Side Panel）</h3>
+                <kbd>Alt+Shift+S</kbd>
+              </div>
+              <p
+                data-zh="紧贴当前网页右侧，纵向紧凑排布。支持在任意工具页左上角一键返回分类菜单，日常查日志、解析 JWT、看时间戳最顺手。"
+                data-en="Docked beside any webpage in a compact vertical layout. Return to the categorized menu in one click from any tool."
+              >紧贴当前网页右侧，纵向紧凑排布。支持在任意工具页左上角一键返回分类菜单，日常查日志、解析 JWT、看时间戳最顺手。</p>
+            </div>
+          </article>
+
+          <article class="mode-card">
+            <button
+              type="button"
+              class="shot-trigger mode-media"
+              data-lightbox-src="./assets/popup-detect-zh.png"
+              data-lightbox-zh="快捷启动弹窗（380×560）：点一下扩展图标即开，支持粘贴自动嗅探、收藏直达与语言快速切换"
+              data-lightbox-en="Popup Launcher (380×560): instant toolbar launch with paste auto-detection, favorites, and quick language toggle"
+            >
+              <img src="./assets/popup-detect-zh.png" alt="快捷启动弹窗预览" loading="lazy" />
+            </button>
+            <div class="mode-info">
+              <div class="mode-title-row">
+                <h3 data-zh="快捷弹窗（Popup）" data-en="Launcher Popup">快捷弹窗（Popup）</h3>
+                <span class="mini-badge">380×560</span>
+              </div>
+              <p
+                data-zh="点击工具栏图标瞬间弹出。输入关键词或直接粘贴剪贴板内容即可直达对应工具，底部一键呼出侧边栏或切换中/英/双语。"
+                data-en="Click the toolbar icon for instant access. Search tools, paste text for auto-detection, or open the Side Panel from the footer."
+              >点击工具栏图标瞬间弹出。输入关键词或直接粘贴剪贴板内容即可直达对应工具，底部一键呼出侧边栏或切换中/英/双语。</p>
+            </div>
+          </article>
+
+          <article class="mode-card">
+            <button
+              type="button"
+              class="shot-trigger mode-media"
+              data-lightbox-src="./assets/workspace-json-zh.png"
+              data-lightbox-zh="大屏工作台（Workspace）：左侧 220px 分类工具栏 + 右侧可拖拽左右分栏，适合大报文、Diff 与 API 调试"
+              data-lightbox-en="Workspace Tab: 220px left tool rail + resizable horizontal split panes for large JSON, diffs, and API debugging"
+            >
+              <img src="./assets/workspace-json-zh.png" alt="大屏工作台预览" loading="lazy" />
+            </button>
+            <div class="mode-info">
+              <div class="mode-title-row">
+                <h3 data-zh="大屏工作台（Workspace）" data-en="Workspace Tab">大屏工作台（Workspace）</h3>
+                <span class="mini-badge">IndexedDB Handoff</span>
+              </div>
+              <p
+                data-zh="需要对比大段 JSON、调试接口或批量转换表格时，点击「在新标签页打开」，当前已输入的文本会自动无损带入宽屏左右分栏。"
+                data-en="Need room for large JSON diffs, API calls, or spreadsheet conversions? Expand into a full tab with your current draft automatically transferred via IndexedDB."
+              >需要对比大段 JSON、调试接口或批量转换表格时，点击「在新标签页打开」，当前已输入的文本会自动无损带入宽屏左右分栏。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. Smart Command Palette -->
+      <section id="palette" class="doc-section">
+        <div class="section-head">
+          <h2 data-zh="零延迟命令面板与智能粘贴识别" data-en="Zero-Latency Command Palette & Smart Paste">零延迟命令面板与智能粘贴识别</h2>
+          <p
+            data-zh="在侧边栏或工作台任意位置按下 Cmd/Ctrl+K 瞬时呼出（遵循零动画频控规范）。粘贴文本后自动运行启发式检测，将最匹配的工具与预览结果置顶显示。"
+            data-en="Press Cmd/Ctrl+K anywhere inside TinySide for an instant, zero-animation palette. Paste any payload to pin matching tools with inline previews at the top."
+          >在侧边栏或工作台任意位置按下 <kbd>⌘ / Ctrl + K</kbd> 瞬时呼出（零动画瞬开）。粘贴文本后自动运行启发式检测，将最匹配的工具与预览结果置顶显示。</p>
+        </div>
+
+        <div class="split-feature">
+          <figure class="shot-frame">
+            <div class="shot-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <span class="chrome-label">Detected · Timestamp</span>
+            </div>
+            <button
+              type="button"
+              class="shot-trigger"
+              data-lightbox-src="./assets/popup-detect-zh.png"
+              data-lightbox-zh="粘贴 1786543219876 后顶部立刻出现「识别到 · 时间戳转换 2026-08-12 14:00:19」，回车即刻携带该值打开工具"
+              data-lightbox-en="Pasting 1786543219876 pins 'Detected · Timestamp Converter 2026-08-12 14:00:19' — hit Enter to open with the payload prefilled"
+            >
+              <img src="./assets/popup-detect-zh.png" alt="智能粘贴识别时间戳截图" loading="lazy" />
+            </button>
+          </figure>
+
+          <div class="detect-table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th data-zh="粘贴内容示例" data-en="Pasted Payload Example">粘贴内容示例</th>
+                  <th data-zh="自动置顶推荐工具" data-en="Auto-Pinned Tool">自动置顶推荐工具</th>
+                  <th data-zh="识别能力" data-en="What Happens">识别能力</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>1786543219876</code> / <code>2026-12-09T...</code></td>
+                  <td data-zh="时间戳转换" data-en="Timestamp Converter">时间戳转换</td>
+                  <td data-zh="自动区分秒/毫秒/微秒/FILETIME 并直接预览本地时间" data-en="Detects s/ms/µs/FILETIME and previews local time inline">自动区分秒/毫秒/微秒/FILETIME 并直接预览本地时间</td>
+                </tr>
+                <tr>
+                  <td><code>{"id":1786543219876543210}</code></td>
+                  <td data-zh="JSON 格式化" data-en="JSON Formatter">JSON 格式化</td>
+                  <td data-zh="识别合法或转义 JSON，自动带入并开启 BigInt 无损保护" data-en="Recognizes raw or escaped JSON and preserves 18+ digit BigInts">识别合法或转义 JSON，自动带入并开启 BigInt 无损保护</td>
+                </tr>
+                <tr>
+                  <td><code>eyJhbGciOiJIUzI1NiIs...</code></td>
+                  <td data-zh="编解码（JWT）" data-en="Encode / Decode (JWT)">编解码（JWT）</td>
+                  <td data-zh="自动切换至 JWT 标签，本地解码 Header 与 Payload" data-en="Opens directly on the JWT tab with local Header & Payload decode">自动切换至 JWT 标签，本地解码 Header 与 Payload</td>
+                </tr>
+                <tr>
+                  <td><code>#0F766E</code> / <code>oklch(...)</code></td>
+                  <td data-zh="进制与颜色" data-en="Radix & Color">进制与颜色</td>
+                  <td data-zh="即时换算 HEX / RGB / HSL / OKLCH 并展示 WCAG 对比度" data-en="Converts HEX / RGB / HSL / OKLCH and checks WCAG contrast">即时换算 HEX / RGB / HSL / OKLCH 并展示 WCAG 对比度</td>
+                </tr>
+                <tr>
+                  <td><code>/(\d{4})-(\d{2})/g</code></td>
+                  <td data-zh="正则测试" data-en="RegExp Tester">正则测试</td>
+                  <td data-zh="自动拆分表达式与 Flags，Worker 内实时匹配" data-en="Splits pattern & flags and runs safely in a ReDoS-guarded Worker">自动拆分表达式与 Flags，Worker 内实时匹配</td>
+                </tr>
+                <tr>
+                  <td><code>0 9 * * 1-5</code></td>
+                  <td data-zh="定时表达式 Crontab" data-en="Crontab">定时表达式 Crontab</td>
+                  <td data-zh="识别 5/6 位 Cron，生成中英文语义解读与后续执行时间" data-en="Parses 5/6-field Cron with human explanation and next run times">识别 5/6 位 Cron，生成中英文语义解读与后续执行时间</td>
+                </tr>
+                <tr>
+                  <td><code>data:image/png;base64,...</code></td>
+                  <td data-zh="图片 Base64" data-en="Image Base64">图片 Base64</td>
+                  <td data-zh="自动解码预览图片、显示体积并支持一键下载" data-en="Preloads image preview, estimates size, and enables one-click download">自动解码预览图片、显示体积并支持一键下载</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 24-Tool Visual Walkthrough + Filterable Catalog -->
+      <section id="tools" class="doc-section">
+        <div class="section-head">
+          <h2 data-zh="24 款内置工具全景手册" data-en="All 24 Built-in Tools">24 款内置工具全景手册</h2>
+          <p
+            data-zh="先看 6 个高频场景的实机截图，再通过下方分类标签与搜索框查阅全部 24 款工具的详细能力与运行方式。"
+            data-en="Explore 6 live screenshots of popular workflows below, then filter or search the full 24-tool directory."
+          >先看 6 个高频场景的实机截图，再通过下方分类标签与搜索框查阅全部 24 款工具的详细能力与运行方式。</p>
+        </div>
+
+        <!-- 6-Scene Live Screenshot Gallery -->
+        <div class="gallery-grid">
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="shot-trigger gallery-thumb"
+              data-lightbox-src="./assets/workspace-json-zh.png"
+              data-lightbox-zh="JSON 格式化：18 位以上大整数（BigInt）行内标注无损往返，支持树形视图、JSONPath、键排序与网页 JSON 自动美化"
+              data-lightbox-en="JSON Formatter: 18+ digit BigInt lossless round-trip with inline badges, virtualized tree view, JSONPath, and sort keys"
+            >
+              <img src="./assets/workspace-json-zh.png" alt="JSON 格式化实机截图" loading="lazy" />
+            </button>
+            <figcaption class="gallery-meta">
+              <div class="gallery-title">
+                <span class="cat-dot" style="background: var(--cat-dev)"></span>
+                <span data-zh="JSON 格式化（BigInt 无损 + Worker）" data-en="JSON Formatter (Lossless BigInt + Worker)">JSON 格式化（BigInt 无损 + Worker）</span>
+              </div>
+              <span class="gallery-desc" data-zh="10MB 大报文不卡顿，自动保护 Snowflake 等长整型精度，支持树形检索与去转义。" data-en="Handles 10MB payloads smoothly in a Web Worker, preserving Snowflake IDs with tree view and unescape.">10MB 大报文不卡顿，自动保护 Snowflake 等长整型精度，支持树形检索与去转义。</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="shot-trigger gallery-thumb"
+              data-lightbox-src="./assets/workspace-encode-jwt-zh.png"
+              data-lightbox-zh="编解码工具：一站覆盖 JWT 本地解析、Base64、URL、Unicode、HTML 实体、MD5/SHA 哈希、Gzip、Hex 与 Cookie"
+              data-lightbox-en="Encode / Decode: local JWT decoding, Base64, URL, Unicode, HTML entities, MD5/SHA hashes, Gzip, Hex, and Cookie parsing"
+            >
+              <img src="./assets/workspace-encode-jwt-zh.png" alt="编解码与 JWT 解析实机截图" loading="lazy" />
+            </button>
+            <figcaption class="gallery-meta">
+              <div class="gallery-title">
+                <span class="cat-dot" style="background: var(--cat-encode)"></span>
+                <span data-zh="编解码与本地 JWT 解析" data-en="Encode / Decode & Local JWT">编解码与本地 JWT 解析</span>
+              </div>
+              <span class="gallery-desc" data-zh="敏感 Token 绝不发往第三方网站，内置 9 种高频编解码与浏览器原生 Gzip 压缩。" data-en="Decode sensitive JWTs completely offline alongside 8 other codecs and native CompressionStream Gzip.">敏感 Token 绝不发往第三方网站，内置 9 种高频编解码与浏览器原生 Gzip 压缩。</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="shot-trigger gallery-thumb"
+              data-lightbox-src="./assets/workspace-regexp-zh.png"
+              data-lightbox-zh="正则测试器：支持命名捕获组提取、实时高亮预览、批量替换与 1500ms ReDoS 恶意正则超时熔断"
+              data-lightbox-en="RegExp Tester: named capture groups, live highlight preview, batch replace, and 1500ms ReDoS timeout protection"
+            >
+              <img src="./assets/workspace-regexp-zh.png" alt="正则测试器实机截图" loading="lazy" />
+            </button>
+            <figcaption class="gallery-meta">
+              <div class="gallery-title">
+                <span class="cat-dot" style="background: var(--cat-dev)"></span>
+                <span data-zh="正则测试（ReDoS 熔断保护）" data-en="RegExp Tester (ReDoS Guard)">正则测试（ReDoS 熔断保护）</span>
+              </div>
+              <span class="gallery-desc" data-zh="在独立 Worker 内运行并自带 1500ms 超时熔断，灾难性回溯也不会卡死浏览器。" data-en="Executes in an isolated Worker with a 1500ms timeout so catastrophic backtracking never freezes your tab.">在独立 Worker 内运行并自带 1500ms 超时熔断，灾难性回溯也不会卡死浏览器。</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="shot-trigger gallery-thumb"
+              data-lightbox-src="./assets/workspace-radix-color-zh.png"
+              data-lightbox-zh="进制与颜色：支持 BigInt 2–36 进制无损互转，以及 HEX / RGB / HSL / OKLCH 换算与 WCAG AA/AAA 对比度实时校验"
+              data-lightbox-en="Radix & Color: BigInt base 2–36 conversion plus HEX / RGB / HSL / OKLCH and live WCAG AA/AAA contrast ratios"
+            >
+              <img src="./assets/workspace-radix-color-zh.png" alt="进制与颜色 WCAG 对比度实机截图" loading="lazy" />
+            </button>
+            <figcaption class="gallery-meta">
+              <div class="gallery-title">
+                <span class="cat-dot" style="background: var(--cat-encode)"></span>
+                <span data-zh="进制与颜色（OKLCH & WCAG）" data-en="Radix & Color (OKLCH & WCAG)">进制与颜色（OKLCH &amp; WCAG）</span>
+              </div>
+              <span class="gallery-desc" data-zh="前端调色直接校验浅色、深色与自定义背景下的 AA/AAA 可访问性对比度。" data-en="Check WCAG AA/AAA accessibility ratios against light, dark, and custom backgrounds instantly.">前端调色直接校验浅色、深色与自定义背景下的 AA/AAA 可访问性对比度。</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="shot-trigger gallery-thumb"
+              data-lightbox-src="./assets/workspace-qrcode-zh.png"
+              data-lightbox-zh="二维码与条形码：支持容错率与自定义前背景色生成 PNG、本地图片解码二维码与多制式条形码"
+              data-lightbox-en="QR & Barcode: customizable error correction and colors with PNG export, local QR image decoding, and barcode generation"
+            >
+              <img src="./assets/workspace-qrcode-zh.png" alt="二维码与条形码实机截图" loading="lazy" />
+            </button>
+            <figcaption class="gallery-meta">
+              <div class="gallery-title">
+                <span class="cat-dot" style="background: var(--cat-media)"></span>
+                <span data-zh="二维码与条形码（离线生成/识别）" data-en="QR & Barcode (Offline Gen/Decode)">二维码与条形码（离线生成/识别）</span>
+              </div>
+              <span class="gallery-desc" data-zh="内网链接与测试码完全在浏览器本地渲染和识别，支持一键导出高清 PNG。" data-en="Generate or decode intranet URLs and test codes completely locally with one-click PNG export.">内网链接与测试码完全在浏览器本地渲染和识别，支持一键导出高清 PNG。</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="shot-trigger gallery-thumb"
+              data-lightbox-src="./assets/workspace-tool-manager-zh.png"
+              data-lightbox-zh="工具管理中心：自由开关或收藏 24 款工具、导出/导入 Zod 校验配置 JSON，并集中审计可选权限"
+              data-lightbox-en="Tool Manager: toggle or star any of the 24 tools, import/export Zod-validated config JSON, and audit optional permissions"
+            >
+              <img src="./assets/workspace-tool-manager-zh.png" alt="工具管理与配置导入导出实机截图" loading="lazy" />
+            </button>
+            <figcaption class="gallery-meta">
+              <div class="gallery-title">
+                <span class="cat-dot" style="background: var(--cat-dev)"></span>
+                <span data-zh="工具管理与权限可视化" data-en="Tool Manager & Permissions">工具管理与权限可视化</span>
+              </div>
+              <span class="gallery-desc" data-zh="按需隐藏不常用工具、星标置顶常用项，支持配置跨设备导入导出与权限一键回收。" data-en="Hide unused tools, pin favorites, export/import validated settings, and revoke optional permissions anytime.">按需隐藏不常用工具、星标置顶常用项，支持配置跨设备导入导出与权限一键回收。</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Interactive 24-Tool Filterable Directory -->
+        <div class="directory-controls">
+          <div class="cat-filters" id="cat-filters" role="group" aria-label="按分类筛选工具">
+            <button type="button" class="cat-chip" data-cat="all" aria-pressed="true" data-zh="全部 (24)" data-en="All (24)">全部 (24)</button>
+            <button type="button" class="cat-chip" data-cat="dev" aria-pressed="false">
+              <span class="cat-dot" style="background: var(--cat-dev)"></span>
+              <span data-zh="开发 (6)" data-en="Dev (6)">开发 (6)</span>
+            </button>
+            <button type="button" class="cat-chip" data-cat="encode" aria-pressed="false">
+              <span class="cat-dot" style="background: var(--cat-encode)"></span>
+              <span data-zh="编码 (3)" data-en="Encode (3)">编码 (3)</span>
+            </button>
+            <button type="button" class="cat-chip" data-cat="time" aria-pressed="false">
+              <span class="cat-dot" style="background: var(--cat-time)"></span>
+              <span data-zh="时间 (2)" data-en="Time (2)">时间 (2)</span>
+            </button>
+            <button type="button" class="cat-chip" data-cat="page" aria-pressed="false">
+              <span class="cat-dot" style="background: var(--cat-page)"></span>
+              <span data-zh="页面 (5)" data-en="Page (5)">页面 (5)</span>
+            </button>
+            <button type="button" class="cat-chip" data-cat="media" aria-pressed="false">
+              <span class="cat-dot" style="background: var(--cat-media)"></span>
+              <span data-zh="媒体 (4)" data-en="Media (4)">媒体 (4)</span>
+            </button>
+            <button type="button" class="cat-chip" data-cat="data" aria-pressed="false">
+              <span class="cat-dot" style="background: var(--cat-data)"></span>
+              <span data-zh="数据 (3)" data-en="Data (3)">数据 (3)</span>
+            </button>
+            <button type="button" class="cat-chip" data-cat="ai" aria-pressed="false">
+              <span class="cat-dot" style="background: var(--cat-ai)"></span>
+              <span data-zh="AI (1)" data-en="AI (1)">AI (1)</span>
+            </button>
+          </div>
+
+          <div class="tool-search-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              type="search"
+              id="tool-search"
+              class="tool-search"
+              placeholder="搜索工具名、ID 或功能（如 JWT、SQL）…"
+              aria-label="搜索内置工具"
+            />
+          </div>
+        </div>
+
+        <div class="tool-directory" id="tool-directory" aria-live="polite"></div>
+      </section>
+
+      <!-- 6. Bilingual 3-Mode & Light/Dark Theme -->
+      <section id="i18n-theme" class="doc-section">
+        <div class="section-head">
+          <h2 data-zh="三模式语言切换与深浅双主题" data-en="3-Mode Language Switching & Dual Themes">三模式语言切换与深浅双主题</h2>
+          <p
+            data-zh="不只支持中文和英文，还独创了「英中双语（英文主显、中文副注）」模式，适合在国际化研发团队中既保持英文术语准确又降低扫读负担。"
+            data-en="Switch instantly between Simplified Chinese, English, and an EN-primary Bilingual mode that keeps standard engineering terms alongside Chinese glosses."
+          >不只支持中文和英文，还独创了「英中双语（英文主显、中文副注）」模式，适合在国际化研发团队中既保持英文术语准确又降低扫读负担。</p>
+        </div>
+
+        <div class="i18n-showcase">
+          <ul class="feature-list">
+            <li>
+              <strong data-zh="中 / EN / 双 · 顶部一键切换" data-en="ZH / EN / Bilingual · One-Click Toggle">中 / EN / 双 · 顶部一键切换</strong>
+              <span data-zh="在侧边栏顶栏、弹窗底栏或工作台左下角均可随时切换，所有按钮、菜单、状态栏与提示文案同步更新且零布局溢出。" data-en="Toggle from the Side Panel header, Popup footer, or Workspace rail. Every label, menu item, and status strip updates cleanly without layout clipping.">在侧边栏顶栏、弹窗底栏或工作台左下角均可随时切换，所有按钮、菜单、状态栏与提示文案同步更新且零布局溢出。</span>
+            </li>
+            <li>
+              <strong data-zh="浅色暖纸 / 深色炭灰 / 跟随系统" data-en="Warm Paper Light / Deep Charcoal Dark / System">浅色暖纸 / 深色炭灰 / 跟随系统</strong>
+              <span data-zh="避免刺眼纯白与死黑，浅色采用 #FAFAF9 暖纸底色，深色采用 #161615 低眩光炭灰，配合 #0F766E / #2DD4BF 信号青聚焦关键操作。" data-en="Balanced Warm Paper (#FAFAF9) and low-glare Deep Charcoal (#161615) palettes paired with Signal Teal (#0F766E / #2DD4BF) accents.">避免刺眼纯白与死黑，浅色采用 #FAFAF9 暖纸底色，深色采用 #161615 低眩光炭灰，配合 #0F766E / #2DD4BF 信号青聚焦关键操作。</span>
+            </li>
+            <li>
+              <strong data-zh="高频交互零动画原则" data-en="Zero-Animation Frequency Gate">高频交互零动画原则</strong>
+              <span data-zh="命令面板开关、工具切换、标签切换与快捷键触发全部零延迟瞬时响应；系统开启「减弱动态效果」时自动尊重用户偏好。" data-en="Command palette, tool switching, tab changes, and shortcuts respond instantly with zero decorative delay, while honoring prefers-reduced-motion.">命令面板开关、工具切换、标签切换与快捷键触发全部零延迟瞬时响应；系统开启「减弱动态效果」时自动尊重用户偏好。</span>
+            </li>
+          </ul>
+
+          <figure class="shot-frame">
+            <div class="shot-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <span class="chrome-label">EN/中 · Dark Side Panel</span>
+            </div>
+            <button
+              type="button"
+              class="shot-trigger"
+              data-lightbox-src="./assets/sidepanel-bilingual-dark.png"
+              data-lightbox-zh="深色主题下的英中双语侧边栏菜单：英文主显 + 中文副标，所有分类与收藏整齐对齐"
+              data-lightbox-en="Dark Side Panel in EN/中文 bilingual mode with aligned English primary labels and Chinese sublabels"
+            >
+              <img src="./assets/sidepanel-bilingual-dark.png" alt="深色英中双语侧边栏菜单截图" loading="lazy" />
+            </button>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 7. Architecture, Performance & Privacy -->
+      <section id="privacy" class="doc-section">
+        <div class="section-head">
+          <h2 data-zh="架构设计、实测性能与隐私承诺" data-en="Architecture, Benchmarks & Privacy">架构设计、实测性能与隐私承诺</h2>
+          <p
+            data-zh="从第一行代码即按 Manifest V3 最小权限和本地离线原则构建：零 eval、零遥测、零静态全站内容脚本。"
+            data-en="Built from day one for Manifest V3 compliance and local-first privacy: zero eval, zero telemetry, and zero static all-site content scripts."
+          >从第一行代码即按 Manifest V3 最小权限和本地离线原则构建：零 <code class="inline-code">eval</code>、零遥测、零静态全站内容脚本。</p>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-item">
+            <div class="metric-val">&lt; 500 ms</div>
+            <div class="metric-label" data-zh="10MB JSON Worker 格式化实测" data-en="10MB JSON Worker format">10MB JSON Worker 格式化实测</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-val">18+ digits</div>
+            <div class="metric-label" data-zh="BigInt 雪花 ID 无损往返" data-en="Exact Snowflake BigInt round-trip">BigInt 雪花 ID 无损往返</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-val">0 bytes</div>
+            <div class="metric-label" data-zh="遥测与使用统计上报" data-en="Telemetry or analytics sent">遥测与使用统计上报</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-val">44 + 11</div>
+            <div class="metric-label" data-zh="单元测试集 + Playwright E2E" data-en="Unit test suites + E2E tests">单元测试集 + Playwright E2E</div>
+          </div>
+        </div>
+
+        <div class="arch-diagram">
+          <div class="arch-layers">
+            <div class="arch-box">
+              <h3 data-zh="UI 交互层（三端按需拆包）" data-en="UI Layer (Code-Split)">UI 交互层（三端按需拆包）</h3>
+              <p data-zh="Side Panel / Popup / Workspace 共用 24 个隔离工具插件，每个工具通过动态 import() 懒加载，互不跨模块引用。" data-en="Side Panel, Popup, and Workspace share 24 strictly isolated plugins, each code-split via dynamic import().">Side Panel / Popup / Workspace 共用 24 个隔离工具插件，每个工具通过动态 <code class="inline-code">import()</code> 懒加载，互不跨模块引用。</p>
+            </div>
+            <div class="arch-box">
+              <h3 data-zh="Worker 异步计算层" data-en="Web Worker Offload">Worker 异步计算层</h3>
+              <p data-zh="JSON 格式化与对比、正则测试、Prettier/SQL 美化、Excel/CSV 转换全部通过统一 RPC 在独立 Worker 运行，主线程零阻塞。" data-en="JSON format/diff, RegExp, Prettier/SQL formatting, and Sheet conversion run inside dedicated module Web Workers.">JSON 格式化与对比、正则测试、Prettier/SQL 美化、Excel/CSV 转换全部通过统一 RPC 在独立 Worker 运行，主线程零阻塞。</p>
+            </div>
+            <div class="arch-box">
+              <h3 data-zh="本地存储与 Shadow DOM 隔离" data-en="Local Storage & Shadow DOM">本地存储与 Shadow DOM 隔离</h3>
+              <p data-zh="草稿、笔记与大报文交接存于浏览器本地 IndexedDB；网页 JSON 美化与标尺按需以 Shadow DOM 注入，绝不污染宿主样式。" data-en="Drafts and notes stay in local IndexedDB. Page JSON viewer and ruler inject on-demand via Shadow DOM without touching host CSS.">草稿、笔记与大报文交接存于浏览器本地 IndexedDB；网页 JSON 美化与标尺按需以 Shadow DOM 注入，绝不污染宿主样式。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="detect-table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th data-zh="权限名称" data-en="Permission">权限名称</th>
+                <th data-zh="级别" data-en="Scope">级别</th>
+                <th data-zh="用途说明" data-en="Purpose">用途说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>sidePanel</code> / <code>storage</code> / <code>contextMenus</code></td>
+                <td data-zh="基础必需" data-en="Required">基础必需</td>
+                <td data-zh="承载侧边栏、保存偏好设置与右键菜单快速发送到小锦囊" data-en="Powers the Side Panel, preference storage, and context menu handoff">承载侧边栏、保存偏好设置与右键菜单快速发送到小锦囊</td>
+              </tr>
+              <tr>
+                <td><code>activeTab</code> / <code>scripting</code> / <code>offscreen</code></td>
+                <td data-zh="基础必需" data-en="Required">基础必需</td>
+                <td data-zh="仅在用户主动触发时用于当前页长截屏、取色放大镜、标尺测量与性能采集" data-en="Used only on explicit user action for capture, color zoom, ruler, and web vitals">仅在用户主动触发时用于当前页长截屏、取色放大镜、标尺测量与性能采集</td>
+              </tr>
+              <tr>
+                <td><code>optional_host_permissions</code></td>
+                <td data-zh="按需手动授权" data-en="Optional (Opt-in)">按需手动授权</td>
+                <td data-zh="默认不请求任何站点权限；仅当您主动启用「网页 JSON 自动美化」或「API 跨域调试」时申请" data-en="Never requested upfront; only asked when you enable Web JSON Auto-Beautify or API CORS bypass">默认不请求任何站点权限；仅当您主动启用「网页 JSON 自动美化」或「API 跨域调试」时申请</td>
+              </tr>
+              <tr>
+                <td><code>userScripts</code></td>
+                <td data-zh="按需手动授权" data-en="Optional (Opt-in)">按需手动授权</td>
+                <td data-zh="仅当使用「网页油猴」时申请官方 MV3 userScripts 能力，全程零 eval" data-en="Requested only for Page Monkey via official MV3 userScripts API (zero eval)">仅当使用「网页油猴」时申请官方 MV3 userScripts 能力，全程零 eval</td>
+              </tr>
+              <tr>
+                <td><strong data-zh="AI 助手（BYOK）" data-en="AI Assistant (BYOK)">AI 助手（BYOK）</strong></td>
+                <td data-zh="浏览器直连" data-en="Direct from Browser">浏览器直连</td>
+                <td data-zh="API Key 仅保存在本机 chrome.storage.local（不参与云同步），请求直连您配置的 OpenAI 兼容服务或本地 Ollama，无中转服务器" data-en="API keys are stored exclusively in local chrome.storage.local (never synced) and sent directly to your configured OpenAI-compatible or local Ollama endpoint">API Key 仅保存在本机 <code class="inline-code">chrome.storage.local</code>（不参与云同步），请求直连您配置的 OpenAI 兼容服务或本地 Ollama，无中转服务器</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 8. Shortcuts & FAQ -->
+      <section id="faq" class="doc-section">
+        <div class="section-head">
+          <h2 data-zh="常见问题（FAQ）" data-en="Frequently Asked Questions">常见问题（FAQ）</h2>
+          <p
+            data-zh="使用中遇到其他问题或想要新增工具，欢迎直接在 GitHub 提交 Issue。"
+            data-en="Have another question or feature request? Open an issue directly on GitHub."
+          >使用中遇到其他问题或想要新增工具，欢迎直接在 <a href="https://github.com/frankdeng-github/TinySide/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 反馈。</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary data-zh="为什么在 chrome:// 或扩展商店页面无法使用长截屏、标尺或性能监控？" data-en="Why don't Page Capture, Page Ruler, or Perf Monitor work on chrome:// pages?">为什么在 chrome:// 或扩展商店页面无法使用长截屏、标尺或性能监控？</summary>
+            <div class="faq-answer" data-zh="出于浏览器安全沙箱限制，Chrome 与 Edge 禁止任何扩展向内置页面（chrome://、edge://、Chrome Web Store 等）注入脚本或截取页面。切换到任意普通 HTTP/HTTPS 网页后即可正常使用，扩展也会给出清晰提示。" data-en="Browser security sandboxes prevent any extension from injecting scripts into internal chrome://, edge://, or Web Store pages. Switch to any standard HTTP/HTTPS tab and TinySide will work immediately.">出于浏览器安全沙箱限制，Chrome 与 Edge 禁止任何扩展向内置页面（<code class="inline-code">chrome://</code>、<code class="inline-code">edge://</code>、扩展商店等）注入脚本。切换到任意普通网页即可正常使用，工具内也会给出清晰提示。</div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-zh="快捷键 Alt+Shift+S 与其他软件冲突怎么办？" data-en="How do I change the Alt+Shift+S shortcut if it conflicts?">快捷键 Alt+Shift+S 与其他软件冲突怎么办？</summary>
+            <div class="faq-answer" data-zh="在浏览器地址栏访问 chrome://extensions/shortcuts（Edge 为 edge://extensions/shortcuts），找到「TinySide 小锦囊」即可自定义任意全局快捷键。" data-en="Visit chrome://extensions/shortcuts (or edge://extensions/shortcuts), find TinySide, and bind any custom shortcut you prefer.">在浏览器地址栏访问 <code class="inline-code">chrome://extensions/shortcuts</code>（Edge 为 <code class="inline-code">edge://extensions/shortcuts</code>），找到「TinySide 小锦囊」即可自定义任意快捷键。</div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-zh="JSON 超过 1MB 时为什么「树形视图」按钮会被禁用？" data-en="Why is the JSON Tree View button disabled above 1MB?">JSON 超过 1MB 时为什么「树形视图」按钮会被禁用？</summary>
+            <div class="faq-answer" data-zh="为了守住主线程流畅度红线，超大 JSON 报文会自动保持在高性能 CodeMirror 6 代码视图与独立 Web Worker 格式化通道中，避免超大树节点在侧边栏造成内存抖动；同时 JSON 格式化、压缩、排序与 BigInt 无损往返仍然完整可用。" data-en="To protect main-thread responsiveness, payloads over 1MB stay in the high-performance CodeMirror 6 code view backed by the Web Worker, while format, minify, sort keys, and lossless BigInt remain fully active.">为了守住主线程流畅度红线，超大 JSON 报文会自动保持在高性能 CodeMirror 6 代码视图与独立 Web Worker 格式化通道中；格式化、压缩、键排序与 BigInt 无损往返仍然完整可用。</div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-zh="AI 助手支持本地大模型（如 Ollama）吗？会收集我的 API Key 吗？" data-en="Does the AI Assistant work with local Ollama? Is my API key safe?">AI 助手支持本地大模型（如 Ollama）吗？会收集我的 API Key 吗？</summary>
+            <div class="faq-answer" data-zh="完全支持。只需将接口地址填为本地 Ollama 的 OpenAI 兼容端点（例如 http://localhost:11434/v1）并选择对应模型名即可。API Key 仅保存在您本机浏览器的 chrome.storage.local 中，既不云同步也不经过任何第三方服务器。" data-en="Yes! Point the base URL to your local Ollama OpenAI-compatible endpoint (e.g. http://localhost:11434/v1) and pick your model. API keys stay strictly in local chrome.storage.local and never pass through any proxy server.">完全支持。只需将接口地址填为本地 Ollama 的 OpenAI 兼容端点（如 <code class="inline-code">http://localhost:11434/v1</code>）即可。API Key 仅保存在本机 <code class="inline-code">chrome.storage.local</code> 中，既不云同步也不经过任何中转服务器。</div>
+          </details>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong data-zh="TinySide 小锦囊" data-en="TinySide">TinySide 小锦囊</strong>
+        <span data-zh=" · 浏览器侧边栏全能效率工具箱（Manifest V3 + WXT）" data-en=" · All-in-One Side Panel Toolbox (Manifest V3 + WXT)"> · 浏览器侧边栏全能效率工具箱（Manifest V3 + WXT）</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/frankdeng-github/TinySide" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/frankdeng-github/TinySide/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/frankdeng-github/TinySide/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer" data-zh="隐私政策" data-en="Privacy Policy">隐私政策</a>
+        <a href="https://github.com/frankdeng-github/TinySide/issues" target="_blank" rel="noopener noreferrer" data-zh="问题反馈" data-en="Issues">问题反馈</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截图预览" aria-hidden="true">
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="lightbox-img" alt="" />
+      <div class="lightbox-bar">
+        <span id="lightbox-caption"></span>
+        <button type="button" class="lightbox-close" id="lightbox-close" data-zh="关闭 (Esc)" data-en="Close (Esc)">关闭 (Esc)</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,14 +1,109 @@
-# TinySide 小锦囊
+<p align="center">
+  <img src="docs/assets/icon.svg" alt="TinySide 小锦囊" width="64" height="64" />
+</p>
 
-> **All-in-One Side Panel Toolbox (30+ Everyday, Dev & AI Tools, MV3 + WXT)**
-> 浏览器侧边栏全能工具箱：24 个现代整合工具（覆盖 30+ 经典效率、开发与 AI 能力），Manifest V3 原生合规，全本地离线处理。
+<h1 align="center">TinySide 小锦囊</h1>
+
+<p align="center">
+  <strong>浏览器侧边栏全能效率工具箱 · All-in-One Side Panel Toolbox</strong><br/>
+  24 款现代研发与日常效率工具（覆盖 30+ 高频能力），Manifest V3 原生合规，100% 本地离线运行。
+</p>
+
+<p align="center">
+  <a href="https://frankdeng-github.github.io/TinySide/"><strong>📖 在线图文说明文档（GitHub Pages）</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/frankdeng-github/TinySide/releases/latest"><strong>⬇️ 下载最新版（Chrome / Edge）</strong></a>
+  &nbsp;·&nbsp;
+  <a href="./PRIVACY.md">🔒 隐私政策</a>
+</p>
+
+<p align="center">
+  <a href="https://frankdeng-github.github.io/TinySide/">
+    <img src="docs/assets/hero-banner.png" alt="TinySide 小锦囊：侧边栏工具菜单与大屏工作台实机预览" width="100%" />
+  </a>
+</p>
+
+---
+
+## Visual Tour / 图文速览
+
+> 完整图文手册、交互式 24 款工具检索与高清放大预览，请访问在线文档页：**[frankdeng-github.github.io/TinySide](https://frankdeng-github.github.io/TinySide/)**
+
+### 1. 侧边栏（`Alt+Shift+S`）与智能粘贴识别（`Cmd/Ctrl+K`）
+
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <img src="docs/assets/sidepanel-menu-zh.png" alt="侧边栏分类工具菜单" /><br/>
+      <sub><b>侧边栏分类菜单</b>：搜索、收藏与 7 大分类直达</sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="docs/assets/sidepanel-json-zh.png" alt="侧边栏 JSON 大整数无损格式化" /><br/>
+      <sub><b>JSON 格式化</b>：18+ 位雪花 BigInt 无损标注</sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="docs/assets/popup-detect-zh.png" alt="弹窗智能粘贴识别时间戳" /><br/>
+      <sub><b>智能粘贴识别</b>：粘贴时间戳/JWT/JSON 自动置顶</sub>
+    </td>
+  </tr>
+</table>
+
+### 2. 大屏工作台（Workspace）与高频研发工具
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/workspace-json-zh.png" alt="大屏工作台 JSON 格式化" /><br/>
+      <sub><b>大屏左右分栏工作台</b>：IndexedDB 自动传递当前输入</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/workspace-datetime-dark.png" alt="深色模式时间戳转换" /><br/>
+      <sub><b>深色主题 · 时间戳多时区</b>：Unix / ISO / FILETIME / 日期加减</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/workspace-encode-jwt-zh.png" alt="编解码与本地 JWT 解析" /><br/>
+      <sub><b>编解码与本地 JWT 解析</b>：9 种编解码与原生 Gzip 全本地运行</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/workspace-regexp-zh.png" alt="正则测试与命名捕获组" /><br/>
+      <sub><b>正则测试（ReDoS 保护）</b>：Worker 1500ms 超时熔断与分组提取</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/workspace-radix-color-zh.png" alt="进制与颜色 WCAG 对比度" /><br/>
+      <sub><b>进制与颜色</b>：BigInt 2–36 进制、OKLCH 与 WCAG AA/AAA 对比度</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/workspace-qrcode-zh.png" alt="离线二维码与条形码" /><br/>
+      <sub><b>二维码与条形码</b>：离线生成/识别，支持一键导出 PNG</sub>
+    </td>
+  </tr>
+</table>
+
+### 3. 三模式语言（中 / EN / 双语）与权限可视化管理
+
+<table>
+  <tr>
+    <td width="34%" align="center">
+      <img src="docs/assets/sidepanel-bilingual-dark.png" alt="深色英中双语侧边栏" /><br/>
+      <sub><b>中 / EN / 英中双语</b>：一键切换，深浅双主题零溢出</sub>
+    </td>
+    <td width="66%" align="center">
+      <img src="docs/assets/workspace-tool-manager-zh.png" alt="工具管理与权限审计" /><br/>
+      <sub><b>工具管理与权限审计</b>：24 款工具开关、收藏与 Zod 配置导入导出</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## Highlights / 核心特性
 
-- **Dual-Mode Architecture / 双模态自适应**：支持紧凑型侧边栏（`Alt+Shift+S`）与独立大屏 Workspace 无缝切换，并通过 IndexedDB 令牌自动传递当前输入状态。
-- **Zero-Latency Command Palette / 零延迟命令面板**：`Cmd/Ctrl+K` 瞬时呼出，内置剪贴板智能嗅探（粘贴时间戳、JWT、JSON、颜色值、正则等自动置顶推荐对应工具）。
+- **Dual-Mode Architecture / 双模态自适应**：支持紧凑型侧边栏（`Alt+Shift+S`）、380×560 快捷弹窗与独立大屏 Workspace 无缝切换，并通过 IndexedDB 令牌自动传递当前输入状态。
+- **Zero-Latency Command Palette / 零延迟命令面板**：`Cmd/Ctrl+K` 瞬时呼出，内置剪贴板智能嗅探（粘贴时间戳、JWT、JSON、颜色值、正则、Crontab、Data URI 等自动置顶推荐对应工具）。
 - **Web Worker Offloading / 重计算全异步卸载**：10MB JSON 解析与格式化在独立 Worker 中完成（实测 `< 500 ms`），主线程零阻塞；`lossless-json` 保障 18 位以上大整数（Snowflake ID）无损往返。
 - **Strict Minimal MV3 Permissions / 极简权限与隔离**：零 `host_permissions`、零静态 `content_scripts`；网页 JSON 美化与标尺通过 `registration: 'runtime'` + Shadow DOM 隔离按需注入，绝不污染宿主页面样式。
 - **100% Local & BYOK AI / 本地离线与自带密钥**：所有工具均在浏览器本地运行；AI 助手采用 BYOK（Bring Your Own Key）直连用户指定的 OpenAI 兼容接口或本地 Ollama，API Key 仅保存在 `chrome.storage.local`。
