@@ -53,16 +53,22 @@ test('1. Popup opens cleanly, detects timestamp, and disables soon tools', async
   const searchInput = page.locator('input[cmdk-input]');
   await expect(searchInput).toBeVisible();
 
-  // Soon tools must be aria-disabled
+  // Soon tools must be aria-disabled (24 total - 8 Wave 1 ready = 16 soon)
   const soonItems = page.locator('[aria-disabled="true"]');
-  expect(await soonItems.count()).toBeGreaterThanOrEqual(20);
+  expect(await soonItems.count()).toBe(16);
 
   // Paste/type 13-digit timestamp
   await searchInput.fill('1786543219876');
   const firstDetected = page.locator('[cmdk-item]').first();
   await expect(firstDetected).toContainText(/Timestamp|时间戳/);
 
-  await page.waitForTimeout(100);
+  // Paste/type JWT -> en-decode ranks first
+  await searchInput.fill('eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjMifQ.sig');
+  await expect(page.locator('[cmdk-item]').first()).toContainText(/Encode \/ Decode|编解码/);
+
+  await page.evaluate(
+    () => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))),
+  );
   await page.screenshot({ path: path.join(EVIDENCE_DIR, '03-popup-detected.png'), animations: 'disabled' });
   expect(errors).toEqual([]);
   await page.close();
@@ -220,4 +226,55 @@ test('6. Dark theme & datetime-calc SidePanel screenshot', async () => {
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.screenshot({ path: path.join(EVIDENCE_DIR, '02-sidepanel-datetime-dark.png') });
   await page.close();
+});
+
+test('7. Wave 1 smoke: en-decode, radix-color, regexp-tester, json-diff, code-formatter, api-client', async () => {
+  const server = http.createServer((_req, res) => {
+    res.writeHead(200, {
+      'Content-Type': 'application/json',
+      'Access-Control-Allow-Origin': '*',
+    });
+    res.end('{"ok":true,"id":1786543219876543210}');
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address();
+  const port = typeof addr === 'object' && addr ? addr.port : 0;
+
+  const page = await context.newPage();
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.setViewportSize({ width: 1280, height: 800 });
+
+  // 1. en-decode
+  await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=en-decode`);
+  await expect(page.getByTestId('jwt-payload')).toContainText('TinySide');
+
+  // 2. radix-color
+  await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=radix-color`);
+  await page.getByTestId('color-input').fill('#0F766E');
+  await expect(page.locator('body')).toContainText('oklch(');
+
+  // 3. regexp-tester
+  await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=regexp-tester`);
+  await page.getByTestId('regex-pattern-input').fill('\\d+');
+  await page.getByTestId('regex-text-input').fill('abc 123 def 456');
+  await expect(page.locator('footer')).toContainText(/2/);
+
+  // 4. json-diff
+  await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=json-diff`);
+  await expect(page.locator('body')).toContainText('1786543219876543210');
+
+  // 5. code-formatter
+  await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=code-formatter`);
+  await expect(page.getByTestId('fmt-output-editor')).toContainText(/select/i);
+
+  // 6. api-client
+  await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=api-client`);
+  await page.getByTestId('api-url-input').fill(`http://127.0.0.1:${port}/ping`);
+  await page.getByTestId('api-send-btn').click();
+  await expect(page.getByTestId('api-response-editor')).toContainText('1786543219876543210');
+
+  expect(errors).toEqual([]);
+  await page.close();
+  server.close();
 });

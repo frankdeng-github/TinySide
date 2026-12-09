@@ -167,6 +167,81 @@ export const enDict = {
   'dt.unit.minutes': 'Minutes',
   'dt.unit.seconds': 'Seconds',
   'dt.codegen': 'Code Snippets',
+
+  // json-diff
+  'diff.left': 'Left (Original)',
+  'diff.right': 'Right (Modified)',
+  'diff.sortKeys': 'Sort keys',
+  'diff.swap': 'Swap',
+  'diff.run': 'Diff',
+  'diff.filter.all': 'All',
+  'diff.filter.added': 'Added',
+  'diff.filter.removed': 'Removed',
+  'diff.filter.changed': 'Changed',
+  'diff.tab.paths': 'Structured Paths',
+  'diff.tab.lines': 'Unified Line Diff',
+  'diff.identical': 'Both JSON documents are structurally identical',
+  'diff.summary': 'Diff summary',
+
+  // en-decode
+  'codec.encode': 'Encode',
+  'codec.decode': 'Decode',
+  'codec.urlSafe': 'URL-safe',
+  'codec.jwt.header': 'Header',
+  'codec.jwt.payload': 'Payload',
+  'codec.jwt.signature': 'Signature',
+  'codec.jwt.expired': 'Expired',
+  'codec.jwt.valid': 'Active',
+  'codec.jwt.noExp': 'No exp claim',
+  'codec.jwt.expiresAt': 'Expires at',
+  'codec.jwt.issuedAt': 'Issued at',
+  'codec.hash.compute': 'Compute all hashes',
+
+  // regexp-tester
+  'regex.pattern': 'Pattern',
+  'regex.flags': 'Flags',
+  'regex.templates': 'Templates',
+  'regex.testText': 'Test Text',
+  'regex.tab.matches': 'Matches & Groups',
+  'regex.tab.replace': 'Replace',
+  'regex.replacement': 'Replacement',
+  'regex.noMatches': 'No matches',
+  'regex.timeout': 'Timed out (possible ReDoS)',
+  'regex.matchesCount': 'matches',
+
+  // radix-color
+  'radix.mode.color': 'Color',
+  'radix.mode.radix': 'Radix',
+  'radix.input': 'Input',
+  'radix.fromBase': 'From base',
+  'radix.customBase': 'Custom base',
+  'radix.bits': 'bits',
+  'radix.contrast': 'WCAG Contrast',
+  'radix.bgCustom': 'Custom BG',
+
+  // code-formatter
+  'fmt.beautify': 'Beautify',
+  'fmt.minify': 'Minify',
+
+  // api-client
+  'api.tab.http': 'HTTP',
+  'api.tab.ws': 'WebSocket',
+  'api.tab.history': 'History',
+  'api.send': 'Send',
+  'api.cancel': 'Cancel',
+  'api.copyCurl': 'Copy cURL',
+  'api.params': 'Params',
+  'api.headers': 'Headers',
+  'api.body': 'Body',
+  'api.response': 'Response',
+  'api.corsHint': 'Request blocked (CORS or network error). Authorize this site to bypass CORS:',
+  'api.authorizeRetry': 'Authorize & Retry',
+  'api.ws.connect': 'Connect',
+  'api.ws.disconnect': 'Disconnect',
+  'api.ws.send': 'Send',
+  'api.ws.clear': 'Clear',
+  'api.history.clear': 'Clear History',
+  'api.history.empty': 'No request history yet',
 } as const;
 
 export type DictKey = keyof typeof enDict;
