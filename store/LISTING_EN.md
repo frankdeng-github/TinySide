@@ -1,17 +1,18 @@
 # TinySide — Store Listing Copy (English / Primary)
 
 > Ready to copy-paste into **Chrome Web Store Developer Dashboard** and **Microsoft Edge Partner Center**.
+> Copy only the plain-text block under **Detailed Description** into the store form (no Markdown formatting marks, no comma/slash keyword lists).
 
-## Basic Fields
+## Basic Fields (Auto-loaded from `0.1.0` package)
 
-- **Chrome Web Store Title** (64 / 75 chars, auto-loaded from `_locales/en/messages.json`):
+- **Chrome Web Store Title** (auto-loaded from `public/_locales/en/messages.json`):
   `TinySide - Side Panel Toolbox (Screenshot, Color, QR, JSON & AI)`
-- **Microsoft Edge Title** (40 / 45 chars, auto-loaded from `_locales/en/messages.json`):
+- **Microsoft Edge Title** (auto-loaded from `public/_locales/en/messages.json`):
   `TinySide - All-in-One Side Panel Toolbox`
-- **Short Description / Summary** (129 / 132 chars, auto-loaded from `_locales/en/messages.json`):
+- **Short Description / Summary** (auto-loaded from `public/_locales/en/messages.json`):
   `30+ everyday & dev tools in your browser side panel: screenshot, color picker, QR, JSON & AI. Built-in Cmd/Ctrl+K palette. Local.`
 - **Primary Category**:
-  - Chrome Web Store: `Developer Tools` (Workflow & Planning / Developer Tools)
+  - Chrome Web Store: `Developer Tools`
   - Microsoft Edge Add-ons: `Developer Tools`
 - **Official Website / Homepage URL**: `https://github.com/frankdeng-github/TinySide`
 - **Support URL**: `https://github.com/frankdeng-github/TinySide/issues`
@@ -22,51 +23,36 @@
 
 ## Detailed Description (Copy-Paste Ready)
 
-TinySide packs 24 modern developer and everyday utilities (covering 30+ capabilities) directly into your browser's Side Panel, a quick Popup launcher, and a full-width Workspace tab — all running 100% locally with Manifest V3 compliance.
+```text
+TinySide brings 24 everyday and developer utilities into your browser Side Panel, a quick Popup launcher, and a full-width Workspace tab. Built for Manifest V3, every core tool runs locally in your browser without sending your data to external servers.
 
-### Why TinySide
+Designed for Speed and Focus
 
-- **Side Panel + Wide Workspace**: Open instantly with `Alt+Shift+S`, browse all tools from the built-in Tools Menu, or expand any tool into a split-pane Workspace tab while preserving your current input.
-- **Zero-Latency Command Palette (`Cmd/Ctrl+K`)**: Jump to any tool in milliseconds or paste text (timestamps, JSON, JWTs, cron expressions, colors, Base64, Data URIs) for automatic smart detection.
-- **Worker-Offloaded Performance**: Multi-megabyte JSON formatting, diffing, regex testing, code formatting, and spreadsheet conversion run inside dedicated Web Workers so your browser stays responsive. Supports lossless 18+ digit BigInt JSON (Snowflake IDs).
-- **3-Mode UI Language Switching**: Switch instantaneously between English, 简体中文, and English-primary Bilingual (`EN / 中文`) modes, plus Light, Dark, and System themes.
-- **Privacy First & Minimal Permissions**: Zero analytics, zero telemetry, zero remote code, and zero automatic host permissions. Site access and `userScripts` are strictly opt-in.
+• Side Panel and Full Workspace: Open TinySide alongside any webpage with Alt+Shift+S, switch tools from the categorized menu, or expand into a split-pane Workspace tab while carrying over your current text.
+• Instant Command Palette: Press Cmd+K on macOS or Ctrl+K on Windows and Linux to jump to any tool. When you paste formatted content, TinySide automatically recognizes the input type and recommends the matching utility.
+• Smooth Performance on Large Files: Heavy tasks such as large document formatting, structural comparison, regular expression testing, and spreadsheet conversion run inside dedicated Web Workers so your browser stays responsive. Large 18-digit integer identifiers are preserved without precision loss.
+• Flexible Display and Tool Management: Switch smoothly between English, Simplified Chinese, and Bilingual display modes, choose Light, Dark, or System themes, and customize enabled tools and favorites in the built-in Tool Manager.
 
-### 24 Included Tools
+What You Can Do
 
-**Dev & Code**
-- **JSON Formatter**: Format, minify, sort keys, escape/unescape, lossless 18+ digit BigInt support, virtualized Tree View with JSONPath, and opt-in Shadow DOM web JSON beautifier.
-- **JSON Diff**: Worker-based structural JSON comparison with key sorting and difference filtering.
-- **RegExp Tester**: Real-time match highlighting, capture group extraction, replacement, and ReDoS timeout protection.
-- **Code Formatter**: Format and minify JavaScript, TypeScript, CSS, HTML, JSON, and SQL locally.
-- **API Client**: REST and WebSocket request debugger with local history and opt-in CORS authorization.
-- **Tool Manager**: Enable/disable tools, manage favorites, import/export settings, and inspect optional permissions.
+• Work with Code and APIs
+Format, minify, and inspect structured JSON data in an interactive tree view, compare two JSON documents side by side, test regular expressions with match highlighting and timeout protection, tidy up common web and database code locally, and debug REST or WebSocket requests with local history.
 
-**Encode, Time & IDs**
-- **Encode / Decode**: Local JWT inspector, Base64, URL, Unicode, HTML entities, MD5/SHA hashes, Gzip, Hex, and Cookie parsing.
-- **Timestamp Converter**: Unix seconds/milliseconds/microseconds, Windows FILETIME, ISO 8601, multi-timezone clocks, date arithmetic, and code snippets.
-- **Radix & Color**: Lossless BigInt base 2–36 conversion plus HEX, RGB, HSL, OKLCH conversion and WCAG contrast checks.
-- **ID & Password**: UUID v4/v7, NanoID, Snowflake ID bit-field decoder, and cryptographically secure password generator.
-- **Crontab**: 5-field and 6-field cron parser with human-readable explanations and upcoming execution schedules.
+• Convert Text, Encodings, Time, and Identifiers
+Decode and inspect common web tokens and encoded strings locally, convert timestamps across multiple time zones with date math helpers, translate between number bases and color formats with accessibility contrast checks, generate unique identifiers and strong random passwords, and preview upcoming schedules for cron expressions.
 
-**Page, Media & Design**
-- **Page Capture**: Visible viewport capture, full-page scrolling capture stitched locally via Offscreen Canvas, plus built-in annotation tools.
-- **Color Picker**: Native `EyeDropper` pixel sampling with a tab-capture magnifier fallback and swatch history.
-- **Page Ruler**: On-demand Shadow DOM element box-model and spacing inspector with px/rem conversion.
-- **QR & Barcode**: Offline QR code generation/decoding and barcode generation.
-- **Image <-> Base64**: Bidirectional image and Base64 converter with size estimation and download.
-- **SVG Converter**: DOMPurify-sanitized SVG preview and PNG/JPG/WebP export with custom scale and background.
-- **Perf Monitor**: Core Web Vitals, Navigation Timing waterfall, and resource breakdown for the active tab.
-- **Visual Studio**: Local SVG chart, mindmap, and poster generator.
+• Inspect Webpages and Process Visual Assets
+Capture the visible viewport or stitch a full scrolling page locally with built-in annotations, sample pixel colors from any screen area, measure element spacing on demand with an isolated overlay ruler, create or scan QR codes and barcodes, convert images and sanitized SVG artwork to common raster formats, review page loading metrics, and build simple charts or posters offline.
 
-**Data, Notes & AI**
-- **Sheet Converter**: Convert Excel (`.xlsx`) and CSV to JSON, SQL, or TypeScript interfaces locally.
-- **Data Mock**: Generate structured English and Chinese mock datasets and export as JSON, CSV, or SQL.
-- **Markdown Notes**: Local Markdown scratchpad and HTML-to-Markdown converter persisted in IndexedDB.
-- **Page Monkey**: Manage personal userscripts via the official MV3 `chrome.userScripts` optional permission (no `eval`).
-- **AI Assistant (BYOK)**: Streaming chat connected directly from your browser to your own OpenAI-compatible API or local Ollama instance. Your API key stays exclusively in `chrome.storage.local`.
+• Manage Data, Notes, Scripts, and Local AI
+Transform spreadsheet files into structured developer formats, generate sample test datasets, keep persistent Markdown notes in local browser storage, organize personal userscripts through the official optional browser API, and chat with your own OpenAI-compatible service or local Ollama instance using credentials stored strictly on your device.
 
-### Keyboard Shortcuts
+Privacy and Minimal Permissions
 
-- `Alt+Shift+S`: Open TinySide Side Panel
-- `Cmd/Ctrl+K`: Open Command Palette / Smart Paste Detection
+TinySide includes zero analytics, zero tracking, and zero remote code. All core utilities work offline out of the box. Optional site access and userscript permissions are never requested on install and are enabled only when you explicitly turn on those features in Settings or Tool Manager.
+
+Keyboard Shortcuts
+
+• Alt+Shift+S: Open the TinySide Side Panel
+• Cmd+K (macOS) or Ctrl+K (Windows and Linux): Open the Command Palette
+```

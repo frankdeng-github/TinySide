@@ -32,8 +32,12 @@ Portal: https://chrome.google.com/webstore/devconsole
 
 1. **Package**: Upload `outputs/store-release-0.1.0/tinyside-0.1.0-chrome.zip`.
 2. **Store Listing**:
-   - Default language: `English` -> copy description from `store/LISTING_EN.md`.
-   - Add localized listing: `Chinese (Simplified)` -> copy description from `store/LISTING_ZH_CN.md`.
+   - Default language: `English` -> copy the plain-text Detailed Description block from `store/LISTING_EN.md`.
+   - Localized listings (keep all enabled locales free of comma/slash keyword lists to comply with Chrome Web Store metadata policy / Yellow Argon):
+     - `Chinese (China)` (`zh_CN`) -> `store/LISTING_ZH_CN.md`
+     - `Chinese (Taiwan)` (`zh_TW`) -> `store/LISTING_ZH_TW.md`
+     - `Japanese` (`ja`) -> `store/LISTING_JA.md`
+     - `Korean` (`ko`) -> `store/LISTING_KO.md`
    - Category: `Developer Tools`.
    - Store icon: upload `assets/icon-128x128.png`.
    - Screenshots (5): upload `assets/screenshot-01` through `assets/screenshot-05`.
@@ -60,8 +64,8 @@ Portal: https://partner.microsoft.com/dashboard/microsoftedge
    - Website URL: `https://github.com/frankdeng-github/TinySide`.
    - Support contact / URL: `https://github.com/frankdeng-github/TinySide/issues`.
 3. **Store Listings**:
-   - English (`en-US`): copy description from `store/LISTING_EN.md`.
-   - Chinese Simplified (`zh-CN`): copy description from `store/LISTING_ZH_CN.md`.
+   - English (`en-US`): copy the plain-text Detailed Description block from `store/LISTING_EN.md`.
+   - Chinese Simplified (`zh-CN`): `store/LISTING_ZH_CN.md` (optional locales: `store/LISTING_ZH_TW.md`, `store/LISTING_JA.md`, `store/LISTING_KO.md`).
    - Extension Logo: upload `assets/icon-300x300.png`.
    - Screenshots: upload `assets/screenshot-01` through `assets/screenshot-05` (`1280×800`).
    - Promotional Tiles: upload `assets/promo-small-440x280.png` (Small) and `assets/promo-marquee-1400x560.png` (Large).
