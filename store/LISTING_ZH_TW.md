@@ -3,7 +3,7 @@
 > 可直接複製到 **Chrome Web Store（繁體中文 / zh_TW）** 與 **Microsoft Edge Add-ons（繁體中文）** 後台表單。
 > 請僅複製下方 **詳細說明** 程式碼區塊中的純文字（不含 Markdown 標記，不含逗號或斜線關鍵字清單）。
 
-## 基礎欄位（由 `0.1.0` 擴充功能套件自動讀取）
+## 基礎欄位（由 `0.2.0` 擴充功能套件自動讀取）
 
 - **Chrome / Edge 標題**（自動讀取 `public/_locales/zh_TW/messages.json`）：
   `小錦囊 TinySide - 瀏覽器側邊欄全能工具箱（截圖/取色/QR/JSON/AI）`

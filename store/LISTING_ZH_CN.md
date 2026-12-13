@@ -3,7 +3,7 @@
 > 可直接复制到 **Chrome Web Store（中文简体区域化）** 与 **Microsoft Edge Add-ons（中文简体区域化）** 后台表单。
 > 请仅复制下方 **详细说明** 代码块中的纯文本（不含 Markdown 标记，不含逗号或斜杠关键词清单）。
 
-## 基础字段（由 `0.1.0` 扩展包自动读取）
+## 基础字段（由 `0.2.0` 扩展包自动读取）
 
 - **Chrome / Edge 标题**（自动读取 `public/_locales/zh_CN/messages.json`）：
   `小锦囊 TinySide - 浏览器侧边栏全能工具箱（截屏/取色/二维码/JSON/AI）`

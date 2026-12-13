@@ -1,18 +1,18 @@
-# TinySide v0.1.0 — Store Upload Checklist
+# TinySide v0.2.0 — Store Upload Checklist
 
 All final uploadable packages and pixel-exact graphic assets are assembled in:
-`outputs/store-release-0.1.0/`
+`outputs/store-release-0.2.0/`
 
 Run `pnpm store:release` at any time to rebuild both Chrome & Edge packages, regenerate all store graphics from the live built extension, and verify checksums.
 
 ---
 
-## 1. Ready-to-Upload Artifacts (`outputs/store-release-0.1.0/`)
+## 1. Ready-to-Upload Artifacts (`outputs/store-release-0.2.0/`)
 
 | File | Dimensions / Size | Target Store |
 | --- | --- | --- |
-| `tinyside-0.1.0-chrome.zip` | MV3 Chrome package | Chrome Web Store -> Package upload |
-| `tinyside-0.1.0-edge.zip` | MV3 Edge package | Microsoft Edge Partner Center -> Package upload |
+| `tinyside-0.2.0-chrome.zip` | MV3 Chrome package | Chrome Web Store -> Package upload |
+| `tinyside-0.2.0-edge.zip` | MV3 Edge package | Microsoft Edge Partner Center -> Package upload |
 | `SHA256SUMS.txt` | Checksums | Release verification / GitHub Release |
 | `assets/icon-128x128.png` | `128×128` PNG | Chrome Web Store -> Store icon |
 | `assets/icon-300x300.png` | `300×300` PNG | Microsoft Edge -> Store logo (300×300 required) |
@@ -30,7 +30,7 @@ Run `pnpm store:release` at any time to rebuild both Chrome & Edge packages, reg
 
 Portal: https://chrome.google.com/webstore/devconsole
 
-1. **Package**: Upload `outputs/store-release-0.1.0/tinyside-0.1.0-chrome.zip`.
+1. **Package**: Upload `outputs/store-release-0.2.0/tinyside-0.2.0-chrome.zip`.
 2. **Store Listing**:
    - Default language: `English` -> copy the plain-text Detailed Description block from `store/LISTING_EN.md`.
    - Localized listings (keep all enabled locales free of comma/slash keyword lists to comply with Chrome Web Store metadata policy / Yellow Argon):
@@ -57,7 +57,7 @@ Portal: https://chrome.google.com/webstore/devconsole
 
 Portal: https://partner.microsoft.com/dashboard/microsoftedge
 
-1. **Packages**: Upload `outputs/store-release-0.1.0/tinyside-0.1.0-edge.zip`.
+1. **Packages**: Upload `outputs/store-release-0.2.0/tinyside-0.2.0-edge.zip`.
 2. **Properties**:
    - Category: `Developer Tools`.
    - Privacy policy URL: `https://github.com/frankdeng-github/TinySide/blob/main/PRIVACY.md`.

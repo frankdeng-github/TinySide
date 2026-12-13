@@ -3,7 +3,7 @@
 > Ready to copy-paste into **Chrome Web Store Developer Dashboard** and **Microsoft Edge Partner Center**.
 > Copy only the plain-text block under **Detailed Description** into the store form (no Markdown formatting marks, no comma/slash keyword lists).
 
-## Basic Fields (Auto-loaded from `0.1.0` package)
+## Basic Fields (Auto-loaded from `0.2.0` package)
 
 - **Chrome Web Store Title** (auto-loaded from `public/_locales/en/messages.json`):
   `TinySide - Side Panel Toolbox (Screenshot, Color, QR, JSON & AI)`
