@@ -8,10 +8,13 @@ import {
   Clock,
   Code2,
   Database,
+  FileDiff,
   FileImage,
+  FileStack,
   FileText,
   GitCompare,
   Image,
+  ImageDown,
   KeyRound,
   Palette,
   Pipette,
@@ -52,6 +55,9 @@ const ICON_MAP: Record<string, ComponentType<LucideProps>> = {
   BarChart3,
   Sparkles,
   SlidersHorizontal,
+  ImageDown,
+  FileDiff,
+  FileStack,
 };
 
 export function ToolIcon({ name, className }: { name: string; className?: string }) {

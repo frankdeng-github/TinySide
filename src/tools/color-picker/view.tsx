@@ -1,4 +1,4 @@
-import { Camera, Copy, Pipette, Trash2 } from 'lucide-react';
+import { Camera, Copy, ImagePlus, Pipette, Trash2 } from 'lucide-react';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useT } from '@/src/core/i18n';
@@ -7,7 +7,7 @@ import type { ToolViewProps } from '@/src/core/plugin/types';
 import { loadDraft, saveDraft } from '@/src/core/storage/db';
 import { showPageActionError } from '@/src/core/ui/pageActionToast';
 import { Button } from '@/src/core/ui/primitives';
-import { hexToRgb, pushColorHistory, rgbToFormats } from './core';
+import { extractPaletteFromPixels, hexToRgb, pushColorHistory, rgbToFormats } from './core';
 
 interface EyeDropperResult {
   sRGBHex: string;
@@ -17,8 +17,10 @@ export default function ColorPickerView({ onStatus }: ToolViewProps) {
   const { t } = useT();
   const [hex, setHex] = useState('#0F766E');
   const [history, setHistory] = useState<string[]>(['#0F766E', '#1C1C1A', '#2DD4BF']);
+  const [palette, setPalette] = useState<string[]>([]);
   const [tabImage, setTabImage] = useState<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const paletteFileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     void loadDraft('color-picker').then((draft) => {
@@ -78,6 +80,27 @@ export default function ColorPickerView({ onStatus }: ToolViewProps) {
     }
   };
 
+  const extractPaletteFromImageSrc = (src: string, revokeAfter = false) => {
+    const img = new Image();
+    img.onload = () => {
+      const sampleCanvas = document.createElement('canvas');
+      const scale = Math.min(1, 200 / Math.max(img.naturalWidth, img.naturalHeight, 1));
+      sampleCanvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      sampleCanvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      const ctx = sampleCanvas.getContext('2d');
+      if (ctx) {
+        ctx.drawImage(img, 0, 0, sampleCanvas.width, sampleCanvas.height);
+        const data = ctx.getImageData(0, 0, sampleCanvas.width, sampleCanvas.height).data;
+        setPalette(extractPaletteFromPixels(data, 6));
+      }
+      if (revokeAfter) URL.revokeObjectURL(src);
+    };
+    img.onerror = () => {
+      if (revokeAfter) URL.revokeObjectURL(src);
+    };
+    img.src = src;
+  };
+
   useEffect(() => {
     if (!tabImage) return;
     const canvas = canvasRef.current;
@@ -86,7 +109,9 @@ export default function ColorPickerView({ onStatus }: ToolViewProps) {
     img.onload = () => {
       canvas.width = img.naturalWidth;
       canvas.height = img.naturalHeight;
-      canvas.getContext('2d')?.drawImage(img, 0, 0);
+      const ctx = canvas.getContext('2d');
+      ctx?.drawImage(img, 0, 0);
+      extractPaletteFromImageSrc(tabImage);
     };
     img.src = tabImage;
   }, [tabImage]);
@@ -126,6 +151,24 @@ export default function ColorPickerView({ onStatus }: ToolViewProps) {
           <Camera size={13} />
           {t('pick.tabMagnifier')}
         </Button>
+        <Button variant="secondary" size="sm" onClick={() => paletteFileRef.current?.click()}>
+          <ImagePlus size={13} />
+          {t('pick.imagePalette')}
+        </Button>
+        <input
+          ref={paletteFileRef}
+          type="file"
+          accept="image/png,image/jpeg,image/webp,image/gif"
+          className="hidden"
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            if (file) {
+              const url = URL.createObjectURL(file);
+              extractPaletteFromImageSrc(url, true);
+            }
+            e.target.value = '';
+          }}
+        />
       </div>
 
       <div className="flex items-center gap-3 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5">
@@ -144,6 +187,34 @@ export default function ColorPickerView({ onStatus }: ToolViewProps) {
           ))}
         </div>
       </div>
+
+      {palette.length > 0 && (
+        <div className="space-y-1.5">
+          <span className="text-[12px] font-medium text-[var(--text-secondary)]">
+            {t('pick.extractedPalette')}
+          </span>
+          <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6">
+            {palette.map((c) => (
+              <button
+                key={c}
+                type="button"
+                title={c}
+                onClick={() => {
+                  recordPick(c);
+                  void copyText(c);
+                }}
+                className="ts-pressable flex cursor-pointer flex-col items-center gap-1 rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5"
+              >
+                <span
+                  className="h-6 w-full rounded-[4px] border border-[var(--border-subtle)]"
+                  style={{ backgroundColor: c }}
+                />
+                <span className="font-mono text-[10px] text-[var(--text-secondary)]">{c}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       {tabImage && (
         <div className="overflow-hidden rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5">

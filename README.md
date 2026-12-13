@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>浏览器侧边栏全能效率工具箱 · All-in-One Side Panel Toolbox</strong><br/>
-  24 款现代研发与日常效率工具（覆盖 30+ 高频能力），Manifest V3 原生合规，100% 本地离线运行。
+  27 款现代研发与日常效率工具（覆盖 35+ 高频能力），Manifest V3 原生合规，100% 本地离线运行。
 </p>
 
 <p align="center">
@@ -110,7 +110,7 @@
 
 ---
 
-## 24-Tool Matrix / 全量工具矩阵
+## 27-Tool Matrix / 全量工具矩阵
 
 ### Wave 1: Core Dev Tools / 核心研发工具 (8)
 | ID | Name | Capabilities |
@@ -128,7 +128,7 @@
 | ID | Name | Capabilities |
 |---|---|---|
 | `page-capture` | Page Capture | 可视区域截屏、Offscreen Canvas 全页滚动拼接、标注画布与导出 |
-| `color-picker` | Color Picker | 原生 `EyeDropper` 取色 + 标签页截图放大镜兜底、历史色板 |
+| `color-picker` | Color Picker | 原生 `EyeDropper` 取色、标签页截图放大镜、图片主色板提取与历史色板 |
 | `page-ruler` | Page Ruler | 运行时 Shadow DOM 网页标尺、元素盒模型测距、单位换算 |
 | `qrcode-barcode` | QR & Barcode | 二维码生成/解码（`qrcode` + `jsqr`）与条形码生成（`jsbarcode`） |
 | `image-base64` | Image <-> Base64 | 图片文件/剪贴板与 Base64 双向互转、体积预估与下载 |
@@ -149,8 +149,15 @@
 ### Wave 4: AI & Platform / AI 能力与扩展底座 (2)
 | ID | Name | Capabilities |
 |---|---|---|
-| `ai-assistant` | AI Assistant | BYOK 流式 SSE 对话（支持 OpenAI 兼容接口与本地 Ollama） |
-| `tool-manager` | Tool Manager | 24 个工具启用/收藏开关、Zod 全局配置导入导出、可选权限可视化管理 |
+| `ai-assistant` | AI Assistant | BYOK 流式 SSE 对话（OpenAI 兼容 / Ollama），支持中英互译/润色/识图提字快捷预设与网页截图/图片多模态输入 |
+| `tool-manager` | Tool Manager | 27 个工具启用/收藏开关、Zod 全局配置导入导出、可选权限可视化管理 |
+
+### Wave 5: Local Media, Text & PDF / 本地图片、文本与 PDF 工具 (3)
+| ID | Name | Capabilities |
+|---|---|---|
+| `image-studio` | Image Studio | 纯浏览器本地图片压缩、WebP/JPEG/PNG 互转、尺寸缩放、裁剪旋转与多尺寸 Favicon / `.ico` 生成 |
+| `text-workbench` | Text Workbench | Worker 驱动的通用行级文本 Diff、中英文词数与 Token 统计、去重/排序/过滤与命名风格批处理 |
+| `pdf-toolkit` | Local PDF Toolkit | 基于 `pdf-lib` Worker 的 100% 本地离线 PDF 合并、拆分旋转、图片转 PDF 与中英文水印/页码 |
 
 ---
 

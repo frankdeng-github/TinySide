@@ -51,6 +51,11 @@ export const TOOL_CATALOG_BASE: Omit<ToolCatalogItem, 'status' | 'plugin'>[] = [
   // Wave 4 (2)
   { id: 'ai-assistant', category: 'ai', wave: 4, defaultMode: 'sidepanel', icon: 'Sparkles' },
   { id: 'tool-manager', category: 'dev', wave: 4, defaultMode: 'workspace', icon: 'SlidersHorizontal' },
+
+  // Wave 5 (3)
+  { id: 'image-studio', category: 'media', wave: 5, defaultMode: 'workspace', icon: 'ImageDown' },
+  { id: 'text-workbench', category: 'data', wave: 5, defaultMode: 'workspace', icon: 'FileDiff' },
+  { id: 'pdf-toolkit', category: 'data', wave: 5, defaultMode: 'workspace', icon: 'FileStack' },
 ];
 
 export const TOOL_IDS = new Set<ToolId>(TOOL_CATALOG_BASE.map((t) => t.id));

@@ -1,7 +1,18 @@
-import { Copy, FileText, Send, Settings2, Square, Trash2 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import {
+  Camera,
+  Copy,
+  FileText,
+  ImagePlus,
+  Send,
+  Settings2,
+  Square,
+  Trash2,
+  X,
+} from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useT } from '@/src/core/i18n';
+import type { DictKey } from '@/src/core/i18n/dict.en';
 import { sendMessage } from '@/src/core/messaging/protocol';
 import type { ToolViewProps } from '@/src/core/plugin/types';
 import { aiConfigStorage, DEFAULT_AI_CONFIG, type AiConfig } from '@/src/core/storage/settings';
@@ -11,9 +22,30 @@ import { Badge, Button } from '@/src/core/ui/primitives';
 import {
   buildPresetMessages,
   parseSseLines,
+  toOpenAiMessages,
   type AiPresetId,
   type ChatMessage,
 } from './core';
+
+const PRESET_LIST: Array<{ id: AiPresetId; key: DictKey }> = [
+  { id: 'chat', key: 'ai.preset.chat' },
+  { id: 'translate', key: 'ai.preset.translate' },
+  { id: 'polish', key: 'ai.preset.polish' },
+  { id: 'summarize', key: 'ai.preset.summarize' },
+  { id: 'explain', key: 'ai.preset.explain' },
+  { id: 'error', key: 'ai.preset.error' },
+  { id: 'json-schema', key: 'ai.preset.jsonSchema' },
+  { id: 'vision-ocr', key: 'ai.preset.visionOcr' },
+];
+
+function fileToDataUrl(file: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(new Error('Failed to read image'));
+    reader.readAsDataURL(file);
+  });
+}
 
 export default function AiAssistantView({ initialInput, onStatus }: ToolViewProps) {
   const { t } = useT();
@@ -21,9 +53,11 @@ export default function AiAssistantView({ initialInput, onStatus }: ToolViewProp
   const [cfgOpen, setCfgOpen] = useState(false);
   const [preset, setPreset] = useState<AiPresetId>('chat');
   const [input, setInput] = useState(initialInput ?? '');
+  const [attachedImage, setAttachedImage] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [streaming, setStreaming] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
+  const imageInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     void aiConfigStorage.getValue().then(setCfg);
@@ -33,9 +67,9 @@ export default function AiAssistantView({ initialInput, onStatus }: ToolViewProp
     onStatus({
       kind: streaming ? 'info' : 'idle',
       label: cfg.model,
-      badge: 'BYOK',
+      badge: attachedImage ? 'Vision · BYOK' : 'BYOK',
     });
-  }, [cfg.model, streaming, onStatus]);
+  }, [cfg.model, streaming, attachedImage, onStatus]);
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
@@ -60,18 +94,69 @@ export default function AiAssistantView({ initialInput, onStatus }: ToolViewProp
     }
   };
 
+  const captureTabForVision = async () => {
+    try {
+      const res = await sendMessage('captureVisibleTab', undefined);
+      if (res.ok) {
+        setAttachedImage(res.dataUrl);
+        if (!input.trim() && preset === 'chat') {
+          setPreset('vision-ocr');
+        }
+        toast.success(t('ai.imageAttached'));
+      } else {
+        showPageActionError(res, t, captureTabForVision);
+      }
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const handleImageFile = async (file: Blob) => {
+    try {
+      const dataUrl = await fileToDataUrl(file);
+      setAttachedImage(dataUrl);
+      if (!input.trim() && preset === 'chat') {
+        setPreset('vision-ocr');
+      }
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const handleTextareaPaste = (e: React.ClipboardEvent<HTMLTextAreaElement>) => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (const item of items) {
+      if (item.type.startsWith('image/')) {
+        const file = item.getAsFile();
+        if (file) {
+          e.preventDefault();
+          void handleImageFile(file);
+          toast.success(t('ai.imageAttached'));
+          break;
+        }
+      }
+    }
+  };
+
   const sendPrompt = async () => {
-    if (!input.trim()) return;
+    if (!input.trim() && !attachedImage) return;
     if (!cfg.apiKey && !cfg.baseUrl.includes('localhost') && !cfg.baseUrl.includes('127.0.0.1')) {
       setCfgOpen(true);
       toast.info(t('ai.needKey'));
       return;
     }
 
-    const userMsg = buildPresetMessages(preset, input.trim(), cfg.systemPrompt)[1]!;
+    const userMsg = buildPresetMessages(
+      preset,
+      input,
+      cfg.systemPrompt,
+      attachedImage ?? undefined,
+    )[1]!;
     const nextHistory = [...messages, userMsg];
     setMessages([...nextHistory, { role: 'assistant', content: '' }]);
     setInput('');
+    setAttachedImage(null);
     setStreaming(true);
 
     const ctrl = new AbortController();
@@ -88,7 +173,7 @@ export default function AiAssistantView({ initialInput, onStatus }: ToolViewProp
         body: JSON.stringify({
           model: cfg.model,
           stream: true,
-          messages: [{ role: 'system', content: cfg.systemPrompt }, ...nextHistory],
+          messages: toOpenAiMessages(cfg.systemPrompt, nextHistory),
         }),
         signal: ctrl.signal,
       });
@@ -135,7 +220,7 @@ export default function AiAssistantView({ initialInput, onStatus }: ToolViewProp
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-2">
-      <div className="flex items-center justify-between rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-2 py-1">
+      <div className="flex flex-wrap items-center justify-between gap-1 rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-2 py-1">
         <div className="flex items-center gap-1.5">
           <Button variant="ghost" size="xs" onClick={() => setCfgOpen((o) => !o)}>
             <Settings2 size={12} />
@@ -148,6 +233,34 @@ export default function AiAssistantView({ initialInput, onStatus }: ToolViewProp
             <FileText size={12} />
             {t('ai.grabSelection')}
           </Button>
+          <Button
+            variant="ghost"
+            size="xs"
+            onClick={() => void captureTabForVision()}
+            title={t('ai.captureTab')}
+          >
+            <Camera size={12} />
+            {t('ai.captureTab')}
+          </Button>
+          <Button
+            variant="ghost"
+            size="xs"
+            onClick={() => imageInputRef.current?.click()}
+            title={t('ai.attachImage')}
+          >
+            <ImagePlus size={12} />
+          </Button>
+          <input
+            ref={imageInputRef}
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) void handleImageFile(f);
+              e.target.value = '';
+            }}
+          />
           <Button variant="ghost" size="xs" onClick={() => setMessages([])} title={t('ai.clear')}>
             <Trash2 size={12} />
           </Button>
@@ -215,6 +328,13 @@ export default function AiAssistantView({ initialInput, onStatus }: ToolViewProp
                 </Button>
               )}
             </div>
+            {m.imageDataUrl && (
+              <img
+                src={m.imageDataUrl}
+                alt="Attached"
+                className="mb-1.5 max-h-36 rounded border border-[var(--border-subtle)] object-contain"
+              />
+            )}
             <pre className="m-0 whitespace-pre-wrap break-words font-sans">{m.content}</pre>
           </div>
         ))}
@@ -222,35 +342,61 @@ export default function AiAssistantView({ initialInput, onStatus }: ToolViewProp
 
       <div className="space-y-1.5">
         <div className="flex flex-wrap gap-1">
-          {(['chat', 'explain', 'error', 'json-schema', 'summarize'] as AiPresetId[]).map((p) => {
-            const presetKey =
-              p === 'json-schema' ? 'ai.preset.jsonSchema' : (`ai.preset.${p}` as Parameters<typeof t>[0]);
-            return (
-              <Button
-                key={p}
-                variant={preset === p ? 'primary' : 'ghost'}
-                size="xs"
-                onClick={() => setPreset(p)}
-              >
-                {t(presetKey)}
-              </Button>
-            );
-          })}
+          {PRESET_LIST.map((p) => (
+            <Button
+              key={p.id}
+              variant={preset === p.id ? 'primary' : 'ghost'}
+              size="xs"
+              onClick={() => setPreset(p.id)}
+            >
+              {t(p.key)}
+            </Button>
+          ))}
         </div>
+
+        {attachedImage && (
+          <div className="flex items-center justify-between gap-2 rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-2 py-1 text-[11px]">
+            <div className="flex items-center gap-2">
+              <img
+                src={attachedImage}
+                alt="Attachment preview"
+                className="h-8 w-8 rounded border border-[var(--border-subtle)] object-cover"
+              />
+              <span className="text-[var(--text-secondary)]">{t('ai.imageReady')}</span>
+            </div>
+            <Button variant="ghost" size="xs" onClick={() => setAttachedImage(null)}>
+              <X size={12} />
+            </Button>
+          </div>
+        )}
+
         <div className="flex gap-1.5">
           <textarea
             value={input}
             onChange={(e) => setInput(e.target.value)}
+            onPaste={handleTextareaPaste}
             rows={2}
             placeholder={t('ai.placeholder')}
             className="min-w-0 flex-1 resize-none rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 text-[12px] focus:outline-none"
           />
           {streaming ? (
-            <Button variant="danger" size="sm" onClick={() => abortRef.current?.abort()} title={t('ai.stop')} aria-label={t('ai.stop')}>
+            <Button
+              variant="danger"
+              size="sm"
+              onClick={() => abortRef.current?.abort()}
+              title={t('ai.stop')}
+              aria-label={t('ai.stop')}
+            >
               <Square size={12} />
             </Button>
           ) : (
-            <Button variant="primary" size="sm" onClick={() => void sendPrompt()} title={t('ai.send')} aria-label={t('ai.send')}>
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => void sendPrompt()}
+              title={t('ai.send')}
+              aria-label={t('ai.send')}
+            >
               <Send size={12} />
             </Button>
           )}

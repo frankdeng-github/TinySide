@@ -26,7 +26,10 @@ export type ToolId =
   | 'markdown-notes'
   | 'visual-studio'
   | 'ai-assistant'
-  | 'tool-manager';
+  | 'tool-manager'
+  | 'image-studio'
+  | 'text-workbench'
+  | 'pdf-toolkit';
 
 export type ToolMode = 'sidepanel' | 'workspace';
 
@@ -61,7 +64,7 @@ export interface ToolPlugin {
 export interface ToolCatalogItem {
   id: ToolId;
   category: ToolCategory;
-  wave: 1 | 2 | 3 | 4;
+  wave: 1 | 2 | 3 | 4 | 5;
   defaultMode: ToolMode;
   icon: string;
   status: 'ready' | 'soon';

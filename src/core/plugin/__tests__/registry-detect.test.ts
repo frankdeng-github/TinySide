@@ -5,10 +5,10 @@ import { buildPluginMap, getCatalog } from '../registry';
 import type { ToolPlugin } from '../types';
 
 describe('plugin registry & detection', () => {
-  it('has 24 unique tool IDs in catalog', () => {
+  it('has 27 unique tool IDs in catalog', () => {
     const ids = TOOL_CATALOG_BASE.map((t) => t.id);
-    expect(ids.length).toBe(24);
-    expect(new Set(ids).size).toBe(24);
+    expect(ids.length).toBe(27);
+    expect(new Set(ids).size).toBe(27);
   });
 
   it('rejects duplicate tool IDs', () => {

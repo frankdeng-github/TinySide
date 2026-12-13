@@ -41,3 +41,60 @@ export function pushColorHistory(list: string[], hex: string, max = 24): string[
   const normalized = hex.toUpperCase();
   return [normalized, ...list.filter((c) => c.toUpperCase() !== normalized)].slice(0, max);
 }
+
+/**
+ * Extracts up to `maxColors` visually distinct dominant HEX colors from RGBA pixel data.
+ */
+export function extractPaletteFromPixels(
+  rgba: Uint8ClampedArray,
+  maxColors = 6,
+  minDistance = 48,
+): string[] {
+  const buckets = new Map<number, { count: number; rSum: number; gSum: number; bSum: number }>();
+  const pixelCount = Math.floor(rgba.length / 4);
+  const stride = Math.max(1, Math.floor(pixelCount / 12_000));
+
+  for (let p = 0; p < pixelCount; p += stride) {
+    const i = p * 4;
+    const a = rgba[i + 3] ?? 255;
+    if (a < 128) continue;
+    const r = rgba[i] ?? 0;
+    const g = rgba[i + 1] ?? 0;
+    const b = rgba[i + 2] ?? 0;
+
+    // 4-bit quantized RGB bucket (16x16x16 = 4096 bins)
+    const key = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);
+    const entry = buckets.get(key);
+    if (entry) {
+      entry.count++;
+      entry.rSum += r;
+      entry.gSum += g;
+      entry.bSum += b;
+    } else {
+      buckets.set(key, { count: 1, rSum: r, gSum: g, bSum: b });
+    }
+  }
+
+  const sorted = Array.from(buckets.values()).sort((a, b) => b.count - a.count);
+  const picked: Array<[number, number, number]> = [];
+  const minDistSq = minDistance * minDistance;
+
+  for (const b of sorted) {
+    if (picked.length >= maxColors) break;
+    const r = Math.round(b.rSum / b.count);
+    const g = Math.round(b.gSum / b.count);
+    const bl = Math.round(b.bSum / b.count);
+
+    const tooClose = picked.some(([pr, pg, pb]) => {
+      const dr = r - pr;
+      const dg = g - pg;
+      const db = bl - pb;
+      return dr * dr + dg * dg + db * db < minDistSq;
+    });
+    if (!tooClose) {
+      picked.push([r, g, bl]);
+    }
+  }
+
+  return picked.map(([r, g, b]) => rgbToFormats(r, g, b).hex);
+}
