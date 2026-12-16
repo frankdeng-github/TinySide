@@ -30,7 +30,7 @@ const DOCS_ASSETS_DIR = path.join(ROOT, 'docs/assets');
 
 const FULL_DEFAULT_SETTINGS = {
   theme: 'light',
-  locale: 'zh-CN',
+  locale: 'en',
   iconAction: 'popup',
   favorites: ['json-format', 'datetime-calc', 'en-decode', 'qrcode-barcode'],
   disabledTools: [],
@@ -75,7 +75,7 @@ async function waitReady(page, extraMs = 250) {
 
 function buildHeroBannerHtml({ iconSvgDataUri, menuUri, workspaceUri }) {
   return `<!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <style>
@@ -84,17 +84,40 @@ function buildHeroBannerHtml({ iconSvgDataUri, menuUri, workspaceUri }) {
     width: 1280px;
     height: 640px;
     overflow: hidden;
-    background-color: #FAFAF9;
-    background-image: radial-gradient(rgba(28, 28, 26, 0.055) 1px, transparent 1px);
-    background-size: 20px 20px;
-    color: #1C1C1A;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    font-family: 'Inter Display', 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif;
     -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(620px 520px at 78% 30%, rgba(153, 246, 228, 0.36), transparent 64%),
+      radial-gradient(520px 460px at 8% 96%, rgba(4, 58, 54, 0.65), transparent 68%),
+      radial-gradient(420px 320px at 14% 6%, rgba(45, 212, 191, 0.24), transparent 70%),
+      linear-gradient(124deg, #0A675F 0%, #0E8B7E 48%, #12AD9D 100%);
+    color: #FFFFFF;
+    position: relative;
   }
-  .accent-bar { height: 4px; width: 100%; background: #0F766E; }
+  .dots {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 580px;
+    height: 640px;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse 85% 75% at 24% 50%, black 15%, transparent 100%);
+  }
+  .ring1 {
+    position: absolute;
+    width: 780px;
+    height: 780px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    right: -130px;
+    top: -120px;
+  }
   .layout {
-    height: 636px;
-    padding: 40px 44px 0;
+    position: relative;
+    z-index: 2;
+    height: 640px;
+    padding: 46px 48px 0;
     display: grid;
     grid-template-columns: 440px 1fr;
     gap: 36px;
@@ -104,7 +127,7 @@ function buildHeroBannerHtml({ iconSvgDataUri, menuUri, workspaceUri }) {
     padding-top: 26px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 22px;
   }
   .brand {
     display: flex;
@@ -114,65 +137,74 @@ function buildHeroBannerHtml({ iconSvgDataUri, menuUri, workspaceUri }) {
   .brand img {
     width: 52px;
     height: 52px;
-    border-radius: 13px;
-    box-shadow: 0 6px 18px rgba(15, 118, 110, 0.2);
+    border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(4, 42, 39, 0.4), 0 0 0 2px rgba(255, 255, 255, 0.56);
   }
   .brand-title {
-    font-size: 21px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: #1C1C1A;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
   }
   .brand-sub {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
-    color: #0F766E;
+    color: #CCFBF1;
     margin-top: 2px;
   }
   h1 {
-    font-size: 40px;
-    font-weight: 750;
-    line-height: 1.18;
-    letter-spacing: -0.03em;
-    color: #1C1C1A;
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1.03;
+    letter-spacing: -0.04em;
+    color: #FFFFFF;
+    text-shadow: 0 8px 24px rgba(4, 42, 39, 0.28);
+  }
+  h1 em {
+    font-style: normal;
+    color: #CCFBF1;
   }
   p {
-    font-size: 16px;
-    line-height: 1.65;
-    color: #5F5E5A;
+    font-size: 16.5px;
+    line-height: 1.55;
+    color: #ECFEFF;
   }
   .tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 9px;
     padding-top: 4px;
   }
-  .tag {
-    font-size: 12px;
-    font-weight: 600;
-    padding: 5px 10px;
-    border-radius: 6px;
-    border: 1px solid rgba(28, 28, 26, 0.1);
-    background: #FFFFFF;
-    color: #5F5E5A;
+  .kbd {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #0B5E57;
+    box-shadow: 0 3px 0 #99F6E4, 0 8px 18px rgba(4, 42, 39, 0.3);
   }
-  .tag.teal {
-    background: #E6F2F0;
-    border-color: rgba(15, 118, 110, 0.24);
-    color: #0F766E;
+  .pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(4, 47, 46, 0.38);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #F0FDFA;
   }
   .stage {
     position: relative;
-    height: 596px;
+    height: 594px;
   }
   .win {
     position: absolute;
-    border-radius: 12px;
+    border-radius: 14px;
     overflow: hidden;
     background: #FFFFFF;
-    border: 1px solid rgba(28, 28, 26, 0.12);
-    box-shadow: 0 22px 48px rgba(28, 28, 26, 0.12), 0 2px 6px rgba(28, 28, 26, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.72);
+    box-shadow: 0 26px 56px rgba(4, 38, 35, 0.45), 0 6px 16px rgba(4, 38, 35, 0.22);
   }
   .win img {
     display: block;
@@ -180,22 +212,23 @@ function buildHeroBannerHtml({ iconSvgDataUri, menuUri, workspaceUri }) {
     height: auto;
   }
   .win-workspace {
-    top: 24px;
+    top: 18px;
     right: 0;
-    width: 636px;
+    width: 632px;
     z-index: 1;
   }
   .win-menu {
-    top: 122px;
+    top: 120px;
     left: 0;
-    width: 286px;
+    width: 284px;
     z-index: 2;
-    box-shadow: 0 26px 56px rgba(28, 28, 26, 0.18), 0 2px 8px rgba(28, 28, 26, 0.08);
+    box-shadow: 0 30px 64px rgba(4, 38, 35, 0.54), 0 6px 18px rgba(4, 38, 35, 0.28);
   }
 </style>
 </head>
 <body>
-  <div class="accent-bar"></div>
+  <div class="dots"></div>
+  <div class="ring1"></div>
   <div class="layout">
     <div class="copy">
       <div class="brand">
@@ -205,14 +238,13 @@ function buildHeroBannerHtml({ iconSvgDataUri, menuUri, workspaceUri }) {
           <div class="brand-sub">Chrome &amp; Edge · Manifest V3</div>
         </div>
       </div>
-      <h1>浏览器侧边栏里的<br/>全能效率工具箱</h1>
-      <p>24 款高频研发与日常工具全部本地离线运行——JSON 大整数无损格式化、时间戳、编解码、正则、截屏取色、二维码与 BYOK AI 助手。</p>
+      <h1>30+ <em>Tools.</em><br/>One Side Panel.</h1>
+      <p>27 offline developer &amp; everyday tool modules right beside any webpage — JSON, Timestamps, Image Studio, Text Diff, Local PDF, QR &amp; BYOK AI.</p>
       <div class="tags">
-        <span class="tag teal">Alt+Shift+S</span>
-        <span class="tag teal">Cmd/Ctrl+K</span>
-        <span class="tag">100% 本地离线</span>
-        <span class="tag">零遥测</span>
-        <span class="tag">中 / EN / 双语</span>
+        <span class="kbd">Alt+Shift+S</span>
+        <span class="kbd">⌘K</span>
+        <span class="pill">100% Local</span>
+        <span class="pill">Zero Telemetry</span>
       </div>
     </div>
     <div class="stage">
@@ -225,7 +257,7 @@ function buildHeroBannerHtml({ iconSvgDataUri, menuUri, workspaceUri }) {
 }
 
 function resolveChromiumExecutable() {
-  if (process.env.PLAYWRIGHT_EXECUTABLE_PATH) {
+  if (process.env.PLAYWRIGHT_EXECUTABLE_PATH && existsSync(process.env.PLAYWRIGHT_EXECUTABLE_PATH)) {
     return process.env.PLAYWRIGHT_EXECUTABLE_PATH;
   }
   const defaultExec = chromium.executablePath();
@@ -235,12 +267,13 @@ function resolveChromiumExecutable() {
     process.env.PLAYWRIGHT_BROWSERS_PATH || path.join(os.homedir(), '.cache', 'ms-playwright');
   if (existsSync(cacheDir)) {
     const candidates = readdirSync(cacheDir)
-      .filter((name) => name.startsWith('chromium-'))
-      .sort()
-      .reverse();
+      .filter((name) => /^chromium-\d+$/.test(name))
+      .sort((a, b) => Number(b.split('-')[1]) - Number(a.split('-')[1]));
     for (const dir of candidates) {
-      const bin = path.join(cacheDir, dir, 'chrome-linux64', 'chrome');
-      if (existsSync(bin)) return bin;
+      for (const sub of ['chrome-linux64/chrome', 'chrome-linux/chrome']) {
+        const bin = path.join(cacheDir, dir, sub);
+        if (existsSync(bin)) return bin;
+      }
     }
   }
   return undefined;
@@ -283,14 +316,16 @@ async function main() {
       return buf;
     };
 
-    // 1. Side Panel: Tools Menu (zh-CN, light)
+    // 1. Side Panel: JSON Formatter & Tools Menu (EN default, light)
     await page.setViewportSize({ width: 400, height: 660 });
     await page.goto(`chrome-extension://${extensionId}/sidepanel.html`);
-    await setExtensionSettings(page, { locale: 'zh-CN', theme: 'light', lastToolId: 'json-format' });
+    await setExtensionSettings(page, { locale: 'en', theme: 'light', lastToolId: 'json-format' });
     await page.reload();
     await page.getByTestId('back-to-menu-btn').waitFor({ state: 'visible' });
-    await page.getByTestId('json-output-editor').waitFor({ state: 'visible' });
-    await waitReady(page, 300);
+    const spJsonOut = page.getByTestId('json-output-editor');
+    await spJsonOut.waitFor({ state: 'visible' });
+    await spJsonOut.getByText('TinySide').waitFor({ state: 'visible', timeout: 8_000 });
+    await waitReady(page, 250);
     await saveShot('sidepanel-json-zh.png');
 
     await page.getByTestId('back-to-menu-btn').click();
@@ -307,10 +342,10 @@ async function main() {
     await waitReady(page, 250);
     await saveShot('sidepanel-bilingual-dark.png');
 
-    // 3. Popup: Smart Paste Detection (zh-CN, light)
+    // 3. Popup: Smart Paste Detection (EN, light)
     await page.setViewportSize({ width: 380, height: 560 });
     await page.goto(`chrome-extension://${extensionId}/popup.html`);
-    await setExtensionSettings(page, { locale: 'zh-CN', theme: 'light' });
+    await setExtensionSettings(page, { locale: 'en', theme: 'light' });
     await page.reload();
     const popupInput = page.locator('input[cmdk-input]');
     await popupInput.waitFor({ state: 'visible' });
@@ -318,52 +353,78 @@ async function main() {
     await waitReady(page, 250);
     await saveShot('popup-detect-zh.png');
 
-    // 4. Workspace: JSON Formatter (zh-CN, light)
+    // 4. Workspace: JSON Formatter (EN, light)
     await page.setViewportSize({ width: 1200, height: 760 });
     await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=json-format`);
-    await setExtensionSettings(page, { locale: 'zh-CN', theme: 'light' });
+    await setExtensionSettings(page, { locale: 'en', theme: 'light' });
     await page.reload();
-    await page.getByTestId('json-output-editor').waitFor({ state: 'visible' });
-    await waitReady(page, 350);
+    const wsJsonOut = page.getByTestId('json-output-editor');
+    await wsJsonOut.waitFor({ state: 'visible' });
+    await wsJsonOut.getByText('TinySide').waitFor({ state: 'visible', timeout: 8_000 });
+    await waitReady(page, 250);
     const wsJsonBuf = await saveShot('workspace-json-zh.png');
 
-    // 5. Workspace: DateTime Calculator (zh-CN, dark)
+    // 5. Workspace: DateTime Calculator (EN, dark)
     await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=datetime-calc`);
-    await setExtensionSettings(page, { locale: 'zh-CN', theme: 'dark' });
+    await setExtensionSettings(page, { locale: 'en', theme: 'dark' });
     await page.reload();
     await page.getByTestId('dt-input').waitFor({ state: 'visible' });
     await page.getByTestId('dt-input').fill('1786543219876');
     await waitReady(page, 300);
     await saveShot('workspace-datetime-dark.png');
 
-    // 6. Workspace: Encode/Decode JWT (zh-CN, light)
+    // 6. Workspace: Encode/Decode JWT (EN, light)
     await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=en-decode`);
-    await setExtensionSettings(page, { locale: 'zh-CN', theme: 'light' });
+    await setExtensionSettings(page, { locale: 'en', theme: 'light' });
     await page.reload();
     await waitReady(page, 450);
     await saveShot('workspace-encode-jwt-zh.png');
 
-    // 7. Workspace: RegExp Tester (zh-CN, light)
+    // 7. Workspace: RegExp Tester (EN, light)
     await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=regexp-tester`);
     await waitReady(page, 500);
     await saveShot('workspace-regexp-zh.png');
 
-    // 8. Workspace: Radix & Color (zh-CN, light)
+    // 8. Workspace: Radix & Color (EN, light)
     await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=radix-color`);
     await waitReady(page, 450);
     await saveShot('workspace-radix-color-zh.png');
 
-    // 9. Workspace: QR & Barcode (zh-CN, light)
+    // 9. Workspace: QR & Barcode (EN, light)
     await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=qrcode-barcode`);
     await waitReady(page, 500);
     await saveShot('workspace-qrcode-zh.png');
 
-    // 10. Workspace: Tool Manager & Permissions (zh-CN, light)
+    // 10. Workspace: Tool Manager & Permissions (EN, light)
     await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=tool-manager`);
     await waitReady(page, 450);
     await saveShot('workspace-tool-manager-zh.png');
 
-    // 11. Composed Hero Banner for README & og:image (1280x640)
+    // 11. Wave 5: Image Studio (loaded with real promo PNG showing live WebP compression!)
+    await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=image-studio`);
+    await waitReady(page, 300);
+    const sampleImgPath = existsSync(path.join(ROOT, 'outputs/store-release-0.2.0/assets/promo-small-440x280.png'))
+      ? path.join(ROOT, 'outputs/store-release-0.2.0/assets/promo-small-440x280.png')
+      : path.join(ROOT, 'public/icon/128.png');
+    await page.locator('input[type="file"]').first().setInputFiles(sampleImgPath);
+    await waitReady(page, 600);
+    await saveShot('workspace-image-studio.png');
+
+    // 12. Wave 5: Text Workbench (live Worker diff!)
+    await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=text-workbench`);
+    await page.getByTestId('text-diff-left').waitFor({ state: 'visible' });
+    await waitReady(page, 450);
+    await saveShot('workspace-text-workbench.png');
+
+    // 13. Wave 5: Local PDF Toolkit (Watermark & Page Numbers tab for rich UI showcase)
+    await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=pdf-toolkit`);
+    await waitReady(page, 300);
+    await page.getByRole('tab', { name: /Watermark|水印/i }).click();
+    await page.locator('input[type="text"]').first().fill('CONFIDENTIAL · TinySide');
+    await waitReady(page, 350);
+    await saveShot('workspace-pdf-toolkit.png');
+
+    // 14. Composed Hero Banner for README & og:image (1280x640)
     const iconSvg = readFileSync(path.join(ROOT, 'assets/icon.svg'), 'utf-8');
     const iconSvgDataUri = `data:image/svg+xml;base64,${Buffer.from(iconSvg).toString('base64')}`;
     const renderPage = await context.newPage();
@@ -376,6 +437,7 @@ async function main() {
       }),
       { waitUntil: 'load' },
     );
+    await renderPage.evaluate(() => globalThis.document.fonts.ready);
     await waitReady(renderPage, 250);
     const heroPath = path.join(DOCS_ASSETS_DIR, 'hero-banner.png');
     const heroBuf = await renderPage.screenshot({ path: heroPath, animations: 'disabled' });

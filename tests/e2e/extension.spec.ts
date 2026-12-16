@@ -1,13 +1,34 @@
 import { chromium, expect, test, type BrowserContext } from '@playwright/test';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
+import { PDFDocument } from 'pdf-lib';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const EXT_DIR = path.join(ROOT, '.output/chrome-mv3');
 const EVIDENCE_DIR = path.join(ROOT, 'outputs/m0-m1-2026-12-09');
 mkdirSync(EVIDENCE_DIR, { recursive: true });
+
+function resolveChromiumExecutable(): string | undefined {
+  const envPath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
+  if (envPath && existsSync(envPath)) return envPath;
+  const defaultPath = chromium.executablePath();
+  if (defaultPath && existsSync(defaultPath)) return defaultPath;
+  const cacheDir =
+    process.env.PLAYWRIGHT_BROWSERS_PATH || path.join(os.homedir(), '.cache/ms-playwright');
+  if (!existsSync(cacheDir)) return undefined;
+  const candidates = readdirSync(cacheDir)
+    .filter((name) => /^chromium-\d+$/.test(name))
+    .sort((a, b) => Number(b.split('-')[1]) - Number(a.split('-')[1]));
+  for (const dir of candidates) {
+    for (const sub of ['chrome-linux64/chrome', 'chrome-linux/chrome']) {
+      const candidate = path.join(cacheDir, dir, sub);
+      if (existsSync(candidate)) return candidate;
+    }
+  }
+  return undefined;
+}
 
 let context: BrowserContext;
 let userDataDir: string;
@@ -15,8 +36,10 @@ let extensionId: string;
 
 test.beforeAll(async () => {
   userDataDir = mkdtempSync(path.join(os.tmpdir(), 'tinyside-pw-'));
+  const executablePath = resolveChromiumExecutable();
   context = await chromium.launchPersistentContext(userDataDir, {
     headless: false,
+    ...(executablePath ? { executablePath } : {}),
     args: [
       `--disable-extensions-except=${EXT_DIR}`,
       `--load-extension=${EXT_DIR}`,
@@ -371,7 +394,7 @@ test('9. Wave 3 & 4 smoke: all 9 remaining tools render with zero errors', async
     { id: 'markdown-notes', text: /TinySide Notes/ },
     { id: 'visual-studio', text: /Bar|柱状图/ },
     { id: 'ai-assistant', text: /BYOK/ },
-    { id: 'tool-manager', text: /24\/24/ },
+    { id: 'tool-manager', text: /27\/27/ },
   ];
 
   for (const c of checks) {
@@ -506,6 +529,127 @@ test('11. SidePanel Back-to-Menu returns to categorized menu and switches tools 
   );
   expect(bilingualMenuOverflow).toBe(false);
   await page.screenshot({ path: path.join(menuEvidenceDir, '03-sidepanel-menu-bilingual.png') });
+
+  expect(errors).toEqual([]);
+  await page.close();
+});
+
+test('12. Wave 5 upgraded tools: image-studio, text-workbench, pdf-toolkit, color-picker palette, ai-assistant vision', async () => {
+  const page = await context.newPage();
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.setViewportSize({ width: 1280, height: 800 });
+
+  const samplePng = path.join(ROOT, 'public/icon/128.png');
+
+  // 1. text-workbench: Worker diff + transform
+  await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=text-workbench`);
+  await expect(page.getByTestId('text-diff-left')).toBeVisible();
+  await expect(page.locator('footer')).toContainText(/\+\d+ \/ -\d+/);
+  await page.getByRole('tab', { name: /Batch Transform|批量处理/ }).click();
+  await page.getByRole('button', { name: 'camelCase' }).click();
+  await expect(page.getByTestId('text-transform-output')).toHaveValue(/userProfileId/);
+
+  // 2. image-studio: load PNG, export favicon.ico
+  await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=image-studio`);
+  await page.locator('input[type="file"]').first().setInputFiles(samplePng);
+  await expect(page.locator('footer')).toContainText('128 × 128');
+  await page.getByRole('tab', { name: /Favicon|图标/ }).click();
+  const [icoDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: /\.ico/i }).click(),
+  ]);
+  expect(icoDownload.suggestedFilename()).toBe('favicon.ico');
+  const icoPath = await icoDownload.path();
+  const icoBytes = icoPath ? readFileSync(icoPath) : Buffer.alloc(0);
+  expect(icoBytes[0]).toBe(0);
+  expect(icoBytes[1]).toBe(0);
+  expect(icoBytes[2]).toBe(1);
+
+  // 3. pdf-toolkit: Worker merge
+  const doc1 = await PDFDocument.create();
+  doc1.addPage([300, 400]);
+  doc1.addPage([300, 400]);
+  const doc2 = await PDFDocument.create();
+  doc2.addPage([300, 400]);
+  const [pdf1Bytes, pdf2Bytes] = await Promise.all([doc1.save(), doc2.save()]);
+
+  await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=pdf-toolkit`);
+  await page
+    .locator('input[type="file"]')
+    .first()
+    .setInputFiles([
+      { name: 'a.pdf', mimeType: 'application/pdf', buffer: Buffer.from(pdf1Bytes) },
+      { name: 'b.pdf', mimeType: 'application/pdf', buffer: Buffer.from(pdf2Bytes) },
+    ]);
+  await expect(page.locator('footer')).toContainText(/3/);
+  const [mergeDl] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: /Merge & Download|合并并下载/ }).click(),
+  ]);
+  const mergedPath = await mergeDl.path();
+  const mergedDoc = await PDFDocument.load(readFileSync(mergedPath!));
+  expect(mergedDoc.getPageCount()).toBe(3);
+
+  // 4. color-picker: extract palette from uploaded image
+  await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=color-picker`);
+  await page.locator('input[type="file"]').first().setInputFiles(samplePng);
+  await expect(page.locator('body')).toContainText(/Extracted|提取/);
+
+  // 5. ai-assistant: vision image attachment + SSE streaming
+  let receivedVision = false;
+  const server = http.createServer((req, res) => {
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204, {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Headers': '*',
+        'Access-Control-Allow-Methods': 'POST, OPTIONS',
+      });
+      res.end();
+      return;
+    }
+    let raw = '';
+    req.on('data', (c) => (raw += c));
+    req.on('end', () => {
+      const parsed = JSON.parse(raw) as { messages?: Array<{ content?: unknown }> };
+      receivedVision = Array.isArray(parsed.messages?.[1]?.content);
+      res.writeHead(200, {
+        'Content-Type': 'text/event-stream',
+        'Access-Control-Allow-Origin': '*',
+      });
+      res.write('data: {"choices":[{"delta":{"content":"Wave5 Vision OK"}}]}\n\n');
+      res.write('data: [DONE]\n\n');
+      res.end();
+    });
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address();
+  const port = typeof addr === 'object' && addr ? addr.port : 0;
+
+  await page.goto(`chrome-extension://${extensionId}/workspace.html?tool=ai-assistant`);
+  await page.getByRole('button', { name: /Config|配置/ }).click();
+  await page.locator('input[type="text"]').first().fill(`http://127.0.0.1:${port}/v1`);
+  await page.locator('input[type="file"]').first().setInputFiles(samplePng);
+  await expect(page.locator('footer')).toContainText('Vision');
+  await page.getByRole('button', { name: /Send|发送/ }).click();
+  await expect(page.locator('body')).toContainText('Wave5 Vision OK');
+  expect(receivedVision).toBe(true);
+
+  server.close();
+
+  // 6. User Guide entry points visible in Workspace, SidePanel, Popup, and Settings
+  await expect(page.getByTestId('open-docs-btn')).toBeVisible();
+  await page.getByRole('button', { name: /Settings|设置/ }).click();
+  await expect(page.getByTestId('settings-open-docs-btn')).toBeVisible();
+  await page.keyboard.press('Escape');
+
+  await page.setViewportSize({ width: 380, height: 760 });
+  await page.goto(`chrome-extension://${extensionId}/sidepanel.html`);
+  await expect(page.getByTestId('open-docs-btn')).toBeVisible();
+
+  await page.setViewportSize({ width: 380, height: 560 });
+  await page.goto(`chrome-extension://${extensionId}/popup.html`);
+  await expect(page.getByTestId('popup-docs-btn')).toBeVisible();
 
   expect(errors).toEqual([]);
   await page.close();

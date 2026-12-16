@@ -5,6 +5,7 @@ import {
   ImagePlus,
   Send,
   Settings2,
+  ShieldCheck,
   Square,
   Trash2,
   X,
@@ -21,6 +22,7 @@ import { showPageActionError } from '@/src/core/ui/pageActionToast';
 import { Badge, Button } from '@/src/core/ui/primitives';
 import {
   buildPresetMessages,
+  extractEndpointOrigin,
   parseSseLines,
   toOpenAiMessages,
   type AiPresetId,
@@ -56,6 +58,7 @@ export default function AiAssistantView({ initialInput, onStatus }: ToolViewProp
   const [attachedImage, setAttachedImage] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [streaming, setStreaming] = useState(false);
+  const [corsOrigin, setCorsOrigin] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const imageInputRef = useRef<HTMLInputElement>(null);
 
@@ -157,6 +160,7 @@ export default function AiAssistantView({ initialInput, onStatus }: ToolViewProp
     setMessages([...nextHistory, { role: 'assistant', content: '' }]);
     setInput('');
     setAttachedImage(null);
+    setCorsOrigin(null);
     setStreaming(true);
 
     const ctrl = new AbortController();
@@ -202,10 +206,28 @@ export default function AiAssistantView({ initialInput, onStatus }: ToolViewProp
     } catch (err) {
       if ((err as Error).name !== 'AbortError') {
         const msg = err instanceof Error ? err.message : String(err);
+        if (err instanceof TypeError) {
+          setCorsOrigin(extractEndpointOrigin(cfg.baseUrl));
+        }
         setMessages([...nextHistory, { role: 'assistant', content: `Error: ${msg}` }]);
       }
     } finally {
       setStreaming(false);
+    }
+  };
+
+  const handleAuthorizeOrigin = async () => {
+    if (!corsOrigin) return;
+    try {
+      const granted = await chrome.permissions.request({ origins: [corsOrigin] });
+      if (granted) {
+        setCorsOrigin(null);
+        toast.success(t('settings.permissionGranted'));
+      } else {
+        toast.error(t('settings.permissionDenied'));
+      }
+    } catch {
+      toast.error(t('settings.permissionDenied'));
     }
   };
 
@@ -308,6 +330,18 @@ export default function AiAssistantView({ initialInput, onStatus }: ToolViewProp
               className="h-7 w-1/2 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 font-mono"
             />
           </div>
+        </div>
+      )}
+
+      {corsOrigin && (
+        <div className="flex items-center justify-between gap-2 rounded-[6px] border border-[var(--border-subtle)] bg-[var(--danger-soft)] px-2.5 py-1.5 text-[11px] text-[var(--danger)]">
+          <span className="truncate">
+            {t('api.corsHint')} {corsOrigin}
+          </span>
+          <Button variant="secondary" size="xs" onClick={() => void handleAuthorizeOrigin()}>
+            <ShieldCheck size={12} />
+            {t('api.authorizeRetry')}
+          </Button>
         </div>
       )}
 

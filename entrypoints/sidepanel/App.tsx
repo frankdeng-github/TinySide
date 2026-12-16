@@ -6,6 +6,7 @@ import type { ToolId, ToolStatus, ToolViewProps } from '@/src/core/plugin/types'
 import { consumeHandoff, createHandoff } from '@/src/core/storage/db';
 import {
   DEFAULT_SETTINGS,
+  parseSettings,
   pendingToolStorage,
   settingsStorage,
   type Settings,
@@ -144,9 +145,9 @@ export default function App() {
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
 
   useEffect(() => {
-    void settingsStorage.getValue().then(setSettings);
+    void settingsStorage.getValue().then((v) => setSettings(parseSettings(v)));
     return settingsStorage.watch((next) => {
-      if (next) setSettings(next);
+      if (next) setSettings(parseSettings(next));
     });
   }, []);
 

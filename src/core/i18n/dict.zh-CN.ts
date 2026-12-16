@@ -13,6 +13,7 @@ export const zhCNDict: Dict = {
   toolMenu: '工具菜单',
   menuStatusReady: '个工具可用',
   openSidePanel: '打开侧边栏',
+  userGuide: '使用文档',
   settings: '设置',
   themeToggle: '切换主题',
   readClipboard: '读取剪贴板',
@@ -76,6 +77,9 @@ export const zhCNDict: Dict = {
   'settings.drafts': '本地草稿',
   'settings.clearDrafts': '清空所有本地草稿',
   'settings.draftsCleared': '已清空所有本地草稿',
+  'settings.docs': '帮助与使用文档',
+  'settings.docsDesc': '图文使用指南（支持英 / 简 / 繁 / 日 / 韩 5 语种）',
+  'settings.openDocs': '打开图文使用文档',
 
   // Tool names & descriptions (27 tools)
   'tool.json-format.name': 'JSON 格式化',

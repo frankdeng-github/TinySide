@@ -24,13 +24,13 @@
 ## Detailed Description (Copy-Paste Ready)
 
 ```text
-TinySide brings 24 everyday and developer utilities into your browser Side Panel, a quick Popup launcher, and a full-width Workspace tab. Built for Manifest V3, every core tool runs locally in your browser without sending your data to external servers.
+TinySide brings 27 everyday and developer tool modules (30+ utilities) into your browser Side Panel, a quick Popup launcher, and a full-width Workspace tab. Built for Manifest V3, every core tool runs locally in your browser without sending your data to external servers.
 
 Designed for Speed and Focus
 
 • Side Panel and Full Workspace: Open TinySide alongside any webpage with Alt+Shift+S, switch tools from the categorized menu, or expand into a split-pane Workspace tab while carrying over your current text.
 • Instant Command Palette: Press Cmd+K on macOS or Ctrl+K on Windows and Linux to jump to any tool. When you paste formatted content, TinySide automatically recognizes the input type and recommends the matching utility.
-• Smooth Performance on Large Files: Heavy tasks such as large document formatting, structural comparison, regular expression testing, and spreadsheet conversion run inside dedicated Web Workers so your browser stays responsive. Large 18-digit integer identifiers are preserved without precision loss.
+• Smooth Performance on Large Files: Heavy tasks such as large document formatting, structural comparison, regular expression testing, text diffing, local PDF processing, and spreadsheet conversion run inside dedicated Web Workers so your browser stays responsive. Large 18-digit integer identifiers are preserved without precision loss.
 • Flexible Display and Tool Management: Switch smoothly between English, Simplified Chinese, and Bilingual display modes, choose Light, Dark, or System themes, and customize enabled tools and favorites in the built-in Tool Manager.
 
 What You Can Do
@@ -42,10 +42,10 @@ Format, minify, and inspect structured JSON data in an interactive tree view, co
 Decode and inspect common web tokens and encoded strings locally, convert timestamps across multiple time zones with date math helpers, translate between number bases and color formats with accessibility contrast checks, generate unique identifiers and strong random passwords, and preview upcoming schedules for cron expressions.
 
 • Inspect Webpages and Process Visual Assets
-Capture the visible viewport or stitch a full scrolling page locally with built-in annotations, sample pixel colors from any screen area, measure element spacing on demand with an isolated overlay ruler, create or scan QR codes and barcodes, convert images and sanitized SVG artwork to common raster formats, review page loading metrics, and build simple charts or posters offline.
+Capture the visible viewport or stitch a full scrolling page locally with built-in annotations, sample pixel colors from any screen area or extract dominant color palettes from uploaded images, measure element spacing on demand with an isolated overlay ruler, create or scan QR codes and barcodes, compress or resize and crop images or generate multi-size favicon packages locally, convert images and sanitized SVG artwork to common raster formats, review page loading metrics, and build simple charts or posters offline.
 
-• Manage Data, Notes, Scripts, and Local AI
-Transform spreadsheet files into structured developer formats, generate sample test datasets, keep persistent Markdown notes in local browser storage, organize personal userscripts through the official optional browser API, and chat with your own OpenAI-compatible service or local Ollama instance using credentials stored strictly on your device.
+• Manage PDFs, Text, Data, Notes, Scripts, and Local AI
+Merge, split, rotate, convert images into PDF documents, and stamp watermarks or page numbers completely offline. Compare plain text side by side or run batch line and case transforms, transform spreadsheet files into structured developer formats, generate sample test datasets, keep persistent Markdown notes in local browser storage, organize personal userscripts through the official optional browser API, and chat or run vision OCR with your own OpenAI-compatible service or local Ollama instance using credentials stored strictly on your device.
 
 Privacy and Minimal Permissions
 

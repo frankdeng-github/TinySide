@@ -11,6 +11,7 @@ export const enDict = {
   toolMenu: 'Tools Menu',
   menuStatusReady: 'tools ready',
   openSidePanel: 'Open Side Panel',
+  userGuide: 'User Guide',
   settings: 'Settings',
   themeToggle: 'Toggle theme',
   readClipboard: 'Read clipboard',
@@ -74,6 +75,9 @@ export const enDict = {
   'settings.drafts': 'Local Drafts',
   'settings.clearDrafts': 'Clear all local drafts',
   'settings.draftsCleared': 'All local drafts cleared',
+  'settings.docs': 'Help & Documentation',
+  'settings.docsDesc': 'Illustrated guide in EN / 简体 / 繁體 / 日本語 / 한국어',
+  'settings.openDocs': 'Open User Guide',
 
   // Tool names & descriptions (27 tools)
   'tool.json-format.name': 'JSON Formatter',

@@ -1,5 +1,6 @@
 import { Command } from 'cmdk';
 import {
+  BookOpen,
   ClipboardPaste,
   CornerDownLeft,
   PanelRight,
@@ -16,11 +17,13 @@ import type { ToolId } from '@/src/core/plugin/types';
 import { createHandoff } from '@/src/core/storage/db';
 import {
   DEFAULT_SETTINGS,
+  parseSettings,
   pendingToolStorage,
   settingsStorage,
   type Settings,
 } from '@/src/core/storage/settings';
 import { cn } from '@/src/core/ui/cn';
+import { openDocsGuide } from '@/src/core/ui/docsLink';
 import { Badge, Button, Kbd, SegmentedControl } from '@/src/core/ui/primitives';
 import { SettingsSheet } from '@/src/core/ui/SettingsSheet';
 import { resolveTheme, ThemeProvider } from '@/src/core/ui/ThemeProvider';
@@ -312,6 +315,16 @@ function PopupInner({
           <Button
             variant="ghost"
             size="icon"
+            data-testid="popup-docs-btn"
+            onClick={() => openDocsGuide(locale)}
+            title={t('userGuide')}
+            aria-label={t('userGuide')}
+          >
+            <BookOpen size={15} />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={() => setSettingsOpen(true)}
             title={t('settings')}
             aria-label={t('settings')}
@@ -337,9 +350,9 @@ export default function App() {
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
 
   useEffect(() => {
-    void settingsStorage.getValue().then(setSettings);
+    void settingsStorage.getValue().then((v) => setSettings(parseSettings(v)));
     return settingsStorage.watch((next) => {
-      if (next) setSettings(next);
+      if (next) setSettings(parseSettings(next));
     });
   }, []);
 

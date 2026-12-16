@@ -1,5 +1,6 @@
 import {
   ArrowLeft,
+  BookOpen,
   ExternalLink,
   Moon,
   PanelRight,
@@ -16,6 +17,7 @@ import type { ToolId, ToolMode, ToolStatus } from '../plugin/types';
 import type { Settings } from '../storage/settings';
 import { cn } from './cn';
 import { CommandPalette } from './CommandPalette';
+import { openDocsGuide } from './docsLink';
 import { Badge, Button, Kbd, SegmentedControl } from './primitives';
 import { SettingsSheet } from './SettingsSheet';
 import { resolveTheme } from './ThemeProvider';
@@ -219,6 +221,16 @@ export function ToolShell({
               >
                 {resolvedTheme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
               </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                data-testid="open-docs-btn"
+                onClick={() => openDocsGuide(locale)}
+                title={t('userGuide')}
+                aria-label={t('userGuide')}
+              >
+                <BookOpen size={15} />
+              </Button>
             </div>
             <div data-testid="sidebar-lang-switch">
               <SegmentedControl
@@ -334,15 +346,27 @@ export function ToolShell({
             </Button>
 
             {mode === 'sidepanel' && (
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => setSettingsOpen(true)}
-                title={t('settings')}
-                aria-label={t('settings')}
-              >
-                <SettingsIcon size={14} />
-              </Button>
+              <>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  data-testid="open-docs-btn"
+                  onClick={() => openDocsGuide(locale)}
+                  title={t('userGuide')}
+                  aria-label={t('userGuide')}
+                >
+                  <BookOpen size={14} />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setSettingsOpen(true)}
+                  title={t('settings')}
+                  aria-label={t('settings')}
+                >
+                  <SettingsIcon size={14} />
+                </Button>
+              </>
             )}
           </div>
         </header>

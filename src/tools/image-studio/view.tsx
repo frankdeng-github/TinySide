@@ -426,7 +426,7 @@ export default function ImageStudioView({ mode, initialInput, onStatus }: ToolVi
       frames.push({ size, png: new Uint8Array(await blob.arrayBuffer()) });
     }
     const icoBytes = buildIcoFromPngBuffers(frames);
-    triggerDownload(new Blob([icoBytes.buffer as ArrayBuffer], { type: 'image/x-icon' }), 'favicon.ico');
+    triggerDownload(new Blob([new Uint8Array(icoBytes)], { type: 'image/x-icon' }), 'favicon.ico');
     toast.success(t('imgStudio.icoDownloaded'));
   };
 

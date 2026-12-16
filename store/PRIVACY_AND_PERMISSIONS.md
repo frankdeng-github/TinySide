@@ -7,7 +7,7 @@
 ## 1. Single Purpose Description (Chrome Web Store Required)
 
 ```text
-TinySide is an all-in-one local browser side-panel developer and productivity toolbox that gives users quick, unified access to 24 offline formatting, encoding, timestamp, page inspection, media, data conversion, and BYOK AI utilities directly from the browser side panel or a companion workspace tab.
+TinySide is an all-in-one local browser side-panel developer and productivity toolbox that gives users quick, unified access to 27 offline tool modules (30+ utilities covering formatting, encoding, timestamp, page inspection, media, image studio, text diff/transform, local PDF processing, data conversion, and BYOK AI) directly from the browser side panel or a companion workspace tab.
 ```
 
 ---
@@ -51,7 +51,7 @@ Strictly optional and never requested on install. Requested only when the user e
 
 ### Optional Host Permissions: `https://*/*`, `http://*/*`
 ```text
-Strictly optional and never requested on install (manifest.host_permissions is empty). Requested only when the user explicitly clicks "Authorize current site" or "Authorize all HTTP(S) sites" in Settings for automatic Web JSON Beautification, or grants an origin in the API Client tool to inspect CORS-restricted endpoints. Users can revoke any authorized origin at any time in Settings or Tool Manager.
+Strictly optional and never requested on install (manifest.host_permissions is empty). Requested only when the user explicitly clicks "Authorize current site" or "Authorize all HTTP(S) sites" in Settings for automatic Web JSON Beautification, or grants an origin in the API Client or BYOK AI Assistant tool to reach CORS-restricted endpoints. Users can revoke any authorized origin at any time in Settings or Tool Manager.
 ```
 
 ---
@@ -61,7 +61,7 @@ Strictly optional and never requested on install (manifest.host_permissions is e
 - **Are you using remote code?** -> **No, I am not using remote code.**
 - **Justification (if prompted):**
   ```text
-  All JavaScript, CSS, Web Workers, fonts, and libraries (CodeMirror, Prettier standalone, sql-formatter, lossless-json, DOMPurify, qrcode, jsqr, jsbarcode, xlsx, papaparse, marked, turndown) are 100% bundled locally inside the extension package at build time. TinySide never downloads or executes remote code, and forbids eval and new Function.
+  All JavaScript, CSS, Web Workers, fonts, and libraries (CodeMirror, Prettier standalone, sql-formatter, lossless-json, DOMPurify, qrcode, jsqr, jsbarcode, xlsx, papaparse, pdf-lib, marked, turndown) are 100% bundled locally inside the extension package at build time. TinySide never downloads or executes remote code, and forbids eval and new Function.
   ```
 
 ---
@@ -82,7 +82,7 @@ Strictly optional and never requested on install (manifest.host_permissions is e
 ## 5. Notes for Reviewer / Certification Instructions
 
 ```text
-No login or account is required to test TinySide. All 24 tools run 100% locally in the browser.
+No login or account is required to test TinySide. All 27 tool modules run 100% locally in the browser.
 
 Quick verification steps:
 1. Click the TinySide toolbar icon to open the Popup launcher (380x560).
@@ -90,7 +90,7 @@ Quick verification steps:
    - Click "Open Side Panel" (or press Alt+Shift+S) to open the Side Panel.
 2. In the Side Panel:
    - Verify the default JSON Formatter formats the built-in BigInt JSON sample losslessly and switches between Code and Tree views.
-   - Click the top-left "Menu" back button to open the categorized Tools Menu and switch to any of the 24 tools.
+   - Click the top-left "Menu" back button to open the categorized Tools Menu and switch to any of the 27 tools (including Image Studio, Text Workbench, and Local PDF Toolkit).
    - Press Cmd/Ctrl+K (or click the Search chip) to test the Command Palette.
    - Click the language toggle button in the top bar to cycle between Chinese, English, and Bilingual (EN/中文).
    - Click the "Open in new tab" icon to expand into the full-width Workspace tab with input handoff.

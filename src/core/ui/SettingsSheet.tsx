@@ -1,10 +1,11 @@
-import { Trash2, X } from 'lucide-react';
+import { BookOpen, ExternalLink, Trash2, X } from 'lucide-react';
 import { Dialog } from 'radix-ui';
 import { toast } from 'sonner';
 import { useT } from '../i18n';
 import { sendMessage } from '../messaging/protocol';
 import { clearAllDrafts } from '../storage/db';
 import type { Settings } from '../storage/settings';
+import { openDocsGuide } from './docsLink';
 import { Button, SegmentedControl, Switch } from './primitives';
 
 export interface SettingsSheetProps {
@@ -207,6 +208,28 @@ export function SettingsSheet({ open, onOpenChange, settings, onUpdate }: Settin
                   </div>
                 )}
               </div>
+            </section>
+
+            {/* Help & Documentation */}
+            <section className="space-y-2 border-t border-[var(--border-subtle)] pt-4">
+              <div>
+                <div className="text-[12px] font-medium text-[var(--text-secondary)]">
+                  {t('settings.docs')}
+                </div>
+                <p className="mt-0.5 text-[11px] text-[var(--text-tertiary)]">
+                  {t('settings.docsDesc')}
+                </p>
+              </div>
+              <Button
+                variant="secondary"
+                size="sm"
+                data-testid="settings-open-docs-btn"
+                onClick={() => openDocsGuide(locale)}
+              >
+                <BookOpen size={13} />
+                {t('settings.openDocs')}
+                <ExternalLink size={11} className="opacity-70" />
+              </Button>
             </section>
 
             {/* Local Drafts */}

@@ -22,7 +22,7 @@ Run `pnpm store:release` at any time to rebuild both Chrome & Edge packages, reg
 | `assets/screenshot-02-workspace-json-tree-1280x800.png` | `1280×800` PNG | Screenshot 2: Workspace Lossless JSON & Tree View |
 | `assets/screenshot-03-command-palette-smart-detect-1280x800.png` | `1280×800` PNG | Screenshot 3: Popup & `Cmd/Ctrl+K` Smart Detection |
 | `assets/screenshot-04-devtools-dark-mode-1280x800.png` | `1280×800` PNG | Screenshot 4: Dark Mode Precision Dev Suite |
-| `assets/screenshot-05-bilingual-24-tools-1280x800.png` | `1280×800` PNG | Screenshot 5: EN / 中文 Bilingual & 24 Local Tools |
+| `assets/screenshot-05-bilingual-24-tools-1280x800.png` | `1280×800` PNG | Screenshot 5: EN / 中文 Bilingual & Dual Theme |
 
 ---
 

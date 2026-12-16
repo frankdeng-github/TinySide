@@ -10,11 +10,19 @@
 </p>
 
 <p align="center">
-  <a href="https://frankdeng-github.github.io/TinySide/"><strong>📖 在线图文说明文档（GitHub Pages）</strong></a>
+  <a href="https://frankdeng-github.github.io/TinySide/"><strong>📖 Illustrated User Guide (EN)</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/frankdeng-github/TinySide/releases/latest"><strong>⬇️ 下载最新版（Chrome / Edge）</strong></a>
+  <a href="https://frankdeng-github.github.io/TinySide/?lang=zh-CN">简体中文</a>
+  /
+  <a href="https://frankdeng-github.github.io/TinySide/?lang=zh-TW">繁體中文</a>
+  /
+  <a href="https://frankdeng-github.github.io/TinySide/?lang=ja">日本語</a>
+  /
+  <a href="https://frankdeng-github.github.io/TinySide/?lang=ko">한국어</a>
   &nbsp;·&nbsp;
-  <a href="./PRIVACY.md">🔒 隐私政策</a>
+  <a href="https://github.com/frankdeng-github/TinySide/releases/latest"><strong>⬇️ Download Latest</strong></a>
+  &nbsp;·&nbsp;
+  <a href="./PRIVACY.md">🔒 Privacy</a>
 </p>
 
 <p align="center">
@@ -27,7 +35,7 @@
 
 ## Visual Tour / 图文速览
 
-> 完整图文手册、交互式 24 款工具检索与高清放大预览，请访问在线文档页：**[frankdeng-github.github.io/TinySide](https://frankdeng-github.github.io/TinySide/)**
+> 完整 5 语种（EN / 简体 / 繁體 / 日本語 / 한국어）图文手册、交互式 27 款工具检索与高清放大预览，请访问在线文档页：**[frankdeng-github.github.io/TinySide](https://frankdeng-github.github.io/TinySide/)**
 
 ### 1. 侧边栏（`Alt+Shift+S`）与智能粘贴识别（`Cmd/Ctrl+K`）
 
@@ -79,6 +87,16 @@
     <td width="50%" align="center">
       <img src="docs/assets/workspace-qrcode-zh.png" alt="离线二维码与条形码" /><br/>
       <sub><b>二维码与条形码</b>：离线生成/识别，支持一键导出 PNG</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/workspace-image-studio.png" alt="图片压缩与转换工作台" /><br/>
+      <sub><b>图片压缩与转换（v0.2）</b>：WebP/JPEG/PNG 压缩、裁剪旋转与 favicon.ico 生成</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/workspace-pdf-toolkit.png" alt="本地 PDF 工具箱" /><br/>
+      <sub><b>本地 PDF 工具箱（v0.2）</b>：100% 离线合并、拆分旋转、图片转 PDF 与中英文水印</sub>
     </td>
   </tr>
 </table>
